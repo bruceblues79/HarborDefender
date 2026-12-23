@@ -1,7 +1,7 @@
 {
   "schema": "harbor-defender/s1-verification@1",
   "generatedBy": "plan/baseline/run-s1-verify.mjs",
-  "allOk": false,
+  "allOk": true,
   "checks": [
     {
       "name": "S1-2 shell attribution",
@@ -41,7 +41,7 @@
     },
     {
       "name": "S1-6 first attacker survives a later hit",
-      "ok": false
+      "ok": true
     },
     {
       "name": "S1-7 attribution resets across rounds",
@@ -842,7 +842,7 @@
     }
   },
   "firstAttacker": {
-    "ok": false,
+    "ok": true,
     "startSerial": 0,
     "pirateA": 155,
     "pirateB": 160,
@@ -889,13 +889,13 @@
       "attackerGeneration": 10,
       "serial": 2,
       "source": "shell",
-      "firstAttackerIndex": 160,
-      "firstAttackerGeneration": 10,
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 12,
       "firstSource": "shell",
       "unattributed": 0,
       "firstResolved": {
-        "index": 160,
-        "generation": 10,
+        "index": 155,
+        "generation": 12,
         "unitType": "pirate-ship"
       },
       "resolved": {
