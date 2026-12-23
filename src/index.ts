@@ -16,6 +16,7 @@ import { BossVengeanceSystem } from './boss-vengeance-system.js';
 import { BuildPanelSystem } from './build-panel-system.js';
 import { CameraOrbitSystem } from './camera-orbit-system.js';
 import { CannonAimSystem } from './cannon-aim-system.js';
+import { FireControlSystem } from './fire-control-system.js';
 import { CannonFireSystem } from './cannon-fire-system.js';
 import { CannonRecoilSystem } from './cannon-recoil-system.js';
 import { ChiefDeathLightFxSystem } from './chief-death-light-fx-system.js';
@@ -119,6 +120,11 @@ World.create(
   // same-frame reader (intermission panel) looks at the wave list.
   world.registerSystem(LevelWaveSystem, { priority: 5 });
   world.registerSystem(EndlessPlannerSystem, { priority: 6 });
+  // Fire-control rules layer: arbitrates rule 1/2/3 and owns the lock. It
+  // runs one tier BEFORE the aim pass so the barrel it slews is applied by
+  // CannonAimSystem in the same frame, and so the release edge reads the
+  // designation the aim layer published on the previous frame's tier 9.
+  world.registerSystem(FireControlSystem, { priority: 7 });
   world.registerSystem(CannonAimSystem, { priority: 8 });
   // Trajectory guide: one tier after the aim pass, so each frame's sampling
   // reads the muzzle transform the drag just wrote.

@@ -73,6 +73,15 @@ export class BallisticSystem extends createSystem({
       entity.setValue(BallisticFlight, 'vx', vx);
       entity.setValue(BallisticFlight, 'vy', vy);
       entity.setValue(BallisticFlight, 'vz', vz);
+      // Flight clock for lock-bound shells: ShellHitSystem honours
+      // `duration` as an arrival deadline, which is what turns "solved to
+      // arrive at tau" into a guarantee even if the target changed velocity
+      // after launch. Free shots carry duration 0 and never read it.
+      entity.setValue(
+        BallisticFlight,
+        'elapsed',
+        Number(entity.getValue(BallisticFlight, 'elapsed')) + delta,
+      );
       // Far-edge backstop: a shot still airborne past the ocean's far edge
       // can never come down on anything — recycle it silently.
       if (object.position.z <= OCEAN_FAR_Z) {

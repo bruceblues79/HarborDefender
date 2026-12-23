@@ -133,6 +133,8 @@ export class ShellHitSystem extends createSystem({
   /** Stable-order buffers (see entity-order.ts). */
   private readonly sortedShells: Entity[] = [];
   private readonly sortedCores: Entity[] = [];
+  /** Separate buffer for the death sweep: it must not reuse the hit sweep's. */
+  private readonly sortedDying: Entity[] = [];
 
   init(): void {
     this.queries.cores.subscribe('qualify', (entity) => {
@@ -201,63 +203,54 @@ export class ShellHitSystem extends createSystem({
       const sy = shellObject.position.y;
       const sz = shellObject.position.z;
       // Start of this frame's motion. Pirate shells fly dragless, so this is
-      // exact; defender shells fly with drag and the segment is only slightly
-      // shorter than the real path — still far better than a point sample.
+      // exact; a locked defender shell is dragless too since the weapon-layer
+      // switch, so the segment is the real path.
       const px = sx - Number(shell.getValue(BallisticFlight, 'vx')) * delta;
       const py = sy - Number(shell.getValue(BallisticFlight, 'vy')) * delta;
       const pz = sz - Number(shell.getValue(BallisticFlight, 'vz')) * delta;
-      for (const core of coresInOrder) {
-        if (String(core.getValue(HitCore, 'faction')) === faction) continue;
-        const position = this.corePositions.get(core.index);
-        if (!position) continue;
-        const radius =
-          Number(core.getValue(HitCore, 'radius')) * COMBAT.shellHitRadiusScale;
-        // Segment-to-point keeps fast shells from tunnelling through a core.
-        if (
-          distanceSqToSegment(
-            position.x,
-            position.y,
-            position.z,
-            px,
-            py,
-            pz,
-            sx,
-            sy,
-            sz,
-          ) <=
-          radius * radius
-        ) {
-          this.hit.push(shell);
-          this.hitCores.push(core);
-          // Ship cores bloom larger than harbour-cannon cores; the shared
-          // pool geometry is the defender size, so scale is a ratio.
-          this.hitPeakScales.push(
-            faction === 'attacker' // a pirate shell struck a defender core
-              ? 1
-              : COMBAT.hitFlashShipRadius / COMBAT.hitFlashRadius,
-          );
-          // Damage is a matrix lookup, not a faction flat rate: the shell's
-          // attacker unit type x the core's unit type (unknown pair -> 0),
-          // scaled by the firing gun's own multiplier (boss turret
-          // vengeance; the 1 default leaves every other shell untouched).
-          let damage =
-            DAMAGE_MATRIX[
-              `${String(shell.getValue(ShellFaction, 'unitType'))}->${String(core.getValue(HitCore, 'unitType'))}`
-            ] ?? 0;
-          damage *= Number(shell.getValue(ShellFaction, 'damageMul'));
-          this.hitDamages.push(damage);
-          // Snapshot the shooter identity now: ShellFaction is removed before
-          // the damage loop runs. The pair (index, generation) is what the
-          // victim attribution records (bare indices are reused).
-          this.hitShooterIndices.push(
-            Number(shell.getValue(ShellFaction, 'shooterIndex')),
-          );
-          this.hitShooterGenerations.push(
-            Number(shell.getValue(ShellFaction, 'shooterGeneration')),
-          );
-          break;
-        }
-      }
+      const struck = this.resolveStruckCore(
+        shell,
+        coresInOrder,
+        faction,
+        px,
+        py,
+        pz,
+        sx,
+        sy,
+        sz,
+      );
+      if (!struck) continue;
+      const core = struck;
+      const position = this.corePositions.get(core.index);
+      if (!position) continue;
+      this.hit.push(shell);
+      this.hitCores.push(core);
+      // Ship cores bloom larger than harbour-cannon cores; the shared
+      // pool geometry is the defender size, so scale is a ratio.
+      this.hitPeakScales.push(
+        faction === 'attacker' // a pirate shell struck a defender core
+          ? 1
+          : COMBAT.hitFlashShipRadius / COMBAT.hitFlashRadius,
+      );
+      // Damage is a matrix lookup, not a faction flat rate: the shell's
+      // attacker unit type x the core's unit type (unknown pair -> 0),
+      // scaled by the firing gun's own multiplier (boss turret
+      // vengeance; the 1 default leaves every other shell untouched).
+      let damage =
+        DAMAGE_MATRIX[
+          `${String(shell.getValue(ShellFaction, 'unitType'))}->${String(core.getValue(HitCore, 'unitType'))}`
+        ] ?? 0;
+      damage *= Number(shell.getValue(ShellFaction, 'damageMul'));
+      this.hitDamages.push(damage);
+      // Snapshot the shooter identity now: ShellFaction is removed before
+      // the damage loop runs. The pair (index, generation) is what the
+      // victim attribution records (bare indices are reused).
+      this.hitShooterIndices.push(
+        Number(shell.getValue(ShellFaction, 'shooterIndex')),
+      );
+      this.hitShooterGenerations.push(
+        Number(shell.getValue(ShellFaction, 'shooterGeneration')),
+      );
     }
 
     for (let i = 0; i < this.hit.length; i++) {
@@ -305,13 +298,105 @@ export class ShellHitSystem extends createSystem({
     this.dying.length = 0;
     for (const core of collectSortedEntities(
       this.queries.cores.entities,
-      this.sortedCores,
+      this.sortedDying,
     )) {
       if (Number(core.getValue(Health, 'current')) <= 0) this.dying.push(core);
     }
     for (const core of this.dying) {
       if (this.corePositions.has(core.index)) this.kill(core);
     }
+  }
+
+  /**
+   * Which core (if any) this shell consumes this frame.
+   *
+   * A **bound** shell (`ShellFaction.targetIndex >= 0` — every locked
+   * defender shot) tests only its own target and nothing it happens to fly
+   * past (Q3): a stray hull must never absorb a guaranteed-hit ball, or
+   * "locked means hit" would be a lie whenever a scout crosses the arc. It
+   * strikes on geometry, or on the arrival deadline the launch solve stamped
+   * into `BallisticFlight.duration` — the same "the lock is the guarantee"
+   * rule the boss laser applies to its `lockedCoreIndex`, and the reason a
+   * target that changes velocity after launch still takes the hit.
+   *
+   * A target that died mid-flight resolves to nothing: the shell sails on
+   * and splashes down with no damage event (Q3).
+   *
+   * A **free** shell (every attacker shot) keeps the original behaviour: the
+   * first opposing core in entity.index order whose consume radius this
+   * frame's motion segment crosses.
+   */
+  private resolveStruckCore(
+    shell: Entity,
+    coresInOrder: Entity[],
+    faction: string,
+    px: number,
+    py: number,
+    pz: number,
+    sx: number,
+    sy: number,
+    sz: number,
+  ): Entity | null {
+    const boundIndex = Number(shell.getValue(ShellFaction, 'targetIndex'));
+    const boundGeneration = Number(
+      shell.getValue(ShellFaction, 'targetGeneration'),
+    );
+    if (boundIndex >= 0 && boundGeneration >= 0) {
+      for (const core of coresInOrder) {
+        if (core.index !== boundIndex) continue;
+        if (core.generation !== boundGeneration) continue;
+        if (String(core.getValue(HitCore, 'faction')) === faction) return null;
+        const position = this.corePositions.get(core.index);
+        if (!position) return null;
+        const radius =
+          Number(core.getValue(HitCore, 'radius')) * COMBAT.shellHitRadiusScale;
+        if (
+          distanceSqToSegment(
+            position.x,
+            position.y,
+            position.z,
+            px,
+            py,
+            pz,
+            sx,
+            sy,
+            sz,
+          ) <=
+          radius * radius
+        ) {
+          return core;
+        }
+        const duration = Number(shell.getValue(BallisticFlight, 'duration'));
+        const elapsed = Number(shell.getValue(BallisticFlight, 'elapsed'));
+        return duration > 0 && elapsed >= duration ? core : null;
+      }
+      return null;
+    }
+    for (const core of coresInOrder) {
+      if (String(core.getValue(HitCore, 'faction')) === faction) continue;
+      const position = this.corePositions.get(core.index);
+      if (!position) continue;
+      const radius =
+        Number(core.getValue(HitCore, 'radius')) * COMBAT.shellHitRadiusScale;
+      // Segment-to-point keeps fast shells from tunnelling through a core.
+      if (
+        distanceSqToSegment(
+          position.x,
+          position.y,
+          position.z,
+          px,
+          py,
+          pz,
+          sx,
+          sy,
+          sz,
+        ) <=
+        radius * radius
+      ) {
+        return core;
+      }
+    }
+    return null;
   }
 
   /**

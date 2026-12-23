@@ -613,6 +613,52 @@ export const COMBAT = {
   /** Damping ratio (1 = critically damped): 0.55 leaves a small rebound. */
   recoilDamping: 0.55,
   /**
+   * Defender lock range (m) — D4. Measured as the **3D distance from the
+   * muzzle to the target's hit core**, not a horizontal distance: the
+   * reachable domain is the sphere of this radius around the muzzle, so a
+   * high target's horizontal reach is `sqrt(R^2 - dy^2)` (bombardier core
+   * 2.30 m above the muzzle → 7.14 m horizontal, see
+   * `plan/verify/05-near-field.mjs`).
+   *
+   * Range is the **only admission condition** for a lock (D6): rule 2 and
+   * rule 3 both refuse a target outside it, and the shell that follows is
+   * solved rather than aimed, so a locked target is always hit.
+   *
+   * ⚠️ The thinnest margin in the project is the pirate ship's fire line at
+   * 6.95 m (0.55 m of headroom, `plan/verify/03-range-7p5-margin.mjs`). That
+   * margin exists only because `SHIP_STOP_Z_MIN` keeps the berth band
+   * 1.5 m inside the ocean centre (`level-config.ts`, "the knob to turn when
+   * attackers should close in / pull back"). Push the berth band further out
+   * and 7.5 m stops covering the fire line — re-run 03 before changing
+   * either number.
+   */
+  cannonRange: 7.5,
+  /**
+   * Horizontal speed (m/s) of a **locked** defender shell. Locked shots are
+   * vacuum intercepts (`solveIntercept`, drag 0), so this fixes the flight
+   * time as `horizontalDistance / speed` and the solver derives vy. The
+   * value deliberately equals `pirateShellSpeed` (plan §4.4 reuses it) but
+   * is its own knob: retuning attacker shell speed must not silently change
+   * the defender's arc, its flight time or its lead requirement.
+   */
+  defenderInterceptSpeed: 10,
+  /**
+   * Barrel half-angle (degrees) inside which the muzzle counts as "roughly
+   * pointing at" a target — the rule 3 designation test (plan §4.3). After
+   * the weapon-layer switch the barrel no longer decides where the shell
+   * flies (the launch is solved), so this is purely the player's targeting
+   * affordance: too tight and designation is fiddly, too loose and the
+   * wrong enemy gets locked. Measured by `plan/verify/11-aim-designation.mjs`.
+   */
+  aimLockToleranceDeg: 8,
+  /**
+   * Auto-track slew rate (deg/s) while a cannon holds a lock: the barrel
+   * eases onto the solved yaw/pitch instead of snapping. Presentation only —
+   * the launch solve never reads the barrel — but a snap reads as a glitch
+   * and a slow barrel reads as a miss.
+   */
+  autoAimDegPerSec: 240,
+  /**
    * Hit-core radii (m): a shell within this 3D distance of an opposing
    * faction's hit_core is consumed. The pirate core sits at bounding-box
    * centre (hull + sail, ~0.38 m above the waterline), so 0.5 reaches down

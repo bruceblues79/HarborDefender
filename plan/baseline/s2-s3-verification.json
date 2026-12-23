@@ -1,0 +1,994 @@
+{
+  "schema": "harbor-defender/s2-s3-verification@1",
+  "generatedBy": "plan/baseline/run-s2-s3-verify.mjs",
+  "allOk": true,
+  "checks": [
+    {
+      "name": "S2-1 无敌人攻击 + 无操作 → 零开火",
+      "ok": true
+    },
+    {
+      "name": "S2-2 锁第一个攻击者，被别的敌人打不换目标",
+      "ok": true
+    },
+    {
+      "name": "S2-3 手动锁定无视挨打；目标死后规则 2 恢复",
+      "ok": true
+    },
+    {
+      "name": "S2-4 射程外不可锁",
+      "ok": true
+    },
+    {
+      "name": "S2-5 8 条状态迁移逐条覆盖",
+      "ok": true
+    },
+    {
+      "name": "S2-6 拖拽期间自动攻击暂停",
+      "ok": true
+    },
+    {
+      "name": "S2-7 锁定跟随活体目标 + 每帧校验",
+      "ok": true
+    },
+    {
+      "name": "S2-8 WP6 抽象：规则层容纳空域锁",
+      "ok": true
+    },
+    {
+      "name": "S2-10 unattributed 全程为 0",
+      "ok": true
+    },
+    {
+      "name": "S2-11 跨局重置后规则 2 重新生效",
+      "ok": true
+    },
+    {
+      "name": "S3-1 hot 覆盖真实可达域",
+      "ok": true
+    },
+    {
+      "name": "S3-2 射程外 hot 不变色",
+      "ok": true
+    },
+    {
+      "name": "S3-3 弧线覆盖射程球（无 6.52 m 缺口）",
+      "ok": true
+    },
+    {
+      "name": "S3-5/S3-6 提前量生效 + 锁定必中率 100%",
+      "ok": true
+    },
+    {
+      "name": "S3-7 目标中途死亡符合 Q3",
+      "ok": true
+    },
+    {
+      "name": "S3-8 拖拽灵敏度实测（真实指针事件）",
+      "ok": true
+    }
+  ],
+  "s2_1_zeroFireWhenIdle": {
+    "ok": true,
+    "defenders": [
+      {
+        "index": 145,
+        "fireControl": {
+          "state": "idle",
+          "lockKind": "none",
+          "targetIndex": -1,
+          "targetGeneration": -1,
+          "range": 7.5,
+          "pendingAttackerIndex": -1,
+          "pendingAttackerGeneration": -1,
+          "seenSerial": 0,
+          "aimHot": false,
+          "aimTargetIndex": -1,
+          "aimTargetGeneration": -1
+        }
+      },
+      {
+        "index": 147,
+        "fireControl": {
+          "state": "idle",
+          "lockKind": "none",
+          "targetIndex": -1,
+          "targetGeneration": -1,
+          "range": 7.5,
+          "pendingAttackerIndex": -1,
+          "pendingAttackerGeneration": -1,
+          "seenSerial": 0,
+          "aimHot": false,
+          "aimTargetIndex": -1,
+          "aimTargetGeneration": -1
+        }
+      },
+      {
+        "index": 149,
+        "fireControl": {
+          "state": "idle",
+          "lockKind": "none",
+          "targetIndex": -1,
+          "targetGeneration": -1,
+          "range": 7.5,
+          "pendingAttackerIndex": -1,
+          "pendingAttackerGeneration": -1,
+          "seenSerial": 0,
+          "aimHot": false,
+          "aimTargetIndex": -1,
+          "aimTargetGeneration": -1
+        }
+      }
+    ],
+    "defenderFireCount": 0,
+    "boundShotCount": 0,
+    "steps": 600
+  },
+  "s2_2_firstAttackerLocked": {
+    "ok": true,
+    "cannon": 145,
+    "A": 155,
+    "B": 156,
+    "before": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 0,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterA": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 155,
+      "targetGeneration": 0,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterB": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 155,
+      "targetGeneration": 0,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 2,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "hits": 2
+  },
+  "s2_3_manualLockIgnoresHits": {
+    "ok": true,
+    "cannon": 145,
+    "A": 156,
+    "B": 155,
+    "aim": {
+      "ok": true,
+      "yawDeg": -19.361877468972025,
+      "pitchDeg": 28.21682563561428,
+      "distance": 6.910883826211876
+    },
+    "duringDrag": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 0,
+      "aimHot": true,
+      "aimTargetIndex": 156,
+      "aimTargetGeneration": 1
+    },
+    "afterRelease": {
+      "state": "manual",
+      "lockKind": "entity",
+      "targetIndex": 156,
+      "targetGeneration": 1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 0,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterBHit": {
+      "state": "manual",
+      "lockKind": "entity",
+      "targetIndex": 156,
+      "targetGeneration": 1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterADeath": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterSecondBHit": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 155,
+      "targetGeneration": 1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 2,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    }
+  },
+  "s2_4_outOfRangeNotLockable": {
+    "ok": true,
+    "cannon": 145,
+    "far": 155,
+    "distance": {
+      "defenderIndex": 145,
+      "defenderMuzzle": [
+        -0.7175,
+        1.0802,
+        -1.4615
+      ],
+      "targetIndex": 155,
+      "targetUnitType": "pirate-ship",
+      "distance": 9.306,
+      "horizontal": 9.3059
+    },
+    "after": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "defenderFireCount": 0
+  },
+  "s2_5_transitions": {
+    "ok": true,
+    "rows": [
+      {
+        "name": "idle + 挨打(A) → retaliate(A)",
+        "before": {
+          "state": "idle",
+          "target": -1
+        },
+        "event": "hit by A",
+        "after": {
+          "state": "retaliate",
+          "target": 155
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "retaliate(A) + A 死 → idle",
+        "before": {
+          "state": "retaliate",
+          "target": 155
+        },
+        "event": "A dies",
+        "after": {
+          "state": "idle",
+          "target": -1
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "retaliate(A) + 挨打(B≠A) → 不变",
+        "before": {
+          "state": "retaliate",
+          "target": 157
+        },
+        "event": "hit by B",
+        "after": {
+          "state": "retaliate",
+          "target": 157
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "retaliate(A) + 手动松手(T) → manual(T) 抢占",
+        "before": {
+          "state": "retaliate",
+          "target": 157
+        },
+        "event": "release with designation T",
+        "after": {
+          "state": "manual",
+          "target": 156
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "manual(T) + 挨打 → 不变",
+        "before": {
+          "state": "manual",
+          "target": 156
+        },
+        "event": "hit by B",
+        "after": {
+          "state": "manual",
+          "target": 156
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "manual(T) + T 死 → idle",
+        "before": {
+          "state": "manual",
+          "target": 156
+        },
+        "event": "T dies",
+        "after": {
+          "state": "idle",
+          "target": -1
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "锁定中 + 开始拖拽 → 自动攻击暂停",
+        "before": {
+          "state": "retaliate",
+          "target": 157
+        },
+        "event": "drag starts",
+        "after": {
+          "state": "retaliate",
+          "target": 157,
+          "firesDuring": 1,
+          "firesBefore": 1
+        },
+        "expect": true,
+        "ok": true
+      },
+      {
+        "name": "idle + 射程外攻击者 → 不可锁",
+        "before": {
+          "state": "idle",
+          "target": -1
+        },
+        "event": "hit by out-of-range attacker",
+        "after": {
+          "state": "idle",
+          "target": -1
+        },
+        "expect": true,
+        "ok": true
+      }
+    ]
+  },
+  "s2_6_dragSuspendsAutoAttack": {
+    "ok": true,
+    "cannon": 145,
+    "A": 157,
+    "locked": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 157,
+      "targetGeneration": 5,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "duringState": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 157,
+      "targetGeneration": 5,
+      "range": 7.5,
+      "pendingAttackerIndex": 157,
+      "pendingAttackerGeneration": 5,
+      "seenSerial": 3,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "firesBefore": 0,
+    "firesDuringDrag": 0,
+    "firesAfterRelease": 2
+  },
+  "s2_7_lockFollowsLiveTarget": {
+    "ok": true,
+    "cannon": 145,
+    "mover": 157,
+    "generation": 6,
+    "atLock": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 157,
+      "targetGeneration": 6,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "posAtLock": [
+      1.9153,
+      1.0388,
+      -7.9737
+    ],
+    "samples": [
+      {
+        "step": 0,
+        "target": 157,
+        "state": "retaliate",
+        "core": [
+          1.9086,
+          1.0388,
+          -7.9737
+        ]
+      },
+      {
+        "step": 40,
+        "target": 157,
+        "state": "retaliate",
+        "core": [
+          1.6419,
+          1.0388,
+          -7.9737
+        ]
+      },
+      {
+        "step": 80,
+        "target": 157,
+        "state": "retaliate",
+        "core": [
+          1.3753,
+          1.0388,
+          -7.9737
+        ]
+      },
+      {
+        "step": 120,
+        "target": 157,
+        "state": "retaliate",
+        "core": [
+          1.1086,
+          1.0388,
+          -7.9737
+        ]
+      },
+      {
+        "step": 160,
+        "target": 157,
+        "state": "retaliate",
+        "core": [
+          0.8419,
+          1.0388,
+          -7.9737
+        ]
+      },
+      {
+        "step": 200,
+        "target": 157,
+        "state": "retaliate",
+        "core": [
+          0.5753,
+          1.0388,
+          -7.9737
+        ]
+      }
+    ],
+    "movedDistance": 1.3399999999999999,
+    "afterDeath": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 2,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    }
+  },
+  "s2_8_airspaceAbstraction": {
+    "ok": true,
+    "fireControl": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 0,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    }
+  },
+  "s2_10_unattributedZero": {
+    "ok": true,
+    "cores": [
+      {
+        "coreIndex": 145,
+        "unattributed": 0,
+        "serial": 2
+      },
+      {
+        "coreIndex": 147,
+        "unattributed": 0,
+        "serial": 0
+      },
+      {
+        "coreIndex": 149,
+        "unattributed": 0,
+        "serial": 0
+      },
+      {
+        "coreIndex": 155,
+        "unattributed": 0,
+        "serial": 1
+      },
+      {
+        "coreIndex": 157,
+        "unattributed": 0,
+        "serial": 0
+      }
+    ]
+  },
+  "s2_11_roundReset": {
+    "ok": true,
+    "cannon": 145,
+    "A": 157,
+    "B": 155,
+    "before": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 157,
+      "targetGeneration": 8,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterReset": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 0,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "afterNewHit": {
+      "state": "retaliate",
+      "lockKind": "entity",
+      "targetIndex": 155,
+      "targetGeneration": 7,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    }
+  },
+  "s3_1_hotCoversReachableDomain": {
+    "ok": true,
+    "rows": [
+      {
+        "unitType": "pirate-ship",
+        "x": -1.7,
+        "z": -8,
+        "distance": 6.57594355477276,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "pirate-ship",
+        "x": -0.85,
+        "z": -8,
+        "distance": 6.5152388724636845,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "pirate-ship",
+        "x": 0,
+        "z": -8,
+        "distance": 6.552294815352781,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "pirate-ship",
+        "x": 0.85,
+        "z": -8,
+        "distance": 6.701452273663182,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "pirate-ship",
+        "x": 1.7,
+        "z": -8,
+        "distance": 6.948397281060296,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "bombardier",
+        "x": -1.7,
+        "z": -6.2,
+        "distance": 5.397467992861619,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "bombardier",
+        "x": -0.85,
+        "z": -6.2,
+        "distance": 5.302565795785933,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "bombardier",
+        "x": 0,
+        "z": -6.2,
+        "distance": 5.351325697209266,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "bombardier",
+        "x": 0.85,
+        "z": -6.2,
+        "distance": 5.5212819529751025,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "bombardier",
+        "x": 1.7,
+        "z": -6.2,
+        "distance": 5.8143479244869285,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "ornithopter",
+        "x": -1.7,
+        "z": -6.75,
+        "distance": 5.5659272736109955,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "ornithopter",
+        "x": -0.85,
+        "z": -6.75,
+        "distance": 5.460267691939426,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "ornithopter",
+        "x": 0,
+        "z": -6.75,
+        "distance": 5.507747272604454,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "ornithopter",
+        "x": 0.85,
+        "z": -6.75,
+        "distance": 5.684557322240745,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      },
+      {
+        "unitType": "ornithopter",
+        "x": 1.7,
+        "z": -6.75,
+        "distance": 5.972845236828878,
+        "aimHot": true,
+        "aimTarget": 157,
+        "ok": true
+      }
+    ]
+  },
+  "s3_2_hotFalseOutOfRange": {
+    "ok": true,
+    "rows": [
+      {
+        "x": 1.7,
+        "z": -10.5,
+        "distance": 9.34807993626939,
+        "aimHot": false,
+        "aimTarget": -1,
+        "ok": true
+      },
+      {
+        "x": -1.7,
+        "z": -10.5,
+        "distance": 9.082872764752056,
+        "aimHot": false,
+        "aimTarget": -1,
+        "ok": true
+      },
+      {
+        "x": 0,
+        "z": -11,
+        "distance": 9.560063809997239,
+        "aimHot": false,
+        "aimTarget": -1,
+        "ok": true
+      }
+    ]
+  },
+  "s3_3_arcReachesRangeSphere": {
+    "ok": true,
+    "rows": [
+      {
+        "unitType": "pirate-ship",
+        "coreY": 1.04,
+        "horizontalReach": 7.349721407506818,
+        "z": -8.798521407506819,
+        "distance": 7.360987059471878,
+        "aimHot": true,
+        "ok": true
+      },
+      {
+        "unitType": "ornithopter",
+        "coreY": 2.3,
+        "horizontalReach": 7.2533138590233355,
+        "z": -8.713313859023335,
+        "distance": 7.4175847345905765,
+        "aimHot": true,
+        "ok": true
+      },
+      {
+        "unitType": "bombardier",
+        "coreY": 3.3,
+        "horizontalReach": 7.028356716747949,
+        "z": -8.476556716747949,
+        "distance": 7.456557750135302,
+        "aimHot": true,
+        "ok": true
+      }
+    ]
+  },
+  "s3_5_s3_6_leadAndGuaranteedHit": {
+    "ok": true,
+    "boundShotCount": 6,
+    "boundHitCount": 6,
+    "boundTargetGoneCount": 0,
+    "boundQ3MissCount": 0,
+    "liveShots": 6,
+    "liveLanded": 6,
+    "guaranteedHitRatio": 1,
+    "startCore": [
+      2.2122,
+      1.0388,
+      -7.9762
+    ],
+    "endCore": [
+      -2.9878,
+      1.0388,
+      -7.9762
+    ],
+    "targetMoved": 5.2,
+    "sample": [
+      {
+        "step": 81,
+        "time": 1.35,
+        "shellIndex": 17,
+        "targetIndex": 157,
+        "targetGeneration": 30,
+        "targetGone": false,
+        "landed": true,
+        "q3Miss": false
+      },
+      {
+        "step": 254,
+        "time": 4.2333,
+        "shellIndex": 18,
+        "targetIndex": 157,
+        "targetGeneration": 30,
+        "targetGone": false,
+        "landed": true,
+        "q3Miss": false
+      },
+      {
+        "step": 424,
+        "time": 7.0667,
+        "shellIndex": 17,
+        "targetIndex": 157,
+        "targetGeneration": 30,
+        "targetGone": false,
+        "landed": true,
+        "q3Miss": false
+      },
+      {
+        "step": 597,
+        "time": 9.95,
+        "shellIndex": 17,
+        "targetIndex": 157,
+        "targetGeneration": 30,
+        "targetGone": false,
+        "landed": true,
+        "q3Miss": false
+      },
+      {
+        "step": 761,
+        "time": 12.6833,
+        "shellIndex": 17,
+        "targetIndex": 157,
+        "targetGeneration": 30,
+        "targetGone": false,
+        "landed": true,
+        "q3Miss": false
+      },
+      {
+        "step": 934,
+        "time": 15.5667,
+        "shellIndex": 17,
+        "targetIndex": 157,
+        "targetGeneration": 30,
+        "targetGone": false,
+        "landed": true,
+        "q3Miss": false
+      }
+    ]
+  },
+  "s3_7_targetDiesMidFlight": {
+    "ok": true,
+    "cannon": 145,
+    "A": 157,
+    "guard": 82,
+    "airborneBefore": 1,
+    "boundTargetGoneCount": 1,
+    "boundQ3MissCount": 1,
+    "boundShots": [
+      {
+        "step": 167,
+        "time": 2.7833,
+        "shellIndex": 17,
+        "targetIndex": 157,
+        "targetGeneration": 31,
+        "targetGone": true,
+        "landed": false,
+        "q3Miss": true
+      }
+    ],
+    "after": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 1,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    }
+  },
+  "s3_8_dragSensitivity": {
+    "ok": true,
+    "pixels": 60,
+    "yawDeltaDeg": -24.000011444091797,
+    "pitchDeltaDeg": 22.5,
+    "degreesPerPixel": 0.40000019073486326,
+    "expectedDegreesPerPixel": 0.4,
+    "screen": {
+      "ok": true,
+      "x": 507.0492303870225,
+      "y": 517.1747634427678,
+      "width": 1280,
+      "height": 720
+    },
+    "before": {
+      "state": "idle",
+      "lockKind": "none",
+      "targetIndex": -1,
+      "targetGeneration": -1,
+      "range": 7.5,
+      "pendingAttackerIndex": -1,
+      "pendingAttackerGeneration": -1,
+      "seenSerial": 0,
+      "aimHot": false,
+      "aimTargetIndex": -1,
+      "aimTargetGeneration": -1
+    },
+    "mid": {
+      "yawDeg": -24.000011444091797,
+      "pitchDeg": 22.5,
+      "dragging": true
+    },
+    "after": {
+      "yawDeg": -24.000011444091797,
+      "pitchDeg": 22.5,
+      "dragging": false,
+      "fc": {
+        "state": "idle",
+        "lockKind": "none",
+        "targetIndex": -1,
+        "targetGeneration": -1,
+        "range": 7.5,
+        "pendingAttackerIndex": -1,
+        "pendingAttackerGeneration": -1,
+        "seenSerial": 0,
+        "aimHot": false,
+        "aimTargetIndex": -1,
+        "aimTargetGeneration": -1
+      }
+    }
+  }
+}

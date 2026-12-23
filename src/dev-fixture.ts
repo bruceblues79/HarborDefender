@@ -160,6 +160,9 @@ interface ShellSnap {
   faction: string;
   unitType: string;
   damageMul: number;
+  /** Lock binding read before the tags are dropped; -1 = free shot. */
+  targetIndex: number;
+  targetGeneration: number;
   x: number;
   y: number;
   z: number;
@@ -271,6 +274,30 @@ export interface FixtureReport {
     }>;
     defenderHealthTotal: number;
     attackerHpRemaining: number;
+    /** Lock-bound defender shots: total, hits on the bound target, misses. */
+    boundShotCount: number;
+    boundHitCount: number;
+    /**
+     * Bound shots that hit nothing because the target had already died (Q3).
+     * Strictly `targetGone && !landed` — a kill shot is `targetGone && landed`
+     * and is a hit, not a Q3 miss.
+     */
+    boundQ3MissCount: number;
+    /**
+     * Bound shots whose target was no longer in the snapshot after the step.
+     * Includes kill shots; use `boundQ3MissCount` for the Q3 exemption.
+     */
+    boundTargetGoneCount: number;
+    boundShots: Array<{
+      step: number;
+      time: number;
+      shellIndex: number;
+      targetIndex: number;
+      targetGeneration: number;
+      targetGone: boolean;
+      landed: boolean;
+      q3Miss: boolean;
+    }>;
   };
   events: FixtureEvent[];
   stateSequence: Array<{
@@ -302,6 +329,8 @@ export class DevFixture {
 
   private readonly coreNodes = new Map<number, Vector3>();
   private readonly scratch = new Vector3();
+  private readonly pivotScratch = new Vector3();
+  private readonly muzzleScratch = new Vector3();
 
   private time = 0;
   private steps = 0;
@@ -328,6 +357,25 @@ export class DevFixture {
       step: number;
     }
   >();
+  /**
+   * Exact ledger of lock-bound defender shots (S3-6). Deliberately not the
+   * heuristic shell↔core pairing the event stream uses: a bound shell can
+   * only damage the core it is bound to, so "did that core lose health on
+   * the step the shell vanished" is the single source of truth.
+   */
+  private readonly boundShots: Array<{
+    step: number;
+    time: number;
+    shellIndex: number;
+    targetIndex: number;
+    targetGeneration: number;
+    /** The bound target's core was gone by the time the shell vanished. */
+    targetGone: boolean;
+    /** The bound target lost health on the step the shell vanished. */
+    landed: boolean;
+    /** Q3: target already dead, so this shell damaged nothing. */
+    q3Miss: boolean;
+  }> = [];
   private prev: Snapshot | null = null;
   private deathCounter = 0;
 
@@ -551,6 +599,10 @@ export class DevFixture {
     this.stateSequence = [];
     this.lastStateKey.clear();
     this.shellLedger.clear();
+    // The bound-shot ledger is per-scenario: a scenario that reads
+    // `boundShotCount === 0` to mean "this scenario has not fired yet" must
+    // not inherit the previous scenario's shots.
+    this.boundShots.length = 0;
     this.prev = null;
   }
 
@@ -588,6 +640,11 @@ export class DevFixture {
    * the director's random stop roll. `stopped` (default true) skips the
    * sail-in so the unit is at the berth immediately. `holdFire` parks its
    * fire cadence until `forceFire` (or `releaseFire`).
+   *
+   * `targetX` / `targetZ` override the march target, which otherwise defaults
+   * to the berth itself (remaining distance 0, i.e. the unit stops at once).
+   * A mover is what S2-7 / S3-5 need: a lock has to follow a core that is
+   * actually travelling, and a lead has to be computed against real velocity.
    */
   spawnAt(
     unitType: string,
@@ -598,6 +655,8 @@ export class DevFixture {
       holdFire?: boolean;
       fireLineZ?: number;
       rotationY?: number;
+      targetX?: number;
+      targetZ?: number;
     },
   ): number | null {
     const def = UNIT_TYPES[unitType];
@@ -611,8 +670,8 @@ export class DevFixture {
       if (opts.rotationY !== undefined) object.rotation.y = opts.rotationY;
       object.updateMatrixWorld(true);
     }
-    entity.setValue(ShipMovement, 'targetX', opts.x);
-    entity.setValue(ShipMovement, 'targetZ', opts.z);
+    entity.setValue(ShipMovement, 'targetX', opts.targetX ?? opts.x);
+    entity.setValue(ShipMovement, 'targetZ', opts.targetZ ?? opts.z);
     entity.setValue(ShipMovement, 'state', opts.stopped === false ? 'moving' : 'stopped');
 
     if (entity.hasComponent(PirateCannon)) {
@@ -790,8 +849,129 @@ export class DevFixture {
     return { ok: false, kind: 'unarmed' };
   }
 
-  /** Non-mutating component-role read for a live entity (S1/S2 scenarios). */
-  entityRole(entityIndex: number): {
+  /**
+   * Open a drag session on a cannon by stamping the same whole-gesture tag
+   * CannonAimSystem anchors. This drives the **rules layer's** view of a
+   * drag; it does not synthesise pointer input, so it cannot prove anything
+   * about drag sensitivity (that is S3-8 and needs real pointer events).
+   */
+  beginDrag(entityIndex: number): boolean {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity || !entity.hasComponent(CannonAim)) return false;
+    entity.addComponent(AimDragging);
+    return true;
+  }
+
+  /** Close a drag session; the rules layer sees the release edge next frame. */
+  endDrag(entityIndex: number): boolean {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity || !entity.hasComponent(AimDragging)) return false;
+    entity.removeComponent(AimDragging);
+    return true;
+  }
+
+  /** Write the barrel pose directly, clamped to the entity's own envelope. */
+  setAim(entityIndex: number, yawDeg: number, pitchDeg: number): boolean {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity || !entity.hasComponent(CannonAim)) return false;
+    const yawRange = Number(entity.getValue(CannonAim, 'yawRangeDeg'));
+    entity.setValue(
+      CannonAim,
+      'yawDeg',
+      Math.max(-yawRange, Math.min(yawRange, yawDeg)),
+    );
+    entity.setValue(
+      CannonAim,
+      'pitchDeg',
+      Math.max(
+        Number(entity.getValue(CannonAim, 'pitchMinDeg')),
+        Math.min(Number(entity.getValue(CannonAim, 'pitchMaxDeg')), pitchDeg),
+      ),
+    );
+    return true;
+  }
+
+  /**
+   * Point a cannon's barrel at a target core using the same vacuum solve the
+   * rules layer uses for auto-tracking, and report the solved pose. Used to
+   * build rule 3 scenarios without hand-computing angles.
+   */
+  aimAt(
+    entityIndex: number,
+    targetCoreIndex: number,
+  ): { ok: boolean; yawDeg: number; pitchDeg: number; distance: number } {
+    const fail = { ok: false, yawDeg: 0, pitchDeg: 0, distance: 0 };
+    const cannon = this.world.entityManager.getEntityByIndex(entityIndex);
+    const target = this.world.entityManager.getEntityByIndex(targetCoreIndex);
+    if (!cannon || !target) return fail;
+    const pivot = cannon.object3D?.getObjectByName('gun_rotate');
+    const muzzle = cannon.object3D?.getObjectByName('muzzle');
+    if (!pivot || !muzzle) return fail;
+    if (!this.worldCorePos(target, this.scratch)) return fail;
+    const coreX = this.scratch.x;
+    const coreY = this.scratch.y;
+    const coreZ = this.scratch.z;
+    pivot.getWorldPosition(this.pivotScratch);
+    muzzle.getWorldPosition(this.muzzleScratch);
+    const dx = coreX - this.pivotScratch.x;
+    const dy = coreY - this.pivotScratch.y;
+    const dz = coreZ - this.pivotScratch.z;
+    const horizontal = Math.hypot(dx, dz);
+    if (horizontal < 1e-6) return fail;
+    const tau = horizontal / COMBAT.defenderInterceptSpeed;
+    const vy = dy / tau + 0.5 * COMBAT.gravity * tau;
+    const yawDeg = (Math.atan2(-dx, -dz) * 180) / Math.PI;
+    const pitchDeg =
+      (Math.atan2(vy, COMBAT.defenderInterceptSpeed) * 180) / Math.PI;
+    this.setAim(entityIndex, yawDeg, pitchDeg);
+    return {
+      ok: true,
+      yawDeg,
+      pitchDeg,
+      distance: Math.hypot(
+        coreX - this.muzzleScratch.x,
+        coreY - this.muzzleScratch.y,
+        coreZ - this.muzzleScratch.z,
+      ),
+    };
+  }
+
+  /** Read one entity's `FireControl` component (null when it carries none). */
+  fireControl(entityIndex: number): Record<string, unknown> | null {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity) return null;
+    return this.readFireControl(entity);
+  }
+
+  /**
+   * Canvas-space pixel position of a cannon's hit core, plus the canvas
+   * rect. S3-8 needs real pointer events, and a pointer event is only
+   * meaningful if it lands on the barrel — this is what turns "somewhere on
+   * screen" into "on that cannon".
+   */
+  screenPosition(entityIndex: number): {
+    ok: boolean;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } {
+    const fail = { ok: false, x: 0, y: 0, width: 0, height: 0 };
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity || !this.worldCorePos(entity, this.scratch)) return fail;
+    const canvas = this.world.renderer.domElement;
+    const rect = canvas.getBoundingClientRect();
+    const projected = this.scratch.clone().project(this.world.camera);
+    return {
+      ok: true,
+      x: rect.left + ((projected.x + 1) / 2) * rect.width,
+      y: rect.top + ((1 - projected.y) / 2) * rect.height,
+      width: rect.width,
+      height: rect.height,
+    };
+  }
+
+  /** Non-mutating component-role read for a live entity (S1/S2 scenarios). */  entityRole(entityIndex: number): {
     exists: boolean;
     index: number;
     generation: number | null;
@@ -1019,6 +1199,12 @@ export class DevFixture {
         damageMul: shell.hasComponent(ShellFaction)
           ? Number(shell.getValue(ShellFaction, 'damageMul') ?? 1)
           : 1,
+        targetIndex: shell.hasComponent(ShellFaction)
+          ? Number(shell.getValue(ShellFaction, 'targetIndex') ?? -1)
+          : -1,
+        targetGeneration: shell.hasComponent(ShellFaction)
+          ? Number(shell.getValue(ShellFaction, 'targetGeneration') ?? -1)
+          : -1,
         x: object ? object.position.x : 0,
         y: object ? object.position.y : 0,
         z: object ? object.position.z : 0,
@@ -1432,6 +1618,42 @@ export class DevFixture {
     }
     damaged.sort((a, b) => a.core.index - b.core.index);
 
+    // S3-6 exact ledger: for every lock-bound shell that vanished this step,
+    // did the core it was bound to lose health?
+    //
+    // `targetGone` alone is NOT the Q3 exemption: it also fires on the **kill
+    // shot**, where this very shell destroyed the target and the core left
+    // the snapshot in the same step. Reading `targetGone` as "the target had
+    // already died" counted every kill as a Q3 miss (measured: 3 per baseline
+    // run, all of them `targetGone && landed`). The Q3 case is
+    // `targetGone && !landed` — the target was already dead, so the shell
+    // could not damage anything and fell in the water.
+    const damagedKeys = new Set<string>();
+    for (const entry of damaged) {
+      damagedKeys.add(`${entry.core.index}:${entry.core.generation}`);
+    }
+    for (const [shellIndex, snap] of before.shells) {
+      if (after.shells.has(shellIndex)) continue;
+      if (snap.targetIndex < 0 || snap.targetGeneration < 0) continue;
+      const afterCore = after.cores.get(snap.targetIndex);
+      const targetGone =
+        !afterCore || afterCore.generation !== snap.targetGeneration;
+      const landed = damagedKeys.has(
+        `${snap.targetIndex}:${snap.targetGeneration}`,
+      );
+      this.boundShots.push({
+        step: this.steps,
+        time: round(this.time),
+        shellIndex,
+        targetIndex: snap.targetIndex,
+        targetGeneration: snap.targetGeneration,
+        targetGone,
+        landed,
+        /** Q3: the target had already died, so this shell hit nothing. */
+        q3Miss: targetGone && !landed,
+      });
+    }
+
     // Match vanished shells to damaged cores by nearest final position.
     interface Pair {
       dIdx: number;
@@ -1659,6 +1881,7 @@ export class DevFixture {
           destroyed: d.destroyed,
           yawDeg: d.yawDeg,
           pitchDeg: d.pitchDeg,
+          dragging: d.dragging,
           fireControl: d.fireControl,
           position: vec(d.x, d.y, d.z),
         })),
@@ -1690,6 +1913,9 @@ export class DevFixture {
           index: s.index,
           faction: s.faction,
           unitType: s.unitType,
+          // Lock binding (S3-7): -1 / -1 marks a free shell.
+          targetIndex: s.targetIndex,
+          targetGeneration: s.targetGeneration,
           position: vec(s.x, s.y, s.z),
         })),
     };
@@ -1783,6 +2009,12 @@ export class DevFixture {
         deaths,
         defenderHealthTotal: round(defenderHealthTotal),
         attackerHpRemaining: round(attackerHpRemaining),
+        boundShotCount: this.boundShots.length,
+        boundHitCount: this.boundShots.filter((s) => s.landed).length,
+        boundTargetGoneCount: this.boundShots.filter((s) => s.targetGone)
+          .length,
+        boundQ3MissCount: this.boundShots.filter((s) => s.q3Miss).length,
+        boundShots: this.boundShots,
       },
       events: this.events,
       stateSequence: this.stateSequence,
@@ -1818,12 +2050,22 @@ export function installDevFixture(world: World): void {
         holdFire?: boolean;
         fireLineZ?: number;
         rotationY?: number;
+        targetX?: number;
+        targetZ?: number;
       },
     ) => fixture.spawnAt(unitType, opts),
     holdGuns: (index: number, hold: boolean) => fixture.holdGuns(index, hold),
     releaseFire: (index: number) => fixture.releaseFire(index),
     forceFire: (index: number, targetCoreIndex?: number) =>
       fixture.forceFire(index, targetCoreIndex),
+    beginDrag: (index: number) => fixture.beginDrag(index),
+    endDrag: (index: number) => fixture.endDrag(index),
+    setAim: (index: number, yawDeg: number, pitchDeg: number) =>
+      fixture.setAim(index, yawDeg, pitchDeg),
+    aimAt: (index: number, targetCoreIndex: number) =>
+      fixture.aimAt(index, targetCoreIndex),
+    fireControl: (index: number) => fixture.fireControl(index),
+    screenPosition: (index: number) => fixture.screenPosition(index),
     setHealth: (index: number, value: number) =>
       fixture.setHealth(index, value),
     entityInfo: (index: number) => fixture.entityInfo(index),

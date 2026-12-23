@@ -34,6 +34,7 @@ import {
   DamageAttribution,
   DefensePad,
   Destroyed,
+  FireControl,
   GameRng,
   Health,
   HitCore,
@@ -67,6 +68,7 @@ import { createPirateChief } from './scene-assets/pirate-chief.scene-asset.js';
 import { createPirateShip } from './scene-assets/pirate-ship.scene-asset.js';
 import { setChiefPrototype } from './boss-chief-system.js';
 import { resetDamageAttribution } from './damage-attribution.js';
+import { resetFireControl } from './fire-control-system.js';
 import { LevelWaveSystem } from './level-wave-system.js';
 import { createSkyTexture, resolveSunLight } from './procedural-sky-texture.js';
 import { SkyDomeSystem } from './sky-dome-system.js';
@@ -220,6 +222,10 @@ function mountDefenseUnit(
   // Damage attribution input (who last hit this core); written only by the
   // damage paths, read by the fire-control rules layer.
   unitEntity.addComponent(DamageAttribution);
+  // Fire-control rules layer: rule 1 (no lock, no shot), rule 2 (lock the
+  // first attacker), rule 3 (a drag release takes the lock). Added last so
+  // the component order matches the rules layer's reading order.
+  unitEntity.addComponent(FireControl, { range: COMBAT.cannonRange });
   defenseEntities.push({
     entity: unitEntity,
     unit: unitId,
@@ -260,6 +266,12 @@ export function removeDefenseUnit(world: World, slotIndex: number): void {
   entity.removeComponent(Health);
   entity.removeComponent(Destroyed);
   entity.removeComponent(Repairing);
+  // Attribution and fire control are per-life state. Leaving either on the
+  // stripped entity hands the next unit mounted into this slot the previous
+  // occupant's attacker and lock — `mountDefenseUnit` adds them again, and
+  // re-adding a component that is already there keeps the old values.
+  entity.removeComponent(DamageAttribution);
+  entity.removeComponent(FireControl);
   const object3D = entity.object3D;
   if (object3D) {
     object3D.visible = false;
@@ -763,6 +775,11 @@ export function restoreCannons(): void {
     // round's first attacker, and rule 2 could not tell "not hit yet" from
     // "hit last round".
     resetDamageAttribution(entity);
+    // Same argument for the rules layer itself: a lock, a pending attacker
+    // or a consumed serial carried across the boundary would either fire at
+    // a target from the last round or silently swallow the first hit of the
+    // new one.
+    resetFireControl(entity);
   }
 }
 

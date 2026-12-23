@@ -74,7 +74,12 @@
 
 ---
 
-## 2. 现状侦察（改造前的客观事实）
+## 2. 现状侦察（**改造前**的客观事实 —— S2/S3 已落地，本节已过时）
+
+> ⚠️ **本节是 2026-12-23 改造前的快照，保留作历史对照，不要当作当前事实读。**
+> S2/S3 落地后，下面多行描述的行为已经不存在（炮台不再是「冷却归零就开火」、
+> `hot` 不再是「沿弧线采样测半径」、守方壳命中不再是纯几何判定），而**行号指向的
+> 已经是新代码**——引用仍然不越界，但说法不再成立。当前事实见 **§2.5**。
 
 ### 2.1 守方开火与瞄准
 
@@ -116,6 +121,7 @@
 | 优先级 | 系统 |
 |---|---|
 | 5 / 6 | LevelWave / EndlessPlanner |
+| **7** | **FireControl（S2 新增，规则层）** |
 | **8** | **CannonAim** |
 | **9** | **TrajectoryPreview** |
 | 10 | ShipMovement / PropellerSpin |
@@ -126,6 +132,35 @@
 | 15+ | 后坐、闪光、火花、Repair、UI、音频 |
 
 三条伤害路径（11 / 13 / 14）都在死亡清扫（14）之前或同帧，改造不得破坏这个顺序。
+
+**为什么规则层必须在 7（瞄准层 8 / 9 之前）**：`AimDragging` 的 XR 释放路径在
+priority 8 拆 tag，瞄准层在 priority 9 会抢跑清掉 `FireControl` 的瞄准端口；规则层
+在 priority 7 读端口、在下一帧的 release 边沿结算，才不会读到被清掉的值。规则层
+因此**独占**端口的清除权，瞄准层只写不清（见 `src/trajectory-preview-system.ts:493-506`）。
+
+### 2.5 S2/S3 落地后的现状（2026-12-24）
+
+| 现状 | 位置 |
+|---|---|
+| 守方开火门 = `cooldown <= 0 ∧ mayFire()`；`mayFire` 要求有 `FireControl`、未拖拽、`state !== 'idle'`、`lockKind === 'entity'` | `src/cannon-fire-system.ts:171` |
+| 规则层状态机（idle / retaliate / manual）+ 拖拽暂停 + 每帧活体与射程复验 | `src/fire-control-system.ts:111` |
+| release 边沿结算（Q1）：有 designation 则无条件抢占，否则回落到 pending | `src/fire-control-system.ts:237` |
+| 锁定持有活体实体：每帧 `revalidate` 复验活体 + 射程，目标消亡即回 idle | `src/fire-control-system.ts:264` |
+| 自动跟踪把炮管摆到解算出的发射方向（限速 `autoAimDegPerSec`） | `src/fire-control-system.ts:283` |
+| 三道准入：实体对仍活 ∧ 是活体攻击者核 ∧ 实时炮口 3D 距离 ≤ `range` | `src/fire-control-system.ts:338` |
+| `hot` = 射程内 ∧ 射界包络内 ∧ 炮管大致指向**所需发射方向** | `src/trajectory-preview-system.ts:253` |
+| 绑定弹命中：只测绑定的那一个核；几何命中 **或** `elapsed >= duration` 强制命中 | `src/shell-hit-system.ts:211` |
+| 敌核节点解析与核心速度采样的唯一答案（Boss 部件自身无 `ShipMovement`，用有限差分） | `src/core-node.ts:24`、`src/core-node.ts:61` |
+| 跨局重置：`restoreCannons` 调 `resetFireControl`；`removeDefenseUnit` 同时摘 `DamageAttribution` | `src/battle-setup.ts:228`、`src/battle-setup.ts:273` |
+| 系统注册 | `src/index.ts:127` |
+
+新增 knob（`src/level-config.ts`）：`cannonRange: 7.5`（`:635`，3D 球）、
+`defenderInterceptSpeed: 10`（`:644`）、`aimLockToleranceDeg: 8`（`:653`）、
+`autoAimDegPerSec: 240`（`:660`）。
+
+新增组件字段：`FireControl`（`src/components.ts:444`）；
+`ShellFaction.targetIndex / targetGeneration`（`src/components.ts:360`、`src/components.ts:362`）；
+`BallisticFlight.elapsed / duration`（`src/components.ts:223`、`src/components.ts:234`）。
 
 ---
 
@@ -162,7 +197,7 @@ Boss 是硬约束：`fixedTarget` 停在 z=−7.0（`level-config.ts:938, 1234`�
 
 ### 3.3 方案 A 的射程球可解性（`04-vacuum-solve.mjs` + `05-near-field.mjs`）
 
-守方改走真空解算（`drag: 0` + `solveIntercept`，水平速度复用 `COMBAT.pirateShellSpeed = 10`）：
+守方改走真空解算（`drag: 0` + `solveIntercept`），水平速度取**新增的独立 knob** `COMBAT.defenderInterceptSpeed = 10`（`level-config.ts:644`）——值与 `pirateShellSpeed` 相同，但刻意不共用：敌方调速是平衡手段，不该连带改掉守方的射程球形状与仰角范围。
 
 | 敌核高度 | 相对炮口高 | 真实可达水平域 | 仰角范围 |
 |---|---|---|---|
@@ -212,6 +247,10 @@ Boss 是硬约束：`fixedTarget` 停在 z=−7.0（`level-config.ts:938, 1234`�
 | 海盗船 / 轰炸机 / 扑翼机 | 0.375 m | 仍在命中圈内（余量约一半） |
 | **Boss 炮塔** | **0.225 m** | **会脱靶 → 必须打提前量** |
 
+S3 落地实现：目标速度由 `CoreMotionTracker` 每帧有限差分采样（`src/core-node.ts:61`），开火时做 **3 次定点迭代**——每次用上一轮解出的 `tau` 外推目标位置再重解，二阶项收敛到 ~1 mm（`src/cannon-fire-system.ts:226-252`）。速度用只读 `read()` 而非 `sample()`：`sample()` 会覆盖记录位置，用它读速度等于把当前帧的位置写进去。
+
+实测（S3-5/S3-6）：目标横穿射程带 **5.2 m**、6 发绑定弹 **6 发全部命中**，必中率 1.0。
+
 ---
 
 ## 4. 目标架构：三层切分
@@ -244,7 +283,11 @@ shooterIndex:      { type: 'Int32', default: -1 }   // 开火实体的 entity in
 shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 generation
 ```
 
-解析统一走 `src/damage-attribution.ts` 的 `resolveAttacker(world, index, generation)`（`getEntityByIndex` + `active` + `entity.generation === generation`）；受害核心上由 `stampDamageAttribution` 写 `DamageAttribution`（`components.ts:365-382`），`serial` 单调递增供消费者识别新命中。组件有**两个攻击者槽**：`attackerIndex / attackerGeneration / source` 是**最近一次**命中；`firstAttackerIndex / firstAttackerGeneration / firstSource` 是**本局第一个有效攻击者**（规则 2 的锁定对象，后续命中不覆盖）。`unattributed` 统计无 shooter 身份的伤害实例，**必须恒为 0**——非 0 说明有伤害路径漏了归因。
+解析统一走 `src/damage-attribution.ts` 的 `resolveAttacker(world, index, generation)`（`getEntityByIndex` + `active` + `entity.generation === generation`）；受害核心上由 `stampDamageAttribution` 写 `DamageAttribution`（`components.ts:365-382`），`serial` 单调递增供消费者识别新命中。组件有**两个攻击者槽**：`attackerIndex / attackerGeneration / source` 是**最近一次**命中；`firstAttackerIndex / firstAttackerGeneration / firstSource` 是**本局第一个有效攻击者**（仅在槽空时写入，后续命中不覆盖）。`unattributed` 统计无 shooter 身份的伤害实例，**必须恒为 0**——非 0 说明有伤害路径漏了归因。
+
+⚠️ **更正（2026-12-24，S2 落地时发现）**：本节初版写「`firstAttacker*` 是规则 2 的锁定对象」，**这是错的，规则 2 不读它**。`firstAttacker*` 每局只写一次、后续命中不覆盖，A 死后它仍指向 A（`resolveAttacker` 返回 null），于是规则 2 永远锁不到新敌人——「目标死后下次挨打再锁新的」直接失效。
+
+规则 2 的真实输入是 **`serial` 单调边沿 + `attacker*`（最近一次命中）**：`serial > seenSerial` 才算一次新命中，此时读 `attacker*` 并把 `seenSerial` 推进（`src/fire-control-system.ts:173-207`）。这样「第一个打中我的敌人」的正确含义是「**上一次锁定结束之后**第一个打中我的敌人」，而不是「本局第一个」。`firstAttacker*` 保留为 S1-6 回归的观测字段（首次攻击者不被后续命中覆盖），规则层零消费者。
 
 - **炮弹路径**：`ShellHitSystem` 命中时（`shell-hit-system.ts:243-257` 算伤害并快照 shooter 处；`ShellFaction` 在结算前被移除，故快照先于移除）把 `(shooterIndex, shooterGeneration)` 一并交给伤害结算（`applyDamage`，`:305-318`）。三处开火点都要写：`cannon-fire-system.ts:162-167`、`gun-cycle-system.ts:274-280`、`pirate-fire-system.ts:248-253`。
 - **激光路径**：`laser-cycle-system.ts:340-348` 写血处补归因（攻击者 = 激光实体自身；`lockedCoreIndex` 已是同一范式）。
@@ -258,14 +301,17 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 
 ### 4.2 火控状态机（规则层，WP2）
 
-新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:964-1024`）：
+新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:1055`）：
 
 | 字段 | 含义 |
 |---|---|
 | `state` | `'idle' \| 'retaliate' \| 'manual'` |
-| `targetIndex` | 锁定目标的实体 index；−1 = 无 |
-| `range` | 射程（m），武器属性 |
-| `pendingAttackerIndex` | 拖拽期间记录的第一个攻击者（Q1） |
+| `lockKind` | `'none' \| 'entity' \| 'airspace'`——D8 给散蛋炮留的接口位，规则层不实现空域锁 |
+| `targetIndex` / `targetGeneration` | 锁定目标的实体 index + generation；−1 = 无 |
+| `range` | 射程（m），武器属性；准入用**实时炮口**到敌核的 3D 距离 |
+| `pendingAttackerIndex` / `pendingAttackerGeneration` | 拖拽期间记录的第一个攻击者（Q1） |
+| `seenSerial` | 已消费的 `DamageAttribution.serial`；跨局必须归零，否则新局第一下命中会被当成「已消费」 |
+| `aimHot` / `aimTargetIndex` / `aimTargetGeneration` | 瞄准层写入的 designation 端口；**规则层独占清除权** |
 
 状态迁移：
 
@@ -280,20 +326,22 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 | 任意 | 开始拖拽 | **自动攻击暂停**（D5）；归因照记不改状态 |
 | 任意 | 射程外目标 | 不可锁（准入失败） |
 
-**锁定持有活体实体引用，不是位置快照**——敌人会移动（`ship-movement-system.ts:103-106`）。每帧对活体核心查询重新校验，目标消亡即回 idle。
+**锁定持有活体实体引用，不是位置快照**——敌人会移动（`ship-movement-system.ts:103`）。每帧对活体核心查询重新校验，目标消亡即回 idle。
 
-**规则 3 的抢占是无条件的**：这是「手动用瞄准换目标」的语义，也是 Boss 战唯一的出口（D2）。
+**规则 3 的抢占是无条件的**，理由不是手感而是**算术**：§3.4 已经算出规则 2 一旦锁上 Boss 炮塔就是等死——`cannon->islewrath-turret = 2` 配 100 血池要 50 发（142.5 s），期间挨打 752 点、炮台剩 **−652**。也就是说「规则 2 锁住不放」在 Boss 战里等于把炮台送掉，**手动换目标是唯一出口**（D2）。Q2 曾讨论过给规则 2 加脱锁兜底，最终定案为**零改动**：敌方选目标是均匀随机重掷、不看守方火控状态（`free-lock-target-system.ts:70`），脱锁不改变承伤，只会把规则层复杂度换成一个不解决任何问题的分支。
 
 ### 4.3 瞄准层（WP3）
 
-`TrajectoryPreviewSystem` 的 `hot`（`trajectory-preview-system.ts:247-276`）**语义改变**：
+`TrajectoryPreviewSystem` 的 `hot`（`src/trajectory-preview-system.ts:217-242`）**语义改变**：
 
 - 旧：沿真实弹道弧线采样，逐点测敌核半径 → 弧线碰不到 = 打不到。
 - 新：目标在射程内 ∧ 射界包络内 ∧ 炮管大致指向它 → `hot`；弧线降级为演出。
 
-⚠️ 弧线必须**重画成能覆盖 7.5 m 射程球的形状**（§3.3：现行弧线在轰炸机高度只到 6.52 m）。否则玩家会看到「射程圈内、线不变色」。
+⚠️ **第三道门的基准是「所需发射方向」，不是直线视线**（`src/trajectory-preview-system.ts:288`，S3 验收时踩到）：锁定弹是抛物线，炮管必须抬仰角。实测 6.91 m 的海盗船核需要 **28.22°** 仰角而视线近乎水平，按视线算偏差 **28.6°** > 容差 8°，于是 `aimHot` 恒 false——规则 3 整条失效，炮台静默退化成规则 2。基准必须取第二道门已经解出的发射方向 `normalize(HS·ĥ + vy·ŷ)`。
 
-⚠️ 拖拽期间的瞄准手感要重调：`aimDegreesPerPixel: 0.4`（`level-config.ts:594`）、`aimDegreesPerMeterYaw: 100`、`aimDegreesPerMeterPitch: 200`（`:600-602`）是为「拧炮管算抛物线」标定的；瞄准降级为「指向」后，同样的灵敏度可能过冲。
+⚠️ 弧线必须**重画成能覆盖 7.5 m 射程球的形状**（§3.3：现行弧线在轰炸机高度只到 6.52 m）。否则玩家会看到「射程圈内、线不变色」。S3 落地后：无 designation 时沿炮管方向画探针弧线并**裁剪到射程球**，点列因此永远伸到锁能伸到的最远处（`src/trajectory-preview-system.ts:367`）。
+
+⚠️ 拖拽期间的瞄准手感要重调：`aimDegreesPerPixel: 0.4`（`level-config.ts:594`）、`aimDegreesPerMeterYaw: 100`、`aimDegreesPerMeterPitch: 200`（`:600-602`）是为「拧炮管算抛物线」标定的；瞄准降级为「指向」后，同样的灵敏度可能过冲。S3-8 实测浏览器真实指针事件：60 px → −24.000°，即 **0.40000 °/px**，与 knob 吻合，未做重标。
 
 ### 4.4 命中层（WP4）
 
@@ -303,6 +351,13 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 - **必须打提前量**：目标速度 0.4 m/s × 飞行 0.31–0.75 s；Boss 炮塔有效半径 0.225 m < 位移 0.300 m，不打提前量必脱靶（§3.6）。
 - 目标飞行途中死亡：照激光先例——扣血时已无血可扣，自然落空（Q3 已按建议预设）。
 - 顺路撞到的其他敌核：**不拦截、不结算**（Q3 已按建议预设）；只认锁定目标，避免杂兵吸走必中弹；`laser-cycle-system.ts:323-336` 的 collateral 仅作后续扩展参考。
+
+S2/S3 落地实现：
+
+- 绑定字段在 `ShellFaction.targetIndex / targetGeneration`（`src/components.ts:360`、`src/components.ts:362`）；−1 / −1 = 自由弹，走原「按 entity.index 序测第一个异阵营核」的逻辑。
+- **必中不靠几何**：`BallisticFlight.duration` 写入解算出的 `tau`（`src/components.ts:234`），`ShellHitSystem` 里几何命中 **或** `duration > 0 ∧ elapsed >= duration` 都算命中（`src/shell-hit-system.ts:211`）。几何只是让命中发生在正确的视觉时刻，保底是期限。
+- Q3 实测（S3-7）：目标中途死亡，那一发绑定弹 `targetGone: true / landed: false` 落水，锁当帧回 idle；账本里只有这一条记录，没有误伤别的核。
+- 死亡清扫不再复用 `sortedCores`：新增独立的 `sortedDying`（`src/shell-hit-system.ts:137`），修掉「别名共用导致清扫读到已被换掉的数组」这个既有隐患。
 
 ---
 

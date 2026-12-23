@@ -53,8 +53,19 @@ const clamp = (value: number, min: number, max: number): number =>
  *   returns as soon as the ray is back — a grazing pinch no longer loses
  *   the grab.
  *
- * `CannonAim` stays the single truth: this system applies it to the cannon
- * root's yaw and the gun_rotate pivot's pitch every frame, dragging or not.
+ * `CannonAim` stays the single truth for the barrel pose, with **two
+ * writers that never overlap**:
+ *
+ * - this system writes `CannonAim` **only from drag input**, and only while
+ *   a drag session is anchored (`AimDragging` on the cannon);
+ * - `FireControlSystem` writes `CannonAim` **only while the cannon holds a
+ *   lock and is not being dragged**, slewing it onto the solved launch
+ *   direction.
+ *
+ * The two conditions are mutually exclusive, so ownership is explicit rather
+ * than "whoever writes last wins". This system then applies whatever
+ * `CannonAim` holds to the transforms every frame, dragging or not — which
+ * is what makes the hand-off between the two writers invisible.
  */
 export class CannonAimSystem extends createSystem({
   cannons: { required: [CannonAim], excluded: [Destroyed] },

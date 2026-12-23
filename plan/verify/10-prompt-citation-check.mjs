@@ -23,21 +23,21 @@ const single = [
   ['src/level-wave-system.ts', 270, 'setActiveLevelList(endlessList)'],
   ['src/level-config.ts', 457, 'setActiveLevelList'],
   ['src/level-wave-system.ts', 57, 'setActiveLevelList'],
-  ['src/shell-hit-system.ts', 268, 'removeComponent'],
-  ['src/cannon-fire-system.ts', 242, 'removeComponent'],
+  ['src/shell-hit-system.ts', 261, 'removeComponent'],
+  ['src/cannon-fire-system.ts', 356, 'removeComponent'],
   ['src/level-config.ts', 440, 'endlessLevel'],
-  ['src/components.ts', 315, 'ShellFaction'],
+  ['src/components.ts', 328, 'ShellFaction'],
   ['src/free-lock-target-system.ts', 70, 'rollTarget'],
   ['src/pirate-fire-system.ts', 130, 'Re-validate'],
   ['src/laser-cycle-system.ts', 319, 'for (const core'],
-  ['src/trajectory-preview-system.ts', 247, 'touching'],
-  ['src/cannon-aim-system.ts', 171, 'for (const entity'],
-  ['src/shell-hit-system.ts', 305, 'dying'],
+  ['src/trajectory-preview-system.ts', 253, 'pickCandidate'],
+  ['src/cannon-aim-system.ts', 182, 'for (const entity'],
+  ['src/shell-hit-system.ts', 298, 'dying'],
   ['src/ship-movement-system.ts', 103, 'step'],
 ];
 
 const ranges = [
-  ['src/cannon-aim-system.ts', 171, 181, 'yawDeg'],
+  ['src/cannon-aim-system.ts', 182, 192, 'yawDeg'],
   ['src/ship-movement-system.ts', 103, 106, 'step'],
   ['src/free-lock-target-system.ts', 70, 90, 'nextGameRandom'],
   ['src/free-lock-target-system.ts', 46, 53, 'gun'],
@@ -45,8 +45,8 @@ const ranges = [
   ['src/level-config.ts', 440, 446, 'endlessLevel'],
   ['src/laser-cycle-system.ts', 319, 349, 'setValue'],
   ['src/shell-hit-system.ts', 305, 314, 'kill'],
-  ['src/components.ts', 315, 337, 'damageMul'],
-  ['src/trajectory-preview-system.ts', 247, 276, 'hot'],
+  ['src/components.ts', 328, 363, 'damageMul'],
+  ['src/trajectory-preview-system.ts', 217, 242, 'hot'],
 ];
 
 const cache = {};

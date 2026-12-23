@@ -219,6 +219,19 @@ export const BallisticFlight = createComponent('BallisticFlight', {
   vy: { type: 'Float32', default: 0 },
   vz: { type: 'Float32', default: 0 },
   drag: { type: 'Float32', default: 0 },
+  /** Seconds flown; BallisticSystem is the only writer. */
+  elapsed: { type: 'Float32', default: 0 },
+  /**
+   * Arrival deadline (s) for a **lock-bound** shell, 0 = none. A locked
+   * defender shell is solved to arrive at its target exactly at
+   * `duration = horizontalDistance / defenderInterceptSpeed`; ShellHitSystem
+   * honours that deadline so the lock-on guarantee holds even when the
+   * target changed velocity after launch (the visible column may drift, the
+   * hit may not — the boss laser's `lockedCoreIndex` precedent). Free shots
+   * (every attacker shell, every pre-S3 shell) keep 0 and end on geometry,
+   * water or the far edge.
+   */
+  duration: { type: 'Float32', default: 0 },
 });
 
 /**
@@ -334,6 +347,19 @@ export const ShellFaction = createComponent('ShellFaction', {
   shooterIndex: { type: 'Int32', default: -1 },
   /** Generation of the firing entity at launch; -1 = unattributed. */
   shooterGeneration: { type: 'Int32', default: -1 },
+  /**
+   * Entity index of the target this shell is **bound** to; -1 = free shot.
+   *
+   * A bound shell tests only its own target and never anything it happens
+   * to fly past (Q3): a stray hull must not absorb a guaranteed-hit ball,
+   * or "locked means hit" would be a lie whenever a scout crosses the arc.
+   * A target that dies mid-flight simply leaves nothing to hit — the shell
+   * splashes down and no damage event is produced, exactly like the boss
+   * laser's frozen axis.
+   */
+  targetIndex: { type: 'Int32', default: -1 },
+  /** Generation of the bound target at launch; -1 = free shot. */
+  targetGeneration: { type: 'Int32', default: -1 },
 });
 
 /**
@@ -379,6 +405,71 @@ export const DamageAttribution = createComponent('DamageAttribution', {
   firstSource: { type: 'String', default: '' },
   /** Damage instances that arrived without a shooter identity; must stay 0. */
   unattributed: { type: 'Int32', default: 0 },
+});
+
+/**
+ * Defender fire-control state — the **rules layer** (plan §4.2). Weapon
+ * agnostic: it knows what is locked and who may fire, never how the shell
+ * flies or how a hit is decided.
+ *
+ * - rule 1: a cannon with `state === 'idle'` never fires.
+ * - rule 2: the first enemy that damages the cannon becomes its lock
+ *   (`retaliate`); later hits never retarget it; when the target dies the
+ *   cannon returns to `idle` and the **next** hit locks a new one.
+ * - rule 3: releasing an aim drag while the aim layer reports a designation
+ *   takes the lock unconditionally (`manual`) and later hits are ignored
+ *   until that target dies.
+ *
+ * The lock is a live `(targetIndex, targetGeneration)` pair, never a
+ * position snapshot — attackers move, and entity indices are reused on the
+ * next spawn (S0-3 measured old 156/gen2 -> new 156/gen3), so the pair is
+ * re-resolved against the live core query every frame.
+ *
+ * `lockKind` is the D8 interface slot: a lock is either an **entity**
+ * (`targetIndex >= 0`) or an **airspace** (`targetIndex === -1`, the weapon
+ * layer's own aim state designates the volume). The cannon only ever writes
+ * `'none'` / `'entity'`; the scatter-cannon that would use `'airspace'` is
+ * explicitly out of scope, but nothing in the rules layer assumes an entity
+ * exists.
+ *
+ * `aim*` are **input ports** written by the weapon's aim layer while the
+ * player drags (TrajectoryPreviewSystem for the cannon) and consumed — then
+ * cleared — by the rules layer on the release edge. They are deliberately
+ * not cleared by the aim layer when the drag ends: the XR release path
+ * tears the drag tag down inside CannonAimSystem (priority 8) and the aim
+ * layer runs later in the same frame (priority 9), so an aim-layer clear
+ * would race the rules layer (priority 7) out of the value it must read on
+ * the following frame.
+ */
+export const FireControl = createComponent('FireControl', {
+  /** 'idle' | 'retaliate' | 'manual'. */
+  state: { type: 'String', default: 'idle' },
+  /** 'none' | 'entity' | 'airspace' — what kind of target the lock holds. */
+  lockKind: { type: 'String', default: 'none' },
+  /** Entity index of the locked target; -1 = no entity lock. */
+  targetIndex: { type: 'Int32', default: -1 },
+  /** Generation of the locked target when it was locked; -1 = none. */
+  targetGeneration: { type: 'Int32', default: -1 },
+  /** Lock admission radius (m), 3D from the muzzle — a weapon property (D3). */
+  range: { type: 'Float32', default: COMBAT.cannonRange },
+  /** First valid attacker recorded while dragging (Q1); -1 = none. */
+  pendingAttackerIndex: { type: 'Int32', default: -1 },
+  /** Generation of that attacker; -1 = none. */
+  pendingAttackerGeneration: { type: 'Int32', default: -1 },
+  /**
+   * `DamageAttribution.serial` already consumed by rule 2. Rule 2 reads the
+   * **most recent** attacker on a fresh serial rather than the first-attacker
+   * slot: that slot is written once per reset and never overwritten, so
+   * after its target dies it would keep pointing at a corpse and rule 2
+   * could never lock a new enemy.
+   */
+  seenSerial: { type: 'Int32', default: 0 },
+  /** Aim-layer input: the dragged barrel currently designates a target. */
+  aimHot: { type: 'Boolean', default: false },
+  /** Aim-layer input: entity index of the designated target; -1 = none. */
+  aimTargetIndex: { type: 'Int32', default: -1 },
+  /** Aim-layer input: generation of the designated target; -1 = none. */
+  aimTargetGeneration: { type: 'Int32', default: -1 },
 });
 
 /**
@@ -986,6 +1077,7 @@ export default defineComponents([
   Destroyed,
   ShellFaction,
   DamageAttribution,
+  FireControl,
   GameRng,
   PirateCannon,
   GameStarted,
