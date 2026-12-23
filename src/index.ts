@@ -215,6 +215,14 @@ World.create(
   // fades in over the freshly baked sky and sea.
   bootWelcomeScene(world);
 
+  // Dev-only acceptance harness (S0): loaded only while Vite's DEV flag is
+  // true; production builds fold this branch away together with the module.
+  if (import.meta.env.DEV) {
+    void import('./dev-fixture.js').then(({ installDevFixture }) => {
+      installDevFixture(world);
+    });
+  }
+
   const panel = world.getSceneObject<UIKitMLAsset>('welcome-panel');
   panel
     ?.getElementById('enter-game-button')

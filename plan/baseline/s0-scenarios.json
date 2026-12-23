@@ -1,0 +1,224 @@
+{
+  "generatedBy": "plan/fixture/run-s0-scenarios.mjs",
+  "s01": {
+    "ok": true,
+    "spawnInfo": {
+      "a": {
+        "index": 155,
+        "generation": 0
+      },
+      "b": {
+        "index": 156,
+        "generation": 0
+      },
+      "cannon0": 145
+    },
+    "fireA": {
+      "ok": true,
+      "kind": "pirate"
+    },
+    "fireB": {
+      "ok": true,
+      "kind": "pirate"
+    },
+    "stepsToFirstHit": 39,
+    "stepsToSecondHit": 37,
+    "hitsOnCannon": [
+      {
+        "type": "hit",
+        "step": 39,
+        "time": 0.65,
+        "attackerIndex": 155,
+        "attackerUnitType": "pirate-ship",
+        "attackerFaction": "attacker",
+        "shellIndex": 17,
+        "victimIndex": 145,
+        "victimUnitType": "cannon",
+        "victimFaction": "defender",
+        "damage": 9,
+        "victimHealthAfter": 91,
+        "impactPosition": [
+          -0.7398,
+          0.8766,
+          -1.3408
+        ]
+      },
+      {
+        "type": "hit",
+        "step": 76,
+        "time": 1.2667,
+        "attackerIndex": 156,
+        "attackerUnitType": "pirate-ship",
+        "attackerFaction": "attacker",
+        "shellIndex": 18,
+        "victimIndex": 145,
+        "victimUnitType": "cannon",
+        "victimFaction": "defender",
+        "damage": 9,
+        "victimHealthAfter": 82,
+        "impactPosition": [
+          -0.7517,
+          0.872,
+          -1.3253
+        ]
+      }
+    ],
+    "firesFromA": [
+      {
+        "type": "fire",
+        "step": 1,
+        "time": 0.0167,
+        "attackerIndex": 155,
+        "attackerUnitType": "pirate-ship",
+        "attackerFaction": "attacker",
+        "shellIndex": 17,
+        "position": [
+          1.2495,
+          1.0809,
+          -7.3536
+        ]
+      }
+    ],
+    "firesFromB": [
+      {
+        "type": "fire",
+        "step": 40,
+        "time": 0.6667,
+        "attackerIndex": 156,
+        "attackerUnitType": "pirate-ship",
+        "attackerFaction": "attacker",
+        "shellIndex": 18,
+        "position": [
+          -1.4023,
+          1.0764,
+          -7.2899
+        ]
+      }
+    ],
+    "cannonHealthAfter": 82
+  },
+  "s02": {
+    "ok": true,
+    "targetIndex": 156,
+    "targetPosition": [
+      5,
+      0.66,
+      -9
+    ],
+    "fireLineZ": -9,
+    "distances": [
+      {
+        "defenderIndex": 145,
+        "defenderMuzzle": [
+          -0.75,
+          1.0668,
+          -1.4709
+        ],
+        "targetIndex": 156,
+        "targetUnitType": "pirate-ship",
+        "distance": 9.4576,
+        "horizontal": 9.4576
+      },
+      {
+        "defenderIndex": 147,
+        "defenderMuzzle": [
+          0,
+          1.0668,
+          -1.4709
+        ],
+        "targetIndex": 156,
+        "targetUnitType": "pirate-ship",
+        "distance": 9.0207,
+        "horizontal": 9.0207
+      },
+      {
+        "defenderIndex": 149,
+        "defenderMuzzle": [
+          0.75,
+          1.0668,
+          -1.4709
+        ],
+        "targetIndex": 156,
+        "targetUnitType": "pirate-ship",
+        "distance": 8.627,
+        "horizontal": 8.6269
+      }
+    ],
+    "minDistance": 8.627
+  },
+  "s03": {
+    "ok": true,
+    "oldIndex": 156,
+    "newIndex": 156,
+    "indexReused": true,
+    "oldBefore": {
+      "exists": true,
+      "index": 156,
+      "generation": 2,
+      "active": true
+    },
+    "oldAfter": {
+      "exists": false,
+      "index": 156,
+      "generation": null,
+      "active": false
+    },
+    "newInfo": {
+      "exists": true,
+      "index": 156,
+      "generation": 3,
+      "active": true
+    },
+    "spawns": [
+      {
+        "type": "spawn",
+        "step": 0,
+        "time": 0,
+        "entityIndex": 156,
+        "generation": 2,
+        "unitType": "pirate-ship",
+        "position": [
+          1.6,
+          0.66,
+          -8
+        ]
+      },
+      {
+        "type": "spawn",
+        "step": 1,
+        "time": 0.016666666666666666,
+        "entityIndex": 156,
+        "generation": 3,
+        "unitType": "pirate-ship",
+        "position": [
+          -1.6,
+          0.66,
+          -8
+        ]
+      }
+    ],
+    "death": {
+      "type": "death",
+      "step": 1,
+      "time": 0.0167,
+      "order": 1,
+      "entityIndex": 156,
+      "generation": 2,
+      "unitType": "pirate-ship",
+      "faction": "attacker",
+      "healthBefore": 0,
+      "cause": "unknown"
+    },
+    "deaths": [
+      {
+        "order": 1,
+        "step": 1,
+        "time": 0.0167,
+        "entityIndex": 156,
+        "generation": 2,
+        "unitType": "pirate-ship",
+        "faction": "attacker"
+      }
+    ]
+  }
+}
