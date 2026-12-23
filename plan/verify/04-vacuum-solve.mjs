@@ -1,5 +1,9 @@
 // 方案 A 落地前的最后验算：守方改走真空解算（drag 0 + solveIntercept）
 // 能否覆盖整个 R = 7.5 m 射程球，且仰角落在 0-80° 射界内。
+//
+// 守卫语义见 _guard.mjs。断言块在文件末尾，独立重算关键量。
+import { expectInvariant, expectValue, expectCount, finish } from './_guard.mjs';
+
 const G = 15; // level-config.ts:554
 const HS = 10; // 复用 COMBAT.pirateShellSpeed（level-config.ts:665）
 const R = 7.5;
@@ -106,3 +110,111 @@ for (const n of [3, 5, 8, 12]) {
     `  敌人 ${String(n).padStart(2)} 个 → 单炮被选 ${(100 / n).toFixed(1)}% | 三炮至少一门挨打 ${(100 * (1 - Math.pow(1 - 1 / n, 3))).toFixed(1)}%`,
   );
 }
+
+// ── 守卫断言（独立重算）──────────────────────────────────────────────
+
+/** 扫描射程球内每个采样点，返回越射界样本数与最陡仰角。 */
+function scanRangeSphere() {
+  let out = 0;
+  let steepest = { elev: -Infinity };
+  for (const h of HEIGHTS) {
+    const dy = h.y - MUZZLE_Y;
+    const horizMax = Math.sqrt(Math.max(0, R * R - dy * dy));
+    for (const sx of SLOT_X) {
+      for (let frac = 0.05; frac <= 1.0001; frac += 0.05) {
+        const d = horizMax * frac;
+        const tau = d / HS;
+        const vy = dy / tau + 0.5 * G * tau;
+        const elev = (Math.atan2(vy, HS) * 180) / Math.PI;
+        if (elev > steepest.elev) steepest = { elev, h: h.n, d, v0: Math.hypot(HS, vy) };
+        if (elev < PITCH_MIN || elev > PITCH_MAX) out++;
+      }
+    }
+  }
+  return { out, steepest };
+}
+
+// 文档 §3.3：初次扫描有 3 个 81.2° 的越界样本，全部落在水平 d = 0.36 m，
+// 敌人最近泊位 3.1 m —— 几何不可达，不是漏洞（05-near-field.mjs 排除后为 0）。
+const scan = scanRangeSphere();
+expectCount('§3.3 全射程球扫描越射界样本数', scan.out, 3);
+expectValue('§3.3 全局最陡仰角', scan.steepest.elev, 81.2, 0.06);
+expectValue('§3.3 最陡样本水平距离', scan.steepest.d, 0.36, 0.02);
+expectValue('§3.3 最陡样本实际初速', scan.steepest.v0, 65.6, 0.06);
+expectInvariant(
+  '§3.3 越射界样本全在近场不可达域（d < 3.1 m）',
+  scan.steepest.d < 3.1,
+  `实际 ${scan.steepest.d.toFixed(2)} m`,
+);
+
+// 文档 §3.6 提前量：飞行 0.31–0.75 s × 0.4 m/s = 位移 0.124–0.300 m。
+const tauMin = 3.1 / HS;
+const tauMax = R / HS;
+expectValue('§3.6 最短飞行时间', tauMin, 0.31, 0.006);
+expectValue('§3.6 最长飞行时间', tauMax, 0.75, 0.006);
+expectValue('§3.6 最小位移', SPEED * tauMin, 0.124, 0.002);
+expectValue('§3.6 最大位移', SPEED * tauMax, 0.3, 0.002);
+
+// S3-5 的依据：Boss 炮塔有效半径 0.225 m < 最大位移 0.300 m → 必须打提前量。
+const bossTurretRadius = 0.3 * 0.75;
+const commonRadius = 0.5 * 0.75;
+expectValue('§3.6 Boss 炮塔有效命中半径', bossTurretRadius, 0.225, 0.001);
+expectValue('§3.6 普通敌核有效命中半径', commonRadius, 0.375, 0.001);
+expectInvariant(
+  'S3-5 依据：Boss 炮塔不打提前量会脱靶',
+  SPEED * tauMax > bossTurretRadius,
+  `位移 ${(SPEED * tauMax).toFixed(3)} m vs 半径 ${bossTurretRadius.toFixed(3)} m`,
+);
+expectInvariant(
+  '§3.6 普通敌核不打提前量仍在命中圈内',
+  SPEED * tauMax <= commonRadius,
+  `位移 ${(SPEED * tauMax).toFixed(3)} m vs 半径 ${commonRadius.toFixed(3)} m`,
+);
+
+// 文档 §3.4 规则 2 单目标对决 —— Q2 的直接依据。
+const expectedDuel = {
+  'pirate-ship': { shots: 5, t: 14.3, taken: 36.0, left: 64.0 },
+  bombardier: { shots: 4, t: 11.4, taken: 30.0, left: 70.0 },
+  ornithopter: { shots: 4, t: 11.4, taken: 32.4, left: 67.6 },
+  'islewrath-turret': { shots: 50, t: 142.5, taken: 752.0, left: -652.0 },
+};
+for (const k of Object.keys(OUT)) {
+  const shots = Math.ceil(100 / OUT[k]);
+  const t = shots * PERIOD;
+  const taken = Math.floor(t / EINT[k]) * IN[k];
+  const e = expectedDuel[k];
+  expectCount(`§3.4 ${k} 击杀所需发数`, shots, e.shots);
+  expectValue(`§3.4 ${k} 击杀耗时`, t, e.t, 0.06);
+  expectValue(`§3.4 ${k} 期间承受伤害`, taken, e.taken, 0.06);
+  expectValue(`§3.4 ${k} 炮台剩余`, 100 - taken, e.left, 0.06);
+}
+
+// Q2 依据：Boss 炮塔是唯一「规则 2 锁上去必输」的目标。
+for (const k of Object.keys(OUT)) {
+  const t = Math.ceil(100 / OUT[k]) * PERIOD;
+  const taken = Math.floor(t / EINT[k]) * IN[k];
+  const wins = taken < 100;
+  if (k === 'islewrath-turret') {
+    expectInvariant('Q2 依据：规则 2 锁 Boss 炮塔必输', !wins, `承受 ${taken.toFixed(1)} 伤害`);
+  } else {
+    expectInvariant(`§3.4 规则 2 锁 ${k} 炮台赢`, wins, `承受 ${taken.toFixed(1)} 伤害`);
+  }
+}
+
+// 文档 §3.5 火力预算。
+const expectedDps = {
+  'pirate-ship': { perGun: 7.02, focus: 21.05, kill: 4.8 },
+  bombardier: { perGun: 8.77, focus: 26.32, kill: 3.8 },
+  ornithopter: { perGun: 8.77, focus: 26.32, kill: 3.8 },
+  'islewrath-turret': { perGun: 0.7, focus: 2.11, kill: 47.5 },
+};
+for (const [k, dmg] of Object.entries(OUT)) {
+  const perGun = dmg / PERIOD;
+  const e = expectedDps[k];
+  expectValue(`§3.5 ${k} 单炮必中 DPS`, perGun, e.perGun, 0.006);
+  expectValue(`§3.5 ${k} 三炮集火 DPS`, perGun * 3, e.focus, 0.006);
+  expectValue(`§3.5 ${k} 击杀 100 血耗时`, 100 / (perGun * 3), e.kill, 0.06);
+}
+expectValue('§3.4 单炮射击周期', PERIOD, 2.85, 0.001);
+
+finish('04-vacuum-solve');

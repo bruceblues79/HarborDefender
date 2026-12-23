@@ -1,7 +1,12 @@
-// 守方火控可达性验算（一次性，验完即删）。
+// 守方火控可达性验算。
 // 弹道闭环与 ballistic-system.ts / trajectory-preview-system.ts 同式：
 //   x(t) = (vx/k)(1-e^{-kt})，y(t) = ((vy+g/k)/k)(1-e^{-kt}) - (g/k)t
 //   v0 = COMBAT.shellSpeed = 16，k = COMBAT.shellDrag = 1.0，g = COMBAT.gravity = 15
+//
+// 守卫语义见 _guard.mjs：越射界/不可达是设计不变量，
+// 具体数值是文档 §3 引用的数字，漂移即文档失真。
+import { expectInvariant, expectValue, expectCount, finish } from './_guard.mjs';
+
 const V0 = 16;
 const K = 1.0;
 const G = 15;
@@ -65,6 +70,7 @@ const bands = [
   { n: 'bombardier', zMin: -6.2, zMax: -4.65, y: 3.3, xHalf: 1.7 },
   { n: 'ornithopter', zMin: -6.75, zMax: -4.8, y: 2.3, xHalf: 1.7 },
 ];
+const bandResults = [];
 for (const b of bands) {
   let worstYaw = 0;
   let pMin = 999;
@@ -97,6 +103,7 @@ for (const b of bands) {
   console.log(
     `${b.n.padEnd(12)} 样本=${String(total).padStart(5)} 最大yaw=${worstYaw.toFixed(1)} 仰角=[${pMin.toFixed(1)},${pMax.toFixed(1)}] 不可达=${noReach} 越包络=${outEnv}${firstBad ? '  首个: ' + firstBad : ''}`,
   );
+  bandResults.push({ n: b.n, total, noReach, outEnv, worstYaw, pMin, pMax });
 }
 
 console.log('\n=== 3. 开火走廊最坏点（敌人越过 fireLineZ 即可开火，此时仍在航行）===');
@@ -108,6 +115,7 @@ const corridors = [
   { n: 'bombardier', fireLineZ: -6.2, zMin: -6.2, zMax: -4.65, y: 3.3 },
   { n: 'ornithopter', fireLineZ: -6.75, zMin: -6.75, zMax: -4.8, y: 2.3 },
 ];
+const corridorResults = [];
 for (const c of corridors) {
   let worstYaw = 0;
   let worstD = 0;
@@ -143,6 +151,7 @@ for (const c of corridors) {
   console.log(
     `${c.n.padEnd(12)} 样本=${String(total).padStart(6)} 最大yaw=${worstYaw.toFixed(1)} 最大d=${worstD.toFixed(2)}m 不可达=${noReach} 越包络=${outEnv}${firstBad ? '  首个: ' + firstBad : ''}`,
   );
+  corridorResults.push({ n: c.n, total, noReach, outEnv, worstYaw, worstD });
 }
 
 console.log('\n=== 4. Boss 部件核心（scale 1.5，hull 原点 x=0 y=0.675 z=-7.0）===');
@@ -154,6 +163,7 @@ const bossCores = [
   { n: 'laser', x: 0, y: 1.32, z: 0.05 },
   { n: 'chief', x: 0, y: 1.32 - 0.16, z: 0.05 },
 ];
+const bossResults = [];
 for (const c of bossCores) {
   const wx = c.x * 1.5;
   const wy = 0.675 + c.y * 1.5;
@@ -170,10 +180,17 @@ for (const c of bossCores) {
   console.log(
     `${c.n.padEnd(8)} world=(${wx.toFixed(2)},${wy.toFixed(2)},${wz.toFixed(2)}) 最大yaw=${worstYaw.toFixed(1)} 仰角=[${ps.join(', ')}]`,
   );
+  bossResults.push({
+    n: c.n,
+    worstYaw,
+    allReachable: !ps.includes('不可达'),
+    allInEnvelope: worstYaw <= YAW_MAX,
+  });
 }
 
 console.log('\n=== 5. 规则 2 的最坏情形：被「射程外」的敌人攻击 ===');
 // 逐个停泊带算「开火线到城墙的最大距离」是否超出该高度的可达上限
+const marginResults = [];
 for (const c of corridors) {
   const h = c.y - pivotY;
   let dMax = 0;
@@ -182,4 +199,50 @@ for (const c of corridors) {
   console.log(
     `${c.n.padEnd(12)} h=${h.toFixed(2)}m 可达上限=${dMax.toFixed(2)}m 开火线直线距离=${dz.toFixed(2)}m 余量=${(dMax - dz).toFixed(2)}m`,
   );
+  marginResults.push({ n: c.n, h, dMax, dz, margin: dMax - dz });
 }
+
+// ── 守卫断言 ────────────────────────────────────────────────────────
+// 不变量：停泊带与开火走廊内，每个可开火的敌人都必须可解且在射界包络内。
+// 数值：文档 §3.1 / §3.3 引用的可达上限与余量，漂移即文档失真。
+for (const r of bandResults) {
+  expectInvariant(`停泊带 ${r.n} 全部可达`, r.noReach === 0, `不可达 ${r.noReach}`);
+  expectInvariant(`停泊带 ${r.n} 无越射界`, r.outEnv === 0, `越包络 ${r.outEnv}`);
+}
+for (const r of corridorResults) {
+  expectInvariant(`开火走廊 ${r.n} 全部可达`, r.noReach === 0, `不可达 ${r.noReach}`);
+  expectInvariant(`开火走廊 ${r.n} 无越射界`, r.outEnv === 0, `越包络 ${r.outEnv}`);
+}
+for (const r of bossResults) {
+  expectInvariant(`Boss ${r.n} 三炮全可达`, r.allReachable);
+  expectInvariant(`Boss ${r.n} yaw 在 ±45° 内`, r.allInEnvelope, `最大 ${r.worstYaw.toFixed(1)}°`);
+}
+for (const r of marginResults) {
+  expectInvariant(`规则 2 ${r.n} 开火线在可达上限内`, r.margin > 0, `余量 ${r.margin.toFixed(2)} m`);
+}
+
+// 文档 §3.3「对比现行弹道可达上限」与 §3.1「开火线直线距离」引用的数字。
+const expectedReach = { 'pirate-ship': 8.45, 'ornithopter': 7.45, 'bombardier': 6.5 };
+const expectedFireLine = { 'pirate-ship': 6.7, 'ornithopter': 5.45, 'bombardier': 4.9 };
+const expectedMargin = { 'pirate-ship': 1.75, 'ornithopter': 2.0, 'bombardier': 1.6 };
+for (const r of marginResults) {
+  expectValue(`§3.3 现行可达上限 ${r.n}`, r.dMax, expectedReach[r.n], 0.02);
+  expectValue(`§3.1 开火线直线距离 ${r.n}`, r.dz, expectedFireLine[r.n], 0.02);
+  expectValue(`§3.1 规则 2 余量 ${r.n}`, r.margin, expectedMargin[r.n], 0.02);
+}
+
+// 停泊带仰角包络（文档未直接引用，但决定射界 0-80° 是否需要放宽）。
+const expectedBand = {
+  'pirate-ship': { total: 14283, pMin: 7.3, pMax: 19.8, worstYaw: 36.6 },
+  bombardier: { total: 6624, pMin: 38.3, pMax: 42.3, worstYaw: 36.2 },
+  ornithopter: { total: 8280, pMin: 26.6, pMax: 28.3, worstYaw: 35.0 },
+};
+for (const r of bandResults) {
+  const e = expectedBand[r.n];
+  expectCount(`停泊带样本数 ${r.n}`, r.total, e.total);
+  expectValue(`停泊带最小仰角 ${r.n}`, r.pMin, e.pMin, 0.06);
+  expectValue(`停泊带最大仰角 ${r.n}`, r.pMax, e.pMax, 0.06);
+  expectValue(`停泊带最大 yaw ${r.n}`, r.worstYaw, e.worstYaw, 0.06);
+}
+
+finish('01-firing-arc');

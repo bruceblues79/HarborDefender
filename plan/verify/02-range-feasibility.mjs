@@ -1,5 +1,10 @@
 // 射程可行性验算：给定守方射程 R，规则 2/3 能否锁上「正在打我的敌人」？
 // 几何全部取自 src/level-config.ts 与 src/battle-setup.ts（见每行注释）。
+//
+// 守卫语义见 _guard.mjs。断言块在文件末尾，**独立重算**关键量，
+// 与上方打印互为交叉验证 —— 打印逻辑被改动而数字没变也会被抓到。
+import { expectInvariant, expectValue, expectCount, finish } from './_guard.mjs';
+
 const WALL_CENTER_Z = -1.3; // level-config.ts:174
 const WALL_DEPTH_Z = 0.4; // level-config.ts:177
 const WALL_SEA_FACE_Z = WALL_CENTER_Z - WALL_DEPTH_Z / 2; // = -1.5
@@ -29,7 +34,7 @@ const ATTACKERS = [
   {
     id: 'pirate-ship',
     label: '海盗船',
-    fireLineZ: SHIP_STOP_Z_MIN, // level-wave-system.ts:670 fireLineZ = def.stopZMin
+    fireLineZ: SHIP_STOP_Z_MIN, // level-wave-system.ts:695 fireLineZ = def.stopZMin
     stopZMin: SHIP_STOP_Z_MIN,
     stopZMax: SHIP_STOP_Z_MAX,
     coreY: 0.66 + 0.38, // SHIP_Y + 包围盒中心偏移
@@ -163,3 +168,95 @@ for (const a of ATTACKERS) {
     }
   }
 }
+
+// ── 守卫断言（独立重算，不复用上方循环的中间状态）──────────────────────
+
+/** 开火线处三门炮的距离区间 [最近, 最远]。 */
+function fireLineBand(a) {
+  let best = Infinity;
+  let worst = 0;
+  for (const sx of SLOT_X) {
+    for (let x = -STOP_HALF_WIDTH; x <= STOP_HALF_WIDTH; x += 0.05) {
+      const d = dist(sx, x, a.coreY, a.fireLineZ);
+      best = Math.min(best, d);
+      worst = Math.max(worst, d);
+    }
+  }
+  return { best, worst };
+}
+
+/** 停泊带内「三门炮全部超射程」的泊位占比（%）。 */
+function unreachablePct(a, R) {
+  let total = 0;
+  let out = 0;
+  for (let z = a.stopZMin; z <= a.stopZMax + 1e-9; z += 0.05) {
+    for (let x = -STOP_HALF_WIDTH; x <= STOP_HALF_WIDTH; x += 0.05) {
+      total++;
+      if (!SLOT_X.some((s) => dist(s, x, a.coreY, z) <= R)) out++;
+    }
+  }
+  return (out / total) * 100;
+}
+
+/** Boss 六核中「至少一门炮够得着」的个数。 */
+function bossReachable(R) {
+  let n = 0;
+  for (const c of BOSS_CORES) {
+    const wx = c.x * BOSS_SCALE;
+    const wy = BOSS_ORIGIN.y + c.y * BOSS_SCALE;
+    const wz = BOSS_ORIGIN.z + c.z * BOSS_SCALE;
+    if (SLOT_X.some((s) => dist(s, wx, wy, wz) <= R)) n++;
+  }
+  return n;
+}
+
+const byId = Object.fromEntries(ATTACKERS.map((a) => [a.id, a]));
+
+// 文档 §3.1「开火线最坏距离」——D4 射程 7.5 m 的直接依据。
+const expectedFireLine = {
+  'pirate-ship': [6.5, 6.95],
+  bombardier: [5.23, 5.78],
+  ornithopter: [5.41, 5.94],
+};
+for (const a of ATTACKERS) {
+  const band = fireLineBand(a);
+  const [eBest, eWorst] = expectedFireLine[a.id];
+  expectValue(`§3.1 开火线最近距离 ${a.id}`, band.best, eBest, 0.02);
+  expectValue(`§3.1 开火线最坏距离 ${a.id}`, band.worst, eWorst, 0.02);
+}
+
+// 文档 §3.2「永久不可达比例」表。
+const expectedPct = {
+  4: { 'pirate-ship': 74.3, bombardier: 92.3, ornithopter: 76.0 },
+  5: { 'pirate-ship': 45.1, bombardier: 19.6, ornithopter: 23.2 },
+  6: { 'pirate-ship': 16.1, bombardier: 0.0, ornithopter: 0.0 },
+  7: { 'pirate-ship': 0.0, bombardier: 0.0, ornithopter: 0.0 },
+  8: { 'pirate-ship': 0.0, bombardier: 0.0, ornithopter: 0.0 },
+};
+for (const [R, row] of Object.entries(expectedPct)) {
+  for (const [id, expected] of Object.entries(row)) {
+    expectValue(`§3.2 R=${R} 永久不可达 ${id}`, unreachablePct(byId[id], Number(R)), expected, 0.06);
+  }
+}
+
+// 文档 §3.2「Boss 可锁核心」列。
+const expectedBoss = { 4: 0, 5: 2, 6: 4, 7: 6, 8: 6 };
+for (const [R, expected] of Object.entries(expectedBoss)) {
+  expectCount(`§3.2 R=${R} Boss 可锁核心`, bossReachable(Number(R)), expected);
+}
+
+// D4 决策（射程 7.5 m）的不变量：任何能开火的敌人必然在射程内，
+// Boss 六核全部可锁 —— 这是「规则 2 不需要待锁定队列、不需要脱锁机制」的前提。
+for (const a of ATTACKERS) {
+  expectInvariant(
+    `D4 不变量 R=7.5 ${a.id} 无永久不可达泊位`,
+    unreachablePct(a, 7.5) === 0,
+    `实际 ${unreachablePct(a, 7.5).toFixed(1)}%`,
+  );
+}
+expectInvariant('D4 不变量 R=7.5 Boss 六核全可锁', bossReachable(7.5) === 6, `实际 ${bossReachable(7.5)}/6`);
+
+// R=7 是 Boss 六核全可锁的下限 —— 若将来改几何把它推到 7 以上，D4 需要重议。
+expectInvariant('§3.2 R=7 Boss 六核全可锁（射程下限约束）', bossReachable(7) === 6);
+
+finish('02-range-feasibility');

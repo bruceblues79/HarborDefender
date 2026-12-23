@@ -1,5 +1,9 @@
 // 射程 7.5m 余量验算 + 散蛋炮 5m 可行性
 // 几何取自 src/level-config.ts、src/battle-setup.ts（见注释）
+//
+// 守卫语义见 _guard.mjs。断言块在文件末尾，独立重算关键量。
+import { expectInvariant, expectValue, expectCount, finish } from './_guard.mjs';
+
 const WALL_CENTER_Z = -1.3; // level-config.ts:174
 const WALL_DEPTH_Z = 0.4; // level-config.ts:177
 const WALL_SEA_FACE_Z = WALL_CENTER_Z - WALL_DEPTH_Z / 2; // -1.5
@@ -156,3 +160,105 @@ for (const a of ATTACKERS) {
     `${a.label.padEnd(6)} 高度差 ${dy.toFixed(2)} m → 水平可达 ${horiz.toFixed(2)} m → 覆盖 z ∈ [${(MUZZLE_Z - horiz).toFixed(2)}, -1.50] | 停泊带 z ∈ [${a.stopZMin.toFixed(2)}, ${a.stopZMax.toFixed(2)}]`,
   );
 }
+
+// ── 守卫断言（独立重算）──────────────────────────────────────────────
+
+/** 开火线处三门炮的最远距离。 */
+function fireLineWorst(a) {
+  let worst = 0;
+  for (const sx of SLOT_X)
+    for (let x = -STOP_HALF_WIDTH; x <= STOP_HALF_WIDTH; x += 0.02)
+      worst = Math.max(worst, d3(sx, x, a.coreY, a.fireLineZ));
+  return worst;
+}
+
+/** Boss 六核中「最近一门炮」的距离最大值。 */
+function bossFarthestNearest() {
+  let worst = 0;
+  for (const c of BOSS_CORES) {
+    const wx = c.x * BOSS_SCALE;
+    const wy = OCEAN_SURFACE_Y + c.y * BOSS_SCALE;
+    const wz = BOSS_TARGET_Z + c.z * BOSS_SCALE;
+    worst = Math.max(worst, Math.min(...SLOT_X.map((s) => d3(s, wx, wy, wz))));
+  }
+  return worst;
+}
+
+// 文档 §3.1「射程 7.5 m 的余量」表 —— D4 的直接依据。
+const expectedMargin = {
+  'pirate-ship': { worst: 6.95, margin: 0.55 },
+  bombardier: { worst: 5.78, margin: 1.72 },
+  ornithopter: { worst: 5.94, margin: 1.56 },
+};
+for (const a of ATTACKERS) {
+  const worst = fireLineWorst(a);
+  const e = expectedMargin[a.id];
+  expectValue(`§3.1 开火线最坏 ${a.id}`, worst, e.worst, 0.02);
+  expectValue(`§3.1 R=7.5 余量 ${a.id}`, R - worst, e.margin, 0.02);
+  expectInvariant(`D4 不变量 ${a.id} 开火线在 R=7.5 内`, worst < R, `最坏 ${worst.toFixed(2)} m`);
+}
+const bossWorstCheck = bossFarthestNearest();
+expectValue('§3.1 Boss 六核最远(最近炮)', bossWorstCheck, 6.23, 0.02);
+expectValue('§3.1 Boss 余量', R - bossWorstCheck, 1.27, 0.02);
+
+// 文档 §3.3「对比现行弹道可达上限」。
+// 注意：文档曾写 8.46 / 7.59 / 6.91，与本脚本实算 8.46 / 7.48 / 6.52 不符，
+// 已按实算值修正；此断言锁住实算值，防止文档再次静默漂移。
+// 按名称索引（不用 t.h 当 key：浮点做对象 key 匹配不上）。
+const expectedReach = new Map([
+  ['海盗船核 (y=1.04)', 8.46],
+  ['扑翼机核 (y=2.30)', 7.48],
+  ['轰炸机核 (y=3.30)', 6.52],
+]);
+for (const t of heights) {
+  const reach = reachAtHeight(t.h);
+  expectValue(`§3.3 现行弹道可达上限 ${t.n}`, reach, expectedReach.get(t.n), 0.03);
+}
+
+// S3-1/S3-3 的前提：轰炸机高度现行弧线填不满 7.5 m 射程球。
+// 这是**已知缺口**而非缺陷 —— S3 必须重画弧线。断言它仍然存在，
+// 若有人声称已修复却没改弧线，这里会 FAIL。
+const bombardierReach = reachAtHeight(2.304);
+expectInvariant(
+  'S3 前置：轰炸机高度现行弧线仍填不满 7.5 m（待 S3 重画）',
+  bombardierReach < R,
+  `可达 ${bombardierReach.toFixed(2)} m，缺口 ${(R - bombardierReach).toFixed(2)} m`,
+);
+
+// 文档 §3.3「停泊带最远水平需求」。
+const expectedNeed = { 'pirate-ship': 6.95, bombardier: 5.3, ornithopter: 5.79 };
+for (const a of ATTACKERS) {
+  const need = Math.hypot(STOP_HALF_WIDTH + 0.75, a.stopZMin - MUZZLE_Z);
+  expectValue(`§3.3 停泊带最远水平需求 ${a.id}`, need, expectedNeed[a.id], 0.02);
+}
+
+// 散蛋炮 5 m（D8 未来假设）—— 泊位覆盖率与 Boss 可及核心。
+const expectedScatter = {
+  'pirate-ship': { single: 52.8, any: 54.9 },
+  bombardier: { single: 75.0, any: 80.4 },
+  ornithopter: { single: 72.6, any: 76.8 },
+};
+for (const a of ATTACKERS) {
+  let total = 0;
+  let covered = 0;
+  let anyCovered = 0;
+  for (let z = a.stopZMin; z <= a.stopZMax + 1e-9; z += 0.05)
+    for (let x = -STOP_HALF_WIDTH; x <= STOP_HALF_WIDTH; x += 0.05) {
+      total++;
+      if (SLOT_X.some((s) => d3(s, x, a.coreY, z) <= RS)) anyCovered++;
+      if (d3(SLOT_X[1], x, a.coreY, z) <= RS) covered++;
+    }
+  const e = expectedScatter[a.id];
+  expectValue(`散蛋炮 5m 单炮覆盖率 ${a.id}`, (covered / total) * 100, e.single, 0.06);
+  expectValue(`散蛋炮 5m 三炮任一覆盖率 ${a.id}`, (anyCovered / total) * 100, e.any, 0.06);
+}
+let bossOkCheck = 0;
+for (const c of BOSS_CORES) {
+  const wx = c.x * BOSS_SCALE;
+  const wy = OCEAN_SURFACE_Y + c.y * BOSS_SCALE;
+  const wz = BOSS_TARGET_Z + c.z * BOSS_SCALE;
+  if (Math.min(...SLOT_X.map((s) => d3(s, wx, wy, wz))) <= RS) bossOkCheck++;
+}
+expectCount('散蛋炮 5m Boss 可及核心', bossOkCheck, 2);
+
+finish('03-range-7p5-margin');

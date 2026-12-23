@@ -1,7 +1,16 @@
 // 计划文档引用守卫：验证 plan/fire-control-refactor.md 里每个 `文件:行号`
 // 都真实存在，且关键锚点行的内容与文档的描述一致。
-// 用法：node plan/verify/09-citation-check.mjs
+// 用法：node plan/verify/09-citation-check.mjs（任意 cwd 均可）
+//
+// 修复记录：初版正则在反引号内只匹配 `xxx.ts:N`，漏掉全部 `src/xxx.ts:N`
+// 形式（文档里 20 处），实际只校验了 43 处引用中的 23 处却输出「全部可核验」。
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// 以脚本位置解析仓库根，不依赖 cwd —— 异地运行会因相对路径静默失败。
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const at = (p) => path.join(ROOT, p);
 
 // 1) 关键锚点：文档断言「某行是某内容」，逐行核对
 const anchors = [
@@ -26,11 +35,15 @@ const anchors = [
   ['src/components.ts', 197, 'CannonFire'],
   ['src/components.ts', 231, 'CannonAim'],
   ['src/components.ts', 315, 'ShellFaction'],
-  ['src/components.ts', 641, 'LockTarget'],
-  ['src/components.ts', 943, 'defineComponents'],
-  ['src/battle-setup.ts', 183, 'unit.position.set'],
-  ['src/battle-setup.ts', 247, 'never freed'],
-  ['src/battle-setup.ts', 652, 'decorateCombatPrototype'],
+  ['src/components.ts', 365, 'DamageAttribution'],
+  ['src/components.ts', 371, 'firstAttackerIndex'],
+  ['src/components.ts', 381, 'unattributed'],
+  ['src/components.ts', 662, 'LockTarget'],
+  ['src/components.ts', 964, 'defineComponents'],
+  ['src/battle-setup.ts', 184, 'unit.position.set'],
+  ['src/battle-setup.ts', 248, 'never freed'],
+  ['src/battle-setup.ts', 653, 'decorateCombatPrototype'],
+  ['src/battle-setup.ts', 765, 'resetDamageAttribution'],
   ['src/shell-launch.ts', 19, 'solveIntercept'],
   ['src/cannon-fire-system.ts', 132, 'rollInterval'],
   ['src/cannon-fire-system.ts', 242, 'removeComponent'],
@@ -50,7 +63,7 @@ const cache = new Map();
 function linesOf(f) {
   if (!cache.has(f)) {
     try {
-      cache.set(f, fs.readFileSync(f, 'utf8').split('\n'));
+      cache.set(f, fs.readFileSync(at(f), 'utf8').split('\n'));
     } catch {
       cache.set(f, null);
     }
@@ -76,15 +89,19 @@ for (const [f, ln, needle] of anchors) {
 }
 console.log(`\n锚点核对 ${anchors.length} 处，错 ${bad} 处`);
 
-// 2) 文档里所有 `文件:行号` / `文件:行-行` 引用：文件存在且行号不越界
-const md = fs.readFileSync('plan/fire-control-refactor.md', 'utf8');
-const re = /`([a-z0-9-]+\.ts):(\d+)(?:-(\d+))?`/g;
+// 2) 文档里所有 `文件:行号` / `文件:行-行` 引用：文件存在且行号不越界。
+//    正则允许可选的 `src/` 前缀 —— 文档两种写法混用（`level-config.ts:358` 与
+//    `src/level-config.ts:105-109`），初版漏掉了全部带前缀的引用。
+const md = fs.readFileSync(at('plan/fire-control-refactor.md'), 'utf8');
+const re = /`(?:src\/)?([a-z0-9-]+\.ts):(\d+)(?:-(\d+))?`/g;
 let m;
 let refs = 0;
 let refBad = 0;
+const refFiles = new Set();
 while ((m = re.exec(md))) {
   refs++;
   const f = `src/${m[1]}`;
+  refFiles.add(f);
   const lines = linesOf(f);
   if (!lines) {
     refBad++;
@@ -98,8 +115,12 @@ while ((m = re.exec(md))) {
     console.log(`引用越界: ${m[0]}（文件共 ${lines.length} 行）`);
   }
 }
-console.log(`文档引用 ${refs} 处，异常 ${refBad} 处`);
+console.log(
+  `文档引用 ${refs} 处（涉及 ${refFiles.size} 个文件），异常 ${refBad} 处`,
+);
 
 const total = bad + refBad;
-console.log(`\n${total === 0 ? 'PASS' : 'FAIL'} — 计划文档的代码引用全部可核验`);
+console.log(
+  `\n${total === 0 ? 'PASS' : 'FAIL'} — 锚点 ${anchors.length} 处 + 引用 ${refs} 处，共 ${anchors.length + refs} 项核对，异常 ${total} 项`,
+);
 process.exit(total === 0 ? 0 : 1);

@@ -105,7 +105,7 @@
 |---|---|---|
 | **Boss 激光已完整实现「锁定即必中」**：`lockedCoreIndex` 的核**跳过几何判定直接扣血**，原注释：*"that is the lock-on guarantee, and it holds no matter where the visible column drifts"* | `src/laser-cycle-system.ts:293-304, 311-338` | 方案 A 的范式已在项目里跑着 |
 | 激光在充能前**冻结轴**（origin/dir/length/lockedCoreIndex），目标中途死了也不重瞄 | `src/laser-cycle-system.ts:39-44, 239-268` | 目标死亡的先例 |
-| `LockTarget` 组件已做「目标实体索引 + 位置快照」 | `src/components.ts:641-648` | 规则层要的东西已有一半 |
+| `LockTarget` 组件已做「目标实体索引 + 位置快照」 | `src/components.ts:662-668` | 规则层要的东西已有一半 |
 | `DefenseUnitId = 'cannon'` 是单成员别名，`PLACEABLE_UNITS` / `ECONOMY.unitValues` / `DEFENDER_BAR_Y` 全是 `Record<DefenseUnitId, …>` | `src/level-config.ts:187, 208, 298-300, 852-854` | 多武器扩展点已在 |
 | 组件名叫 `CannonAim` / `CannonFire`，不叫 `TurretAim` / `WeaponFire` | `src/components.ts:197, 231` | 命名已泄漏「只有一种炮」的假设 |
 
@@ -134,7 +134,7 @@
 ### 3.1 射程 7.5 m 的余量（`03-range-7p5-margin.mjs`）
 
 炮口几何：`(±0.75 / 0, y=0.996, z=-1.5)`
-= `battle-setup.ts:183` 的 `0.8 + DEFENSE_PAD.height` + `cannon.scene-asset` pivotY 0.156 + `battle-setup.ts:652` 的 muzzle z −0.2。
+= `battle-setup.ts:184` 的 `0.8 + DEFENSE_PAD.height` + `cannon.scene-asset` pivotY 0.156 + `battle-setup.ts:653` 的 muzzle z −0.2。
 
 | 目标 | 开火线最坏距离 | 7.5 m 余量 |
 |---|---|---|
@@ -175,7 +175,7 @@ Boss 是硬约束：`fixedTarget` 停在 z=−7.0（`level-config.ts:938, 1234`�
 
 初次扫描有 3 个 81.2° 的越界样本，全部落在水平 d = 0.36 m（炮口正上方），而敌人最近泊位是 3.1 m（`SHIP_STOP_Z_MAX = -4.6`）——**几何上不可达，不是漏洞**。
 
-对比现行弹道（v0=16 / drag=1.0）的可达上限：海面 8.46 m、扑翼机 7.59 m、**轰炸机 6.91 m**。也就是说现行弧线在轰炸机高度**填不满 7.5 m 射程球**（差 0.59 m）。走方案 A 后射程成为唯一判据，弧线必须重画成能覆盖射程球的形状，否则视觉骗人。
+对比现行弹道（v0=16 / drag=1.0）的可达上限：海面 8.46 m、扑翼机 7.48 m、**轰炸机 6.52 m**。也就是说现行弧线在轰炸机高度**填不满 7.5 m 射程球**（差 0.98 m）。走方案 A 后射程成为唯一判据，弧线必须重画成能覆盖射程球的形状，否则视觉骗人。
 
 ### 3.4 规则 2 的单目标对决（`07-rule2-duel.mjs`）
 
@@ -244,7 +244,7 @@ shooterIndex:      { type: 'Int32', default: -1 }   // 开火实体的 entity in
 shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 generation
 ```
 
-解析统一走 `src/damage-attribution.ts` 的 `resolveAttacker(world, index, generation)`（`getEntityByIndex` + `active` + `entity.generation === generation`）；受害核心上由 `stampDamageAttribution` 写 `DamageAttribution`（`attackerIndex / attackerGeneration / serial / source`，`components.ts:352-361`），`serial` 单调递增供消费者识别新命中。
+解析统一走 `src/damage-attribution.ts` 的 `resolveAttacker(world, index, generation)`（`getEntityByIndex` + `active` + `entity.generation === generation`）；受害核心上由 `stampDamageAttribution` 写 `DamageAttribution`（`components.ts:365-382`），`serial` 单调递增供消费者识别新命中。组件有**两个攻击者槽**：`attackerIndex / attackerGeneration / source` 是**最近一次**命中；`firstAttackerIndex / firstAttackerGeneration / firstSource` 是**本局第一个有效攻击者**（规则 2 的锁定对象，后续命中不覆盖）。`unattributed` 统计无 shooter 身份的伤害实例，**必须恒为 0**——非 0 说明有伤害路径漏了归因。
 
 - **炮弹路径**：`ShellHitSystem` 命中时（`shell-hit-system.ts:243-257` 算伤害并快照 shooter 处；`ShellFaction` 在结算前被移除，故快照先于移除）把 `(shooterIndex, shooterGeneration)` 一并交给伤害结算（`applyDamage`，`:305-318`）。三处开火点都要写：`cannon-fire-system.ts:162-167`、`gun-cycle-system.ts:274-280`、`pirate-fire-system.ts:248-253`。
 - **激光路径**：`laser-cycle-system.ts:340-348` 写血处补归因（攻击者 = 激光实体自身；`lockedCoreIndex` 已是同一范式）。
@@ -254,11 +254,11 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 
 ⚠️ **池化壳的脏字段风险**：`ShellFaction` 在每条回收路径上被移除（`shell-hit-system.ts:268`、`cannon-fire-system.ts:242`），新增字段随组件一起消失——但要确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的路径。
 
-⚠️ **实体 index 复用风险**：`removeDefenseUnit` 的注释（`battle-setup.ts:247`）说明守方 index 永不释放复用；攻击者 `dispose()` 后 index 是否会被新实体复用**必须实测**，否则规则 2 可能锁到一个「借尸还魂」的新敌人。锁定必须每帧对活体查询**重新校验**（照 `pirate-fire-system.ts:130-139` / `free-lock-target-system.ts:46-53` 的既有做法）——S0-3 已实测复用为真（`old 156/gen2 → new 156/gen3`），S1 因此采用 `(index, generation)` 对 + `resolveAttacker` 校验。
+⚠️ **实体 index 复用风险**：`removeDefenseUnit` 的注释（`battle-setup.ts:248`）说明守方 index 永不释放复用；攻击者 `dispose()` 后 index 是否会被新实体复用**必须实测**，否则规则 2 可能锁到一个「借尸还魂」的新敌人。锁定必须每帧对活体查询**重新校验**（照 `pirate-fire-system.ts:130-139` / `free-lock-target-system.ts:46-53` 的既有做法）——S0-3 已实测复用为真（`old 156/gen2 → new 156/gen3`），S1 因此采用 `(index, generation)` 对 + `resolveAttacker` 校验。
 
 ### 4.2 火控状态机（规则层，WP2）
 
-新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:943-1003`）：
+新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:964-1024`）：
 
 | 字段 | 含义 |
 |---|---|
@@ -291,7 +291,7 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 - 旧：沿真实弹道弧线采样，逐点测敌核半径 → 弧线碰不到 = 打不到。
 - 新：目标在射程内 ∧ 射界包络内 ∧ 炮管大致指向它 → `hot`；弧线降级为演出。
 
-⚠️ 弧线必须**重画成能覆盖 7.5 m 射程球的形状**（§3.3：现行弧线在轰炸机高度只到 6.91 m）。否则玩家会看到「射程圈内、线不变色」。
+⚠️ 弧线必须**重画成能覆盖 7.5 m 射程球的形状**（§3.3：现行弧线在轰炸机高度只到 6.52 m）。否则玩家会看到「射程圈内、线不变色」。
 
 ⚠️ 拖拽期间的瞄准手感要重调：`aimDegreesPerPixel: 0.4`（`level-config.ts:594`）、`aimDegreesPerMeterYaw: 100`、`aimDegreesPerMeterPitch: 200`（`:600-602`）是为「拧炮管算抛物线」标定的；瞄准降级为「指向」后，同样的灵敏度可能过冲。
 
@@ -411,7 +411,7 @@ S4 平衡重标定 → S5 收口。每阶段带独立验收表。
   改代码前后逐字节一致（S1-1）。
 - **归因设计**：`ShellFaction` 增加 `shooterIndex + shooterGeneration`（`components.ts:315-337`）；
   受害核心新增 `DamageAttribution{attackerIndex, attackerGeneration, serial, source}`
-  （`components.ts:352-361`）；解析统一走 `src/damage-attribution.ts` 的
+  （`components.ts:365-382`）；解析统一走 `src/damage-attribution.ts` 的
   `resolveAttacker`（index 命中 + `active` + `generation` 比对）。授权者三条路径在写血处
   stamp（炮弹/激光/死光），死亡仍只由 `ShellHitSystem` 死亡清扫（`:291-297`）决定。
 - **验收**：`node plan/baseline/run-s1-verify.mjs` → `plan/baseline/s1-verification.json`，
