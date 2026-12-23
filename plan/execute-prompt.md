@@ -50,7 +50,7 @@
 
 **为什么需要这一阶段**：计划 §6 的 V2/V3/V4/V9 都要构造特定场景，但项目里
 **零调试入口**——`beginLevel()` 硬编码 `setActiveLevelList(endlessList)`
-（`src/level-wave-system.ts:260`），全项目 grep
+（`src/level-wave-system.ts:261`），全项目 grep
 `debug|URLSearchParams|window.__|import.meta.env.DEV|cheat|testHook` 只命中
 `BASE_URL` 和 PROD serviceWorker。场景造不出来，后面每个阶段的验收都是"我觉得它对了"。
 
@@ -83,16 +83,16 @@
 
 ### S1 — 射击归因链（WP1）
 
-`ShellFaction` 加 `shooterIndex: { type: 'Int32', default: -1 }`（`src/components.ts:315-326`）。
+`ShellFaction` 加 `shooterIndex: { type: 'Int32', default: -1 }`（`src/components.ts:315-337`）。
 三条伤害路径都补归因：炮弹 `src/shell-hit-system.ts` 算伤害处（三处开火点
 `cannon-fire-system.ts` / `gun-cycle-system.ts` / `pirate-fire-system.ts` 都要写）、
-激光 `src/laser-cycle-system.ts:328-332`、死光 `src/chief-death-light-system.ts:162-165, 307-311`。
+激光 `src/laser-cycle-system.ts:329-337`、死光 `src/chief-death-light-system.ts:163-169, 311-317`。
 
 红线：
-- **死亡唯一真相必须留在 `ShellHitSystem` 的死亡清扫**（`shell-hit-system.ts:271-277`）。
+- **死亡唯一真相必须留在 `ShellHitSystem` 的死亡清扫**（`shell-hit-system.ts:291-297`）。
   归因只加输入，不改写血与死亡的所有权。
 - 确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的池化回收路径
-  （现有移除点：`shell-hit-system.ts:239`、`cannon-fire-system.ts:229`）。
+  （现有移除点：`shell-hit-system.ts:254`、`cannon-fire-system.ts:231`）。
 - 攻击者 `dispose()` 后 entity index 是否被新实体复用，**必须实测**（V9）。
 
 验收：
@@ -148,7 +148,7 @@ commit 3a — 瞄准层：`TrajectoryPreviewSystem` 的 `hot`（`trajectory-prev
 拖拽灵敏度要重调（`aimDegreesPerPixel: 0.4` 等是为"拧炮管算抛物线"标定的）。
 
 commit 3b — 命中层：守方壳携带锁定目标引用，命中判定绑定该目标
-（照激光先例 `laser-cycle-system.ts:310-332`）。壳飞行改真空解算
+（照激光先例 `laser-cycle-system.ts:311-338`）。壳飞行改真空解算
 （`drag: 0` + `solveIntercept`，水平速度复用 `COMBAT.pirateShellSpeed = 10`）。
 **必须打提前量**：Boss 炮塔有效半径 0.225 m < 飞行位移 0.300 m（§3.6）。
 目标飞行途中死亡：按 Q3 定案。顺路撞到的其他敌核是否结算：按 Q3 一并定案。

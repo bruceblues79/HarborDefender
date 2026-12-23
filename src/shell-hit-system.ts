@@ -40,6 +40,7 @@ import {
   REWARD_TABLE,
   RewardTier,
 } from './level-config.js';
+import { stampDamageAttribution } from './damage-attribution.js';
 
 /**
  * Squared distance from a point to the segment a->b. Scalar math only, so the
@@ -115,6 +116,9 @@ export class ShellHitSystem extends createSystem({
   private readonly hitPeakScales: number[] = [];
   /** Damage per `hit` entry, read from the shell's faction. */
   private readonly hitDamages: number[] = [];
+  /** Shooter identity per `hit` entry, read from ShellFaction before removal. */
+  private readonly hitShooterIndices: number[] = [];
+  private readonly hitShooterGenerations: number[] = [];
   /** Flashes handed out this frame; the free-flash query refreshes next frame. */
   private readonly claimedFlashes = new Set<number>();
   /** Bursts handed out this frame; the free-burst query refreshes next frame. */
@@ -163,6 +167,8 @@ export class ShellHitSystem extends createSystem({
     this.hitCores.length = 0;
     this.hitPeakScales.length = 0;
     this.hitDamages.length = 0;
+    this.hitShooterIndices.length = 0;
+    this.hitShooterGenerations.length = 0;
     this.claimedFlashes.clear();
     this.claimedBursts.clear();
     this.claimedSparks.clear();
@@ -226,6 +232,15 @@ export class ShellHitSystem extends createSystem({
             ] ?? 0;
           damage *= Number(shell.getValue(ShellFaction, 'damageMul'));
           this.hitDamages.push(damage);
+          // Snapshot the shooter identity now: ShellFaction is removed before
+          // the damage loop runs. The pair (index, generation) is what the
+          // victim attribution records (bare indices are reused).
+          this.hitShooterIndices.push(
+            Number(shell.getValue(ShellFaction, 'shooterIndex')),
+          );
+          this.hitShooterGenerations.push(
+            Number(shell.getValue(ShellFaction, 'shooterGeneration')),
+          );
           break;
         }
       }
@@ -257,7 +272,12 @@ export class ShellHitSystem extends createSystem({
         COMBAT.hitSparkHitSizeRatio,
         COMBAT.hitSparkHitDuration,
       );
-      this.applyDamage(core, this.hitDamages[i]);
+      this.applyDamage(
+        core,
+        this.hitDamages[i],
+        this.hitShooterIndices[i],
+        this.hitShooterGenerations[i],
+      );
     }
 
     // Death sweep: any live core whose pool has run dry dies here — whatever
@@ -282,7 +302,16 @@ export class ShellHitSystem extends createSystem({
    * funnels into `kill`, exactly like any other lethal write (boss laser,
    * chief death light) picked up by the death sweep.
    */
-  private applyDamage(core: Entity, damage: number): void {
+  private applyDamage(
+    core: Entity,
+    damage: number,
+    shooterIndex: number,
+    shooterGeneration: number,
+  ): void {
+    // Attribution is input only: stamped before the Health write so a lethal
+    // hit on a disposed attacker core still records on a live entity, while
+    // the Health pool and the kill() ownership stay untouched.
+    stampDamageAttribution(core, shooterIndex, shooterGeneration, 'shell');
     const hp = Number(core.getValue(Health, 'current')) - damage;
     core.setValue(Health, 'current', Math.max(0, hp));
     if (hp > 0) return;

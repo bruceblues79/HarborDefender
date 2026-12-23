@@ -323,6 +323,41 @@ export const ShellFaction = createComponent('ShellFaction', {
    * (BossVengeanceSystem) is the only non-1 writer.
    */
   damageMul: { type: 'Float32', default: 1 },
+  /**
+   * Entity index of the firing entity (city cannon, pirate deck gun, boss gun
+   * turret), stamped at launch by the fire system. A bare index is not a
+   * safe identity: the entity pool reuses indices on the next spawn (S0-3
+   * measured old 156/gen2 -> new 156/gen3), so consumers must resolve the
+   * pair (shooterIndex, shooterGeneration) via `resolveAttacker` in
+   * `damage-attribution.ts`. -1 = unattributed.
+   */
+  shooterIndex: { type: 'Int32', default: -1 },
+  /** Generation of the firing entity at launch; -1 = unattributed. */
+  shooterGeneration: { type: 'Int32', default: -1 },
+});
+
+/**
+ * Last damage attribution stamped onto a hittable core — the input the
+ * future fire-control rules layer reads ("who hit me"). Every damage path
+ * (shell, boss laser, chief death light) stamps the attacker identity here
+ * at the same moment it writes `Health.current`; writing Health stays the
+ * damage path's job and what dying means stays single-truthed in
+ * ShellHitSystem's death sweep.
+ *
+ * The attacker pair is (attackerIndex, attackerGeneration) — never a bare
+ * index (indices are reused; resolve via `resolveAttacker`). `serial`
+ * increments on every stamped hit so a consumer can tell a fresh hit from a
+ * stale attribution, and `source` records which path wrote it.
+ */
+export const DamageAttribution = createComponent('DamageAttribution', {
+  /** Entity index of the attacker; -1 = none recorded yet. */
+  attackerIndex: { type: 'Int32', default: -1 },
+  /** Generation of the attacker at hit time; -1 = none recorded yet. */
+  attackerGeneration: { type: 'Int32', default: -1 },
+  /** Monotonic count of attributed damage instances on this core. */
+  serial: { type: 'Int32', default: 0 },
+  /** 'shell' | 'laser' | 'death-light' | ''. */
+  source: { type: 'String', default: '' },
 });
 
 /**
@@ -913,6 +948,7 @@ export default defineComponents([
   Health,
   Destroyed,
   ShellFaction,
+  DamageAttribution,
   PirateCannon,
   GameStarted,
   GamePaused,

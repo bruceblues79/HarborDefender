@@ -20,6 +20,7 @@ import {
   LevelDirector,
 } from './components.js';
 import { COMBAT, DEATH_LIGHT, WALL_SEA_FACE_Z } from './level-config.js';
+import { stampDamageAttribution } from './damage-attribution.js';
 
 const DEG2RAD = Math.PI / 180;
 /** Yaw error under this (rad) snaps the aim and opens the hold beat. */
@@ -163,6 +164,9 @@ export class ChiefDeathLightSystem extends createSystem({
       const hp =
         Number(core.getValue(Health, 'current')) - max * DEATH_LIGHT.damageRatio;
       core.setValue(Health, 'current', Math.max(0, hp));
+      // Attribution input only; the chief head is the attacker. Death stays
+      // single-truthed in ShellHitSystem's same-frame death sweep.
+      stampDamageAttribution(core, chief.index, chief.generation, 'death-light');
       // Hit bloom at the victim's centre — the same pool/look a defender
       // shell strike uses (defender-size peak).
       this.spawnHitFlash(this.corePos, 1);
@@ -309,6 +313,8 @@ export class ChiefDeathLightSystem extends createSystem({
         Number(core.getValue(Health, 'current')) -
         max * DEATH_LIGHT.sweepDamageRatio;
       core.setValue(Health, 'current', Math.max(0, hp));
+      // Attribution input only; the chief head is the attacker.
+      stampDamageAttribution(core, chief.index, chief.generation, 'death-light');
       // Same hit bloom as the lightning: the sweep bite reads on the field.
       this.spawnHitFlash(this.corePos, 1);
     }

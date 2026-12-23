@@ -10,19 +10,19 @@
 import fs from 'node:fs';
 
 const single = [
-  ['src/level-wave-system.ts', 260, 'setActiveLevelList(endlessList)'],
+  ['src/level-wave-system.ts', 261, 'setActiveLevelList(endlessList)'],
   ['src/level-config.ts', 457, 'setActiveLevelList'],
-  ['src/level-wave-system.ts', 55, 'setActiveLevelList'],
-  ['src/shell-hit-system.ts', 239, 'removeComponent'],
-  ['src/cannon-fire-system.ts', 229, 'removeComponent'],
+  ['src/level-wave-system.ts', 56, 'setActiveLevelList'],
+  ['src/shell-hit-system.ts', 254, 'removeComponent'],
+  ['src/cannon-fire-system.ts', 231, 'removeComponent'],
   ['src/level-config.ts', 440, 'endlessLevel'],
   ['src/components.ts', 315, 'ShellFaction'],
   ['src/free-lock-target-system.ts', 62, 'rollTarget'],
   ['src/pirate-fire-system.ts', 120, 'Re-validate'],
-  ['src/laser-cycle-system.ts', 310, 'for (const core'],
+  ['src/laser-cycle-system.ts', 311, 'for (const core'],
   ['src/trajectory-preview-system.ts', 247, 'touching'],
   ['src/cannon-aim-system.ts', 171, 'for (const entity'],
-  ['src/shell-hit-system.ts', 271, 'dying'],
+  ['src/shell-hit-system.ts', 291, 'dying'],
   ['src/ship-movement-system.ts', 96, 'step'],
 ];
 
@@ -33,9 +33,9 @@ const ranges = [
   ['src/free-lock-target-system.ts', 41, 45, 'gun'],
   ['src/pirate-fire-system.ts', 120, 129, 'Re-validate'],
   ['src/level-config.ts', 440, 446, 'endlessLevel'],
-  ['src/laser-cycle-system.ts', 310, 332, 'setValue'],
-  ['src/shell-hit-system.ts', 271, 277, 'kill'],
-  ['src/components.ts', 315, 326, 'damageMul'],
+  ['src/laser-cycle-system.ts', 311, 338, 'setValue'],
+  ['src/shell-hit-system.ts', 291, 297, 'kill'],
+  ['src/components.ts', 315, 337, 'damageMul'],
   ['src/trajectory-preview-system.ts', 247, 276, 'hot'],
 ];
 

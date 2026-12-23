@@ -19,6 +19,7 @@ import {
   BuildOpen,
   ChiefDown,
   ChiefMount,
+  DamageAttribution,
   Destroyed,
   EndlessMode,
   GameOver,
@@ -664,6 +665,7 @@ export class LevelWaveSystem extends createSystem({
       unitType,
       reward: RewardTier.Stock,
     });
+    entity.addComponent(DamageAttribution);
     if (def.armed) {
       entity.addComponent(PirateCannon, {
         interval: def.fireInterval,
@@ -779,6 +781,7 @@ export class LevelWaveSystem extends createSystem({
           nodeName: spec.core,
           reward: RewardTier.BossTurret,
         });
+        part.addComponent(DamageAttribution);
         continue;
       }
       // Staggered opening: each seat rolls its own first-shot delay — base,
@@ -813,6 +816,7 @@ export class LevelWaveSystem extends createSystem({
         nodeName: spec.core,
         reward: RewardTier.BossTurret,
       });
+      part.addComponent(DamageAttribution);
     }
   }
 

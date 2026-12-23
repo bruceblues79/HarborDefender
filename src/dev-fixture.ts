@@ -31,6 +31,7 @@ import {
   BallisticFlight,
   CannonAim,
   CannonFire,
+  DamageAttribution,
   Destroyed,
   EndlessMode,
   GameOver,
@@ -59,6 +60,7 @@ import {
 } from './level-config.js';
 import type { LevelSpec } from './level-config.js';
 import { LevelWaveSystem } from './level-wave-system.js';
+import { resolveAttacker } from './damage-attribution.js';
 
 const DEFAULT_DT = 1 / 60;
 
@@ -279,6 +281,7 @@ export class DevFixture {
   private readonly unitsQuery: { entities: Set<Entity> };
   private readonly gunsQuery: { entities: Set<Entity> };
   private readonly lasersQuery: { entities: Set<Entity> };
+  private readonly shellPoolQuery: { entities: Set<Entity> };
 
   private readonly coreNodes = new Map<number, Vector3>();
   private readonly scratch = new Vector3();
@@ -327,6 +330,9 @@ export class DevFixture {
     });
     this.lasersQuery = world.queryManager.registerQuery({
       required: [LaserCycle],
+    });
+    this.shellPoolQuery = world.queryManager.registerQuery({
+      required: [ShellTag],
     });
   }
 
@@ -646,6 +652,62 @@ export class DevFixture {
     return { ok: false, kind: 'unarmed' };
   }
 
+  /** Non-mutating component-role read for a live entity (S1/S2 scenarios). */
+  entityRole(entityIndex: number): {
+    exists: boolean;
+    index: number;
+    generation: number | null;
+    active: boolean;
+    unitType: string | null;
+    faction: string | null;
+    hasHitCore: boolean;
+    hasHealth: boolean;
+    hasGunCycle: boolean;
+    hasLaserCycle: boolean;
+    hasPirateCannon: boolean;
+    hasDamageAttribution: boolean;
+  } {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity) {
+      return {
+        exists: false,
+        index: entityIndex,
+        generation: null,
+        active: false,
+        unitType: null,
+        faction: null,
+        hasHitCore: false,
+        hasHealth: false,
+        hasGunCycle: false,
+        hasLaserCycle: false,
+        hasPirateCannon: false,
+        hasDamageAttribution: false,
+      };
+    }
+    return {
+      exists: true,
+      index: entity.index,
+      generation: entity.generation,
+      active: entity.active,
+      unitType: entity.hasComponent(HitCore)
+        ? String(entity.getValue(HitCore, 'unitType') ?? '')
+        : entity.hasComponent(UnitTag)
+          ? String(entity.getValue(UnitTag, 'unitType') ?? '')
+          : null,
+      faction: entity.hasComponent(HitCore)
+        ? String(entity.getValue(HitCore, 'faction') ?? '')
+        : entity.hasComponent(UnitTag)
+          ? String(entity.getValue(UnitTag, 'faction') ?? '')
+          : null,
+      hasHitCore: entity.hasComponent(HitCore),
+      hasHealth: entity.hasComponent(Health),
+      hasGunCycle: entity.hasComponent(GunCycle),
+      hasLaserCycle: entity.hasComponent(LaserCycle),
+      hasPirateCannon: entity.hasComponent(PirateCannon),
+      hasDamageAttribution: entity.hasComponent(DamageAttribution),
+    };
+  }
+
   /** Directly write a unit's health pool (e.g. set 0, then step to let the
    *  stock death sweep kill it — death still goes through ShellHitSystem). */
   setHealth(entityIndex: number, value: number): boolean {
@@ -860,6 +922,129 @@ export class DevFixture {
       return out;
     }
     return null;
+  }
+
+  /**
+   * S1 attribution evidence: every pooled shell still carrying ShellFaction
+   * (airborne) plus every core carrying DamageAttribution. The `resolved`
+   * field comes from the generation-checked resolver (null when the attacker
+   * died / its slot was reused); `indexOccupant` is the raw live slot, so a
+   * stale pair can be proven against a reused index directly.
+   */
+  getAttributionState(): {
+    shells: Array<Record<string, unknown>>;
+    cores: Array<Record<string, unknown>>;
+  } {
+    const unitTypeOf = (entity: Entity | null): string | null => {
+      if (!entity) return null;
+      if (entity.hasComponent(HitCore)) {
+        return String(entity.getValue(HitCore, 'unitType') ?? '');
+      }
+      if (entity.hasComponent(UnitTag)) {
+        return String(entity.getValue(UnitTag, 'unitType') ?? '');
+      }
+      return '';
+    };
+    const shells: Array<Record<string, unknown>> = [];
+    for (const shell of this.shellPoolQuery.entities) {
+      if (!shell.hasComponent(ShellFaction)) continue;
+      shells.push({
+        index: shell.index,
+        generation: shell.generation,
+        airborne: shell.hasComponent(BallisticFlight),
+        faction: String(shell.getValue(ShellFaction, 'faction') ?? ''),
+        unitType: String(shell.getValue(ShellFaction, 'unitType') ?? ''),
+        shooterIndex: Number(shell.getValue(ShellFaction, 'shooterIndex')),
+        shooterGeneration: Number(
+          shell.getValue(ShellFaction, 'shooterGeneration'),
+        ),
+      });
+    }
+    shells.sort((a, b) => Number(a.index) - Number(b.index));
+    const cores: Array<Record<string, unknown>> = [];
+    for (const core of this.coresQuery.entities) {
+      if (!core.hasComponent(DamageAttribution)) continue;
+      const attackerIndex = Number(
+        core.getValue(DamageAttribution, 'attackerIndex'),
+      );
+      const attackerGeneration = Number(
+        core.getValue(DamageAttribution, 'attackerGeneration'),
+      );
+      const resolved = resolveAttacker(
+        this.world,
+        attackerIndex,
+        attackerGeneration,
+      );
+      const occupant =
+        attackerIndex >= 0
+          ? this.world.entityManager.getEntityByIndex(attackerIndex)
+          : null;
+      cores.push({
+        coreIndex: core.index,
+        coreGeneration: core.generation,
+        coreUnitType: String(core.getValue(HitCore, 'unitType') ?? ''),
+        coreFaction: String(core.getValue(HitCore, 'faction') ?? ''),
+        coreHealth: core.hasComponent(Health)
+          ? Number(core.getValue(Health, 'current'))
+          : null,
+        coreDestroyed: core.hasComponent(Destroyed),
+        attackerIndex,
+        attackerGeneration,
+        serial: Number(core.getValue(DamageAttribution, 'serial')),
+        source: String(core.getValue(DamageAttribution, 'source') ?? ''),
+        resolved: resolved
+          ? {
+              index: resolved.index,
+              generation: resolved.generation,
+              unitType: unitTypeOf(resolved),
+            }
+          : null,
+        indexOccupant: occupant
+          ? {
+              index: occupant.index,
+              generation: occupant.generation,
+              active: occupant.active,
+              unitType: unitTypeOf(occupant),
+            }
+          : null,
+      });
+    }
+    cores.sort((a, b) => Number(a.coreIndex) - Number(b.coreIndex));
+    return { shells, cores };
+  }
+
+  /**
+   * S1-5 evidence: every pooled shell (airborne or free), whether it still
+   * carries ShellFaction, and the shooter pair it would fire with. A free
+   * pooled shell must have hasShellFaction=false and null shooter fields.
+   */
+  getShellPoolState(): Array<Record<string, unknown>> {
+    const out: Array<Record<string, unknown>> = [];
+    for (const shell of this.shellPoolQuery.entities) {
+      const object = shell.object3D;
+      const hasFaction = shell.hasComponent(ShellFaction);
+      out.push({
+        index: shell.index,
+        generation: shell.generation,
+        airborne: shell.hasComponent(BallisticFlight),
+        hasShellFaction: hasFaction,
+        faction: hasFaction
+          ? String(shell.getValue(ShellFaction, 'faction') ?? '')
+          : null,
+        unitType: hasFaction
+          ? String(shell.getValue(ShellFaction, 'unitType') ?? '')
+          : null,
+        shooterIndex: hasFaction
+          ? Number(shell.getValue(ShellFaction, 'shooterIndex'))
+          : null,
+        shooterGeneration: hasFaction
+          ? Number(shell.getValue(ShellFaction, 'shooterGeneration'))
+          : null,
+        visible: object ? object.visible : null,
+      });
+    }
+    out.sort((a, b) => Number(a.index) - Number(b.index));
+    return out;
   }
 
   // ---------------------------------------------------------------- event extraction
@@ -1469,11 +1654,14 @@ export function installDevFixture(world: World): void {
     setHealth: (index: number, value: number) =>
       fixture.setHealth(index, value),
     entityInfo: (index: number) => fixture.entityInfo(index),
+    entityRole: (index: number) => fixture.entityRole(index),
     corePosition: (index: number) => fixture.corePosition(index),
     muzzlePosition: (index: number) => fixture.muzzlePosition(index),
     step: (frames?: number, dt?: number) => fixture.step(frames, dt),
     distances: () => fixture.distances(),
     getState: () => fixture.getState(),
+    getAttributionState: () => fixture.getAttributionState(),
+    getShellPoolState: () => fixture.getShellPoolState(),
     getReport: () => fixture.getReport(),
     directorState: () => fixture.directorState(),
   };

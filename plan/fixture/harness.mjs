@@ -15,12 +15,31 @@ export const WORKSPACE_ROOT = path.resolve(HERE, '..', '..');
 export const DEV_URL = 'https://localhost:8081/games/harbor-defender/';
 
 function startDevServerIfNeeded() {
-  const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  const res = spawnSync(
-    npx,
-    ['--no-install', 'iwsdk', 'dev', 'up', '--headless', '--no-open'],
-    { cwd: WORKSPACE_ROOT, encoding: 'utf8', timeout: 120000 },
+  // Spawn the CLI JS entry through `node` directly, never through `npx.cmd`:
+  // Node 22 (CVE-2024-27980) refuses to spawn .cmd/.bat shims without
+  // `shell: true` and fails with EINVAL (empty stdout/stderr). The relative
+  // bin entry is resolved from the workspace so no shell is involved at all.
+  const cliEntry = path.join(
+    WORKSPACE_ROOT,
+    'node_modules',
+    '@iwsdk',
+    'cli',
+    'bin',
+    'iwsdk.js',
   );
+  const res = spawnSync(
+    process.execPath,
+    [cliEntry, 'dev', 'up', '--headless', '--no-open'],
+    {
+      cwd: WORKSPACE_ROOT,
+      encoding: 'utf8',
+      timeout: 120000,
+      windowsHide: true,
+    },
+  );
+  if (res.error) {
+    console.error('[harness] iwsdk dev up spawn error:', res.error);
+  }
   if (res.status !== 0) {
     console.error('[harness] iwsdk dev up failed');
     console.error(res.stdout?.slice(-2000));

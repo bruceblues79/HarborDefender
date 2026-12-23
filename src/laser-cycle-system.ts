@@ -19,6 +19,7 @@ import {
   ShipMovement,
 } from './components.js';
 import { BOSS, COMBAT } from './level-config.js';
+import { stampDamageAttribution } from './damage-attribution.js';
 
 const DEG2RAD = Math.PI / 180;
 /** Wait while the targeting system has not handed this cannon a target (s). */
@@ -330,6 +331,10 @@ export class LaserCycleSystem extends createSystem({
         'current',
         Math.max(0, current - max * BOSS.laserDamageRatio),
       );
+      // Attribution input only (death stays in ShellHitSystem's sweep): the
+      // attacker is the laser entity itself, the same entity the lock-on
+      // guarantee is keyed on.
+      stampDamageAttribution(core, laser.index, laser.generation, 'laser');
     }
   }
 

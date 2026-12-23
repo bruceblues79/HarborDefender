@@ -1,0 +1,4834 @@
+{
+  "schema": "harbor-defender/baseline@1",
+  "generatedBy": "plan/baseline/run-s1-baselines.mjs",
+  "scenario": "ornithopter",
+  "config": {
+    "seed": 20261225,
+    "dt": 0.016666666666666666,
+    "maxFrames": 3600,
+    "level": "injected level — 1 wave [ornithopter ×3], 3 cannons (stock systems, director running)",
+    "units": [
+      "ornithopter",
+      "ornithopter",
+      "ornithopter"
+    ],
+    "startMoney": 320
+  },
+  "frames": 3444,
+  "gameOverAtFrame": 3444,
+  "director": {
+    "phase": "defeated",
+    "gameStarted": true,
+    "gameOver": true,
+    "paused": false,
+    "endless": false,
+    "waveIntermission": false,
+    "nextWaveCommand": false,
+    "chiefDown": false
+  },
+  "summary": {
+    "defenderFireCount": 46,
+    "attackerFireCount": 85,
+    "fireByUnitType": {
+      "defender:cannon": 46,
+      "attacker:ornithopter": 85
+    },
+    "hitCount": 81,
+    "directDamageCount": 0,
+    "shellSplashes": 50,
+    "damageToAttackers": 0,
+    "damageToDefenders": 300,
+    "deaths": [
+      {
+        "order": 1,
+        "step": 1657,
+        "time": 27.6167,
+        "entityIndex": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender"
+      },
+      {
+        "order": 2,
+        "step": 3012,
+        "time": 50.2,
+        "entityIndex": 145,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender"
+      },
+      {
+        "order": 3,
+        "step": 3443,
+        "time": 57.3833,
+        "entityIndex": 149,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender"
+      }
+    ],
+    "defenderHealthTotal": 0,
+    "attackerHpRemaining": 300
+  },
+  "events": [
+    {
+      "type": "fire",
+      "step": 175,
+      "time": 2.9167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 22,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 176,
+      "time": 2.9333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 20,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 177,
+      "time": 2.95,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 21,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 351,
+      "time": 5.85,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 23,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 355,
+      "time": 5.9167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 24,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 356,
+      "time": 5.9333,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 25,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 525,
+      "time": 8.75,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 26,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 527,
+      "time": 8.7833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 27,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 532,
+      "time": 8.8667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 28,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 691,
+      "time": 11.5167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 29,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 698,
+      "time": 11.6333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 30,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 701,
+      "time": 11.6833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 31,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 701,
+      "time": 11.6833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        -1.2891,
+        2.1728,
+        -6.6275
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 733,
+      "time": 12.2167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 96.4,
+      "impactPosition": [
+        -0.0326,
+        0.9594,
+        -1.4443
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 797,
+      "time": 13.2833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        -1.3426,
+        2.1611,
+        -5.9921
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 826,
+      "time": 13.7667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 92.8,
+      "impactPosition": [
+        -0.0103,
+        0.9023,
+        -1.346
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 865,
+      "time": 14.4167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 32,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 870,
+      "time": 14.5,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        -0.1977,
+        2.1698,
+        -6.6191
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 875,
+      "time": 14.5833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 34,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 878,
+      "time": 14.6333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 35,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 894,
+      "time": 14.9,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 901,
+      "time": 15.0167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 89.2,
+      "impactPosition": [
+        -0.0054,
+        0.9656,
+        -1.456
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 920,
+      "time": 15.3333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 85.6,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 953,
+      "time": 15.8833,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        1.6145,
+        2.1745,
+        -6.6299
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 966,
+      "time": 16.1,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        -0.4232,
+        2.1583,
+        -6.024
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 981,
+      "time": 16.35,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 986,
+      "time": 16.4333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        0.0173,
+        0.9087,
+        -1.3669
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 994,
+      "time": 16.5667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 78.4,
+      "impactPosition": [
+        -0.0059,
+        0.9217,
+        -1.3761
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1007,
+      "time": 16.7833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 74.8,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1030,
+      "time": 17.1667,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 33,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1049,
+      "time": 17.4833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 36,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1052,
+      "time": 17.5333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 37,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1054,
+      "time": 17.5667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        1.4744,
+        2.1615,
+        -5.9715
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1066,
+      "time": 17.7667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1073,
+      "time": 17.8833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1083,
+      "time": 18.05,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 71.2,
+      "impactPosition": [
+        0.0168,
+        0.9134,
+        -1.3631
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1094,
+      "time": 18.2333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 67.6,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1099,
+      "time": 18.3167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1155,
+      "time": 19.25,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        1.3337,
+        2.1471,
+        -5.3133
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1159,
+      "time": 19.3167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1161,
+      "time": 19.35,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1180,
+      "time": 19.6667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 60.4,
+      "impactPosition": [
+        0.0167,
+        0.9193,
+        -1.3602
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1185,
+      "time": 19.75,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 56.8,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1189,
+      "time": 19.8167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 53.2,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1201,
+      "time": 20.0167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 39,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1224,
+      "time": 20.4,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 38,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1229,
+      "time": 20.4833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 40,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1244,
+      "time": 20.7333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1252,
+      "time": 20.8667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        1.2287,
+        2.135,
+        -4.8252
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1253,
+      "time": 20.8833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1270,
+      "time": 21.1667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 49.6,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1274,
+      "time": 21.2333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 46,
+      "impactPosition": [
+        0.0188,
+        0.9279,
+        -1.3639
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1281,
+      "time": 21.35,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 42.4,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1342,
+      "time": 22.3667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1346,
+      "time": 22.4333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1346,
+      "time": 22.4333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        1.2287,
+        2.135,
+        -4.8252
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1365,
+      "time": 22.75,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 43,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1368,
+      "time": 22.8,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 7.2,
+      "victimHealthAfter": 35.2,
+      "impactPosition": [
+        0.0188,
+        0.9279,
+        -1.3639
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1374,
+      "time": 22.9,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 31.6,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1396,
+      "time": 23.2667,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 41,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1396,
+      "time": 23.2667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 42,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1435,
+      "time": 23.9167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1436,
+      "time": 23.9333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1441,
+      "time": 24.0167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        1.2287,
+        2.135,
+        -4.8252
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1461,
+      "time": 24.35,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1463,
+      "time": 24.3833,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 24.4,
+      "impactPosition": [
+        0.0188,
+        0.9279,
+        -1.3639
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1464,
+      "time": 24.4,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 20.8,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1527,
+      "time": 25.45,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1527,
+      "time": 25.45,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        1.2287,
+        2.135,
+        -4.8252
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1536,
+      "time": 25.6,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 44,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1537,
+      "time": 25.6167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1549,
+      "time": 25.8167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 17.2,
+      "impactPosition": [
+        0.0188,
+        0.9279,
+        -1.3639
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1555,
+      "time": 25.9167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 13.6,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1559,
+      "time": 25.9833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 45,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1562,
+      "time": 26.0333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 46,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1563,
+      "time": 26.05,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        -0.0375,
+        0.9578,
+        -1.425
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1622,
+      "time": 27.0333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        -1.3794,
+        2.1523,
+        -5.5454
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1626,
+      "time": 27.1,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        1.2287,
+        2.135,
+        -4.8252
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1629,
+      "time": 27.15,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        -0.4428,
+        2.1572,
+        -5.9721
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1648,
+      "time": 27.4667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 7.2,
+      "victimHealthAfter": 2.8,
+      "impactPosition": [
+        0.0188,
+        0.9279,
+        -1.3639
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1657,
+      "time": 27.6167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 2.8,
+      "victimHealthAfter": 0,
+      "impactPosition": [
+        -0.0016,
+        0.8914,
+        -1.3264
+      ]
+    },
+    {
+      "type": "death",
+      "step": 1657,
+      "time": 27.6167,
+      "order": 1,
+      "entityIndex": 147,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 2.8,
+      "cause": "damage"
+    },
+    {
+      "type": "fire",
+      "step": 1706,
+      "time": 28.4333,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 47,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1718,
+      "time": 28.6333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1726,
+      "time": 28.7667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1726,
+      "time": 28.7667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1738,
+      "time": 28.9667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 50,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1743,
+      "time": 29.05,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 96.4,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1747,
+      "time": 29.1167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 96.4,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1754,
+      "time": 29.2333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 92.8,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1811,
+      "time": 30.1833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1816,
+      "time": 30.2667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1825,
+      "time": 30.4167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1836,
+      "time": 30.6,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 89.2,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1844,
+      "time": 30.7333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 85.6,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1846,
+      "time": 30.7667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 92.8,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1878,
+      "time": 31.3,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 51,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1904,
+      "time": 31.7333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 48,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1911,
+      "time": 31.85,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1915,
+      "time": 31.9167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1918,
+      "time": 31.9667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1936,
+      "time": 32.2667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1939,
+      "time": 32.3167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 89.2,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1943,
+      "time": 32.3833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 78.4,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2012,
+      "time": 33.5333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2013,
+      "time": 33.55,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2015,
+      "time": 33.5833,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2036,
+      "time": 33.9333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 85.6,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2037,
+      "time": 33.95,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 74.8,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2041,
+      "time": 34.0167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 71.2,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2056,
+      "time": 34.2667,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 49,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2075,
+      "time": 34.5833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 53,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2111,
+      "time": 35.1833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2114,
+      "time": 35.2333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2116,
+      "time": 35.2667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2137,
+      "time": 35.6167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2139,
+      "time": 35.65,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 7.2,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2204,
+      "time": 36.7333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2206,
+      "time": 36.7667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2208,
+      "time": 36.8,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2227,
+      "time": 37.1167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 78.4,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2231,
+      "time": 37.1833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 52,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2232,
+      "time": 37.2,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 60.4,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2233,
+      "time": 37.2167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 56.8,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2240,
+      "time": 37.3333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 54,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2295,
+      "time": 38.25,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2296,
+      "time": 38.2667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2303,
+      "time": 38.3833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2316,
+      "time": 38.6,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 74.8,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2321,
+      "time": 38.6833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 53.2,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2331,
+      "time": 38.85,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 49.6,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2386,
+      "time": 39.7667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2392,
+      "time": 39.8667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2394,
+      "time": 39.9,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 55,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2395,
+      "time": 39.9167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2411,
+      "time": 40.1833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 46,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2413,
+      "time": 40.2167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 71.2,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2415,
+      "time": 40.25,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 57,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2423,
+      "time": 40.3833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 42.4,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2480,
+      "time": 41.3333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2483,
+      "time": 41.3833,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2494,
+      "time": 41.5667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2504,
+      "time": 41.7333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 67.6,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2505,
+      "time": 41.75,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 38.8,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2522,
+      "time": 42.0333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 35.2,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2568,
+      "time": 42.8,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2569,
+      "time": 42.8167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 56,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2579,
+      "time": 42.9833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2582,
+      "time": 43.0333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 58,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2589,
+      "time": 43.15,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2596,
+      "time": 43.2667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2604,
+      "time": 43.4,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 31.6,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2624,
+      "time": 43.7333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2659,
+      "time": 44.3167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2679,
+      "time": 44.65,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2680,
+      "time": 44.6667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 60.4,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2688,
+      "time": 44.8,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2704,
+      "time": 45.0667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 24.4,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2716,
+      "time": 45.2667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 20.8,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2741,
+      "time": 45.6833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 60,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2746,
+      "time": 45.7667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 59,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2752,
+      "time": 45.8667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2773,
+      "time": 46.2167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 56.8,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2777,
+      "time": 46.2833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2783,
+      "time": 46.3833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2802,
+      "time": 46.7,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 17.2,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2811,
+      "time": 46.85,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 13.6,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2854,
+      "time": 47.5667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2866,
+      "time": 47.7667,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2875,
+      "time": 47.9167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 53.2,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2882,
+      "time": 48.0333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2891,
+      "time": 48.1833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2910,
+      "time": 48.5,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 6.4,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2913,
+      "time": 48.55,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 61,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2919,
+      "time": 48.65,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 62,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2954,
+      "time": 49.2333,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        -1.4054,
+        2.1484,
+        -5.5391
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2956,
+      "time": 49.2667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2977,
+      "time": 49.6167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 49.6,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2979,
+      "time": 49.65,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 2.8,
+      "impactPosition": [
+        -0.7673,
+        0.9548,
+        -1.4216
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2984,
+      "time": 49.7333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        -0.4686,
+        2.1569,
+        -5.9717
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3012,
+      "time": 50.2,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 2.8,
+      "victimHealthAfter": 0,
+      "impactPosition": [
+        -0.7498,
+        0.8835,
+        -1.3135
+      ]
+    },
+    {
+      "type": "death",
+      "step": 3012,
+      "time": 50.2,
+      "order": 2,
+      "entityIndex": 145,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 2.8,
+      "cause": "damage"
+    },
+    {
+      "type": "fire",
+      "step": 3039,
+      "time": 50.65,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        -1.3569,
+        2.1584,
+        -5.5546
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3051,
+      "time": 50.85,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3067,
+      "time": 51.1167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 46,
+      "impactPosition": [
+        0.718,
+        0.9251,
+        -1.3745
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3072,
+      "time": 51.2,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 42.4,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3076,
+      "time": 51.2667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        -0.418,
+        2.1599,
+        -5.9764
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3084,
+      "time": 51.4,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 63,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3104,
+      "time": 51.7333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 38.8,
+      "impactPosition": [
+        0.7151,
+        0.9681,
+        -1.4494
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3136,
+      "time": 52.2667,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3137,
+      "time": 52.2833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "position": [
+        -1.3569,
+        2.1584,
+        -5.5546
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3157,
+      "time": 52.6167,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 68,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 35.2,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3165,
+      "time": 52.75,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 66,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 31.6,
+      "impactPosition": [
+        0.718,
+        0.9251,
+        -1.3745
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3168,
+      "time": 52.8,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "position": [
+        -0.418,
+        2.1599,
+        -5.9764
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3196,
+      "time": 53.2667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 67,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        0.7151,
+        0.9681,
+        -1.4494
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3230,
+      "time": 53.8333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3231,
+      "time": 53.85,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "position": [
+        -1.3569,
+        2.1584,
+        -5.5546
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3251,
+      "time": 54.1833,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 69,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 24.4,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3257,
+      "time": 54.2833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 64,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3259,
+      "time": 54.3167,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "position": [
+        -0.418,
+        2.1599,
+        -5.9764
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3259,
+      "time": 54.3167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 71,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 20.8,
+      "impactPosition": [
+        0.718,
+        0.9251,
+        -1.3745
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3287,
+      "time": 54.7833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 70,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 17.2,
+      "impactPosition": [
+        0.7151,
+        0.9681,
+        -1.4494
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3320,
+      "time": 55.3333,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3321,
+      "time": 55.35,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "position": [
+        -1.3569,
+        2.1584,
+        -5.5546
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3341,
+      "time": 55.6833,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 72,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 13.6,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3349,
+      "time": 55.8167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 74,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        0.718,
+        0.9251,
+        -1.3745
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3358,
+      "time": 55.9667,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "position": [
+        -0.418,
+        2.1599,
+        -5.9764
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3386,
+      "time": 56.4333,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 73,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 6.4,
+      "impactPosition": [
+        0.7151,
+        0.9681,
+        -1.4494
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3408,
+      "time": 56.8,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "position": [
+        1.2598,
+        2.1303,
+        -4.8176
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3415,
+      "time": 56.9167,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "position": [
+        -1.3569,
+        2.1584,
+        -5.5546
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3429,
+      "time": 57.15,
+      "attackerIndex": 161,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 76,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 3.6,
+      "victimHealthAfter": 2.8,
+      "impactPosition": [
+        0.7564,
+        0.9225,
+        -1.354
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3434,
+      "time": 57.2333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3443,
+      "time": 57.3833,
+      "attackerIndex": 156,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 75,
+      "position": [
+        -0.418,
+        2.1599,
+        -5.9764
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3443,
+      "time": 57.3833,
+      "attackerIndex": 160,
+      "attackerUnitType": "ornithopter",
+      "attackerFaction": "attacker",
+      "shellIndex": 65,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 2.8,
+      "victimHealthAfter": 0,
+      "impactPosition": [
+        0.718,
+        0.9251,
+        -1.3745
+      ]
+    },
+    {
+      "type": "death",
+      "step": 3443,
+      "time": 57.3833,
+      "order": 3,
+      "entityIndex": 149,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 2.8,
+      "cause": "damage"
+    }
+  ],
+  "stateSequence": [
+    {
+      "step": 1,
+      "time": 0.0167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1,
+      "time": 0.0167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1,
+      "time": 0.0167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 733,
+      "time": 12.2167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 96.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 826,
+      "time": 13.7667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 92.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 901,
+      "time": 15.0167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 89.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 920,
+      "time": 15.3333,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 85.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 986,
+      "time": 16.4333,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 82,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 994,
+      "time": 16.5667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 78.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1007,
+      "time": 16.7833,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 74.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1083,
+      "time": 18.05,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 71.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1094,
+      "time": 18.2333,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 67.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1099,
+      "time": 18.3167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1180,
+      "time": 19.6667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 60.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1185,
+      "time": 19.75,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 56.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1189,
+      "time": 19.8167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 53.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1270,
+      "time": 21.1667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 49.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1274,
+      "time": 21.2333,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 46,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1281,
+      "time": 21.35,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 42.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1368,
+      "time": 22.8,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 35.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1374,
+      "time": 22.9,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 31.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1461,
+      "time": 24.35,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1463,
+      "time": 24.3833,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 24.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1464,
+      "time": 24.4,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 20.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1549,
+      "time": 25.8167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 17.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1555,
+      "time": 25.9167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 13.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1563,
+      "time": 26.05,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1648,
+      "time": 27.4667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 2.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1657,
+      "time": 27.6167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1743,
+      "time": 29.05,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 96.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1747,
+      "time": 29.1167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 96.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1754,
+      "time": 29.2333,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 92.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1836,
+      "time": 30.6,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 89.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1844,
+      "time": 30.7333,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 85.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1846,
+      "time": 30.7667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 92.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1936,
+      "time": 32.2667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 82,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1939,
+      "time": 32.3167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 89.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1943,
+      "time": 32.3833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 78.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2036,
+      "time": 33.9333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 85.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2037,
+      "time": 33.95,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 74.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2041,
+      "time": 34.0167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 71.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2137,
+      "time": 35.6167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 82,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2139,
+      "time": 35.65,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2227,
+      "time": 37.1167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 78.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2232,
+      "time": 37.2,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 60.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2233,
+      "time": 37.2167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 56.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2316,
+      "time": 38.6,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 74.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2321,
+      "time": 38.6833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 53.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2331,
+      "time": 38.85,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 49.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2411,
+      "time": 40.1833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 46,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2413,
+      "time": 40.2167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 71.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2423,
+      "time": 40.3833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 42.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2504,
+      "time": 41.7333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 67.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2505,
+      "time": 41.75,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 38.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2522,
+      "time": 42.0333,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 35.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2589,
+      "time": 43.15,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2604,
+      "time": 43.4,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 31.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2624,
+      "time": 43.7333,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2680,
+      "time": 44.6667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 60.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2704,
+      "time": 45.0667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 24.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2716,
+      "time": 45.2667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 20.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2773,
+      "time": 46.2167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 56.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2802,
+      "time": 46.7,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 17.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2811,
+      "time": 46.85,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 13.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2875,
+      "time": 47.9167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 53.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2891,
+      "time": 48.1833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2910,
+      "time": 48.5,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 6.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2977,
+      "time": 49.6167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 49.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2979,
+      "time": 49.65,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 2.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3012,
+      "time": 50.2,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3067,
+      "time": 51.1167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 46,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3072,
+      "time": 51.2,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 42.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3104,
+      "time": 51.7333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 38.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3157,
+      "time": 52.6167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 35.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3165,
+      "time": 52.75,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 31.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3196,
+      "time": 53.2667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3251,
+      "time": 54.1833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 24.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3259,
+      "time": 54.3167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 20.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3287,
+      "time": 54.7833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 17.2,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3341,
+      "time": 55.6833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 13.6,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3349,
+      "time": 55.8167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3386,
+      "time": 56.4333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 6.4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3429,
+      "time": 57.15,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 2.8,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3443,
+      "time": 57.3833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    }
+  ],
+  "finalState": {
+    "time": 57.4,
+    "steps": 3444,
+    "defenders": [
+      {
+        "index": 145,
+        "generation": 0,
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "fireControl": null,
+        "position": [
+          -0.75,
+          0.84,
+          -1.3
+        ]
+      },
+      {
+        "index": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "fireControl": null,
+        "position": [
+          0,
+          0.84,
+          -1.3
+        ]
+      },
+      {
+        "index": 149,
+        "generation": 0,
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "fireControl": null,
+        "position": [
+          0.75,
+          0.84,
+          -1.3
+        ]
+      }
+    ],
+    "units": [
+      {
+        "index": 156,
+        "generation": 1,
+        "unitType": "ornithopter",
+        "faction": "attacker",
+        "state": "stopped",
+        "position": [
+          -0.4739,
+          2.3,
+          -6.099
+        ],
+        "targetCoreIndex": 149
+      },
+      {
+        "index": 160,
+        "generation": 1,
+        "unitType": "ornithopter",
+        "faction": "attacker",
+        "state": "stopped",
+        "position": [
+          -1.4349,
+          2.3,
+          -5.662
+        ],
+        "targetCoreIndex": 149
+      },
+      {
+        "index": 161,
+        "generation": 0,
+        "unitType": "ornithopter",
+        "faction": "attacker",
+        "state": "stopped",
+        "position": [
+          1.2751,
+          2.3,
+          -4.9414
+        ],
+        "targetCoreIndex": 149
+      }
+    ],
+    "cores": [
+      {
+        "index": 145,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "health": 0,
+        "destroyed": true,
+        "corePosition": [
+          -0.75,
+          0.9418,
+          -1.31
+        ]
+      },
+      {
+        "index": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "health": 0,
+        "destroyed": true,
+        "corePosition": [
+          0,
+          0.9418,
+          -1.31
+        ]
+      },
+      {
+        "index": 149,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "health": 0,
+        "destroyed": true,
+        "corePosition": [
+          0.75,
+          0.9418,
+          -1.31
+        ]
+      },
+      {
+        "index": 156,
+        "generation": 1,
+        "unitType": "ornithopter",
+        "faction": "attacker",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          -0.4636,
+          2.305,
+          -6.1251
+        ]
+      },
+      {
+        "index": 160,
+        "generation": 1,
+        "unitType": "ornithopter",
+        "faction": "attacker",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          -1.4323,
+          2.305,
+          -5.69
+        ]
+      },
+      {
+        "index": 161,
+        "generation": 0,
+        "unitType": "ornithopter",
+        "faction": "attacker",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          1.2809,
+          2.305,
+          -4.9689
+        ]
+      }
+    ]
+  }
+}

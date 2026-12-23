@@ -154,6 +154,8 @@ export class CannonFireSystem extends createSystem({
     shell.addComponent(ShellFaction, {
       faction: 'defender',
       unitType: String(cannon.getValue(CannonFire, 'unitType')),
+      shooterIndex: cannon.index,
+      shooterGeneration: cannon.generation,
     });
     spawnMuzzleFlash(
       this.queries.freeMuzzleFlashes.entities,

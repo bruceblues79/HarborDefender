@@ -17,6 +17,7 @@ import {
   ChiefMount,
   ChiefPending,
   ChiefRise,
+  DamageAttribution,
   GameOver,
   GamePaused,
   Health,
@@ -169,6 +170,7 @@ export class BossChiefSystem extends createSystem({
       // with the five turrets, independent of the stock economy.
       reward: RewardTier.BossChief,
     });
+    entity.addComponent(DamageAttribution);
     // Emerge: start sunk into the drum, integrate up to just proud of the
     // rim over riseSec. baseY snapshots the seat so the rise tick stays a
     // pure scalar integrate with no parent lookup.

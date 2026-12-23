@@ -31,6 +31,7 @@ import {
   CannonAim,
   CannonFire,
   CannonRecoil,
+  DamageAttribution,
   DefensePad,
   Destroyed,
   Health,
@@ -211,6 +212,9 @@ function mountDefenseUnit(
     max: COMBAT.unitHealth,
     barY: DEFENDER_BAR_Y[unitId],
   });
+  // Damage attribution input (who last hit this core); written only by the
+  // damage paths, read by the fire-control rules layer.
+  unitEntity.addComponent(DamageAttribution);
   defenseEntities.push({
     entity: unitEntity,
     unit: unitId,

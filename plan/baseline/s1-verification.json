@@ -1,0 +1,772 @@
+{
+  "schema": "harbor-defender/s1-verification@1",
+  "generatedBy": "plan/baseline/run-s1-verify.mjs",
+  "allOk": true,
+  "checks": [
+    {
+      "name": "S1-2 shell attribution",
+      "ok": true
+    },
+    {
+      "name": "S1-3 shell kill (single death)",
+      "ok": true
+    },
+    {
+      "name": "S1-2 laser attribution",
+      "ok": true
+    },
+    {
+      "name": "S1-3 laser kill (single death)",
+      "ok": true
+    },
+    {
+      "name": "S1-2 death-light attribution (lightning+sweep)",
+      "ok": true
+    },
+    {
+      "name": "S1-3 death-light kill (single death)",
+      "ok": true
+    },
+    {
+      "name": "S1-4 index reuse invalidates old attribution",
+      "ok": true
+    },
+    {
+      "name": "S1-4 in-flight shell keeps dead shooter generation",
+      "ok": true
+    },
+    {
+      "name": "S1-5 pooled shell has no stale shooter field",
+      "ok": true
+    }
+  ],
+  "shellAttribution": {
+    "ok": true,
+    "forceFire": {
+      "ok": true,
+      "kind": "pirate"
+    },
+    "pirate": {
+      "index": 155,
+      "generation": 0
+    },
+    "inflightShell": {
+      "index": 17,
+      "generation": 0,
+      "airborne": true,
+      "faction": "attacker",
+      "unitType": "pirate-ship",
+      "shooterIndex": 155,
+      "shooterGeneration": 0
+    },
+    "hit": {
+      "step": 39,
+      "attackerIndex": 155,
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "damage": 9
+    },
+    "attributionAfterHit": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 91,
+      "coreDestroyed": false,
+      "attackerIndex": 155,
+      "attackerGeneration": 0,
+      "serial": 1,
+      "source": "shell",
+      "resolved": {
+        "index": 155,
+        "generation": 0,
+        "unitType": "pirate-ship"
+      },
+      "indexOccupant": {
+        "index": 155,
+        "generation": 0,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    }
+  },
+  "shellKill": {
+    "ok": true,
+    "victim": 145,
+    "death": {
+      "type": "death",
+      "step": 39,
+      "time": 0.65,
+      "order": 1,
+      "entityIndex": 145,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 9,
+      "cause": "damage"
+    },
+    "deaths": [
+      {
+        "type": "death",
+        "step": 39,
+        "time": 0.65,
+        "order": 1,
+        "entityIndex": 145,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "healthBefore": 9,
+        "cause": "damage"
+      }
+    ],
+    "damageEvents": [
+      {
+        "type": "hit",
+        "step": 39,
+        "damage": 9,
+        "victimHealthAfter": 0
+      }
+    ],
+    "attributionAfterKill": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 0,
+      "coreDestroyed": true,
+      "attackerIndex": 155,
+      "attackerGeneration": 1,
+      "serial": 2,
+      "source": "shell",
+      "resolved": {
+        "index": 155,
+        "generation": 1,
+        "unitType": "pirate-ship"
+      },
+      "indexOccupant": {
+        "index": 155,
+        "generation": 1,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    },
+    "finalVictim": {
+      "index": 145,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "health": 0,
+      "destroyed": true,
+      "corePosition": [
+        -0.75,
+        0.9418,
+        -1.31
+      ]
+    },
+    "zeroHpGhosts": []
+  },
+  "laserAttribution": {
+    "ok": true,
+    "laserEntity": {
+      "index": 160,
+      "generation": 0
+    },
+    "gunEntitiesKilled": [
+      {
+        "index": 156,
+        "generation": 0
+      },
+      {
+        "index": 157,
+        "generation": 0
+      },
+      {
+        "index": 158,
+        "generation": 0
+      },
+      {
+        "index": 159,
+        "generation": 0
+      }
+    ],
+    "laserFire": {
+      "step": 222,
+      "attackerIndex": 160,
+      "attackerUnitType": "islewrath-turret",
+      "shellIndex": null
+    },
+    "attribution": {
+      "coreIndex": 149,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 52,
+      "coreDestroyed": false,
+      "attackerIndex": 160,
+      "attackerGeneration": 0,
+      "serial": 1,
+      "source": "laser",
+      "resolved": {
+        "index": 160,
+        "generation": 0,
+        "unitType": "islewrath-turret"
+      },
+      "indexOccupant": {
+        "index": 160,
+        "generation": 0,
+        "active": true,
+        "unitType": "islewrath-turret"
+      }
+    },
+    "capturedAtStep": 222,
+    "damageEvent": {
+      "step": 222,
+      "victimIndex": 149,
+      "victimHealthAfter": 52,
+      "damage": 48
+    }
+  },
+  "laserKill": {
+    "ok": true,
+    "laserEntity": {
+      "index": 156,
+      "generation": 1
+    },
+    "victim": 147,
+    "death": {
+      "type": "death",
+      "step": 236,
+      "time": 3.9333,
+      "order": 5,
+      "entityIndex": 147,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 30,
+      "cause": "damage"
+    },
+    "deaths": [
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 1,
+        "entityIndex": 157,
+        "generation": 1,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 2,
+        "entityIndex": 158,
+        "generation": 3,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 3,
+        "entityIndex": 159,
+        "generation": 2,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 4,
+        "entityIndex": 160,
+        "generation": 1,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 236,
+        "time": 3.9333,
+        "order": 5,
+        "entityIndex": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "healthBefore": 30,
+        "cause": "damage"
+      }
+    ],
+    "damageEvents": [
+      {
+        "type": "damage",
+        "step": 236,
+        "damage": 30,
+        "victimHealthAfter": 0
+      }
+    ],
+    "attributionAfterKill": {
+      "coreIndex": 147,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 0,
+      "coreDestroyed": true,
+      "attackerIndex": 156,
+      "attackerGeneration": 1,
+      "serial": 1,
+      "source": "laser",
+      "resolved": {
+        "index": 156,
+        "generation": 1,
+        "unitType": "islewrath-turret"
+      },
+      "indexOccupant": {
+        "index": 156,
+        "generation": 1,
+        "active": true,
+        "unitType": "islewrath-turret"
+      }
+    },
+    "finalVictim": {
+      "index": 147,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "health": 0,
+      "destroyed": true,
+      "corePosition": [
+        0,
+        0.9418,
+        -1.31
+      ]
+    },
+    "zeroHpGhosts": []
+  },
+  "deathLightAttribution": {
+    "ok": true,
+    "chief": {
+      "index": 160,
+      "generation": 3
+    },
+    "lightning": {
+      "frame": 104,
+      "stepFrame": 104,
+      "coreIndex": 149,
+      "damage": 60,
+      "serial": 2,
+      "source": "death-light",
+      "attackerIndex": 160,
+      "attackerGeneration": 3,
+      "resolved": {
+        "index": 160,
+        "generation": 3,
+        "unitType": "islewrath-chief"
+      }
+    },
+    "sweep": {
+      "frame": 695,
+      "stepFrame": 695,
+      "coreIndex": 145,
+      "damage": 40,
+      "serial": 4,
+      "source": "death-light",
+      "attackerIndex": 160,
+      "attackerGeneration": 3,
+      "resolved": {
+        "index": 160,
+        "generation": 3,
+        "unitType": "islewrath-chief"
+      }
+    },
+    "allDeathLightHits": [
+      {
+        "frame": 104,
+        "stepFrame": 104,
+        "coreIndex": 149,
+        "damage": 60,
+        "serial": 2,
+        "source": "death-light",
+        "attackerIndex": 160,
+        "attackerGeneration": 3,
+        "resolved": {
+          "index": 160,
+          "generation": 3,
+          "unitType": "islewrath-chief"
+        }
+      },
+      {
+        "frame": 285,
+        "stepFrame": 285,
+        "coreIndex": 149,
+        "damage": 60,
+        "serial": 3,
+        "source": "death-light",
+        "attackerIndex": 160,
+        "attackerGeneration": 3,
+        "resolved": {
+          "index": 160,
+          "generation": 3,
+          "unitType": "islewrath-chief"
+        }
+      },
+      {
+        "frame": 466,
+        "stepFrame": 466,
+        "coreIndex": 145,
+        "damage": 60,
+        "serial": 3,
+        "source": "death-light",
+        "attackerIndex": 160,
+        "attackerGeneration": 3,
+        "resolved": {
+          "index": 160,
+          "generation": 3,
+          "unitType": "islewrath-chief"
+        }
+      },
+      {
+        "frame": 695,
+        "stepFrame": 695,
+        "coreIndex": 145,
+        "damage": 40,
+        "serial": 4,
+        "source": "death-light",
+        "attackerIndex": 160,
+        "attackerGeneration": 3,
+        "resolved": {
+          "index": 160,
+          "generation": 3,
+          "unitType": "islewrath-chief"
+        }
+      }
+    ]
+  },
+  "deathLightKill": {
+    "ok": true,
+    "chief": {
+      "index": 156,
+      "generation": 4
+    },
+    "victim": 147,
+    "death": {
+      "type": "death",
+      "step": 104,
+      "time": 1.7333,
+      "order": 6,
+      "entityIndex": 147,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 50,
+      "cause": "damage"
+    },
+    "deaths": [
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 1,
+        "entityIndex": 156,
+        "generation": 3,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 2,
+        "entityIndex": 157,
+        "generation": 5,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 3,
+        "entityIndex": 158,
+        "generation": 12,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 4,
+        "entityIndex": 159,
+        "generation": 9,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 1,
+        "time": 0.0167,
+        "order": 5,
+        "entityIndex": 160,
+        "generation": 4,
+        "unitType": "islewrath-turret",
+        "faction": "attacker",
+        "healthBefore": 0,
+        "cause": "unknown"
+      },
+      {
+        "type": "death",
+        "step": 104,
+        "time": 1.7333,
+        "order": 6,
+        "entityIndex": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "healthBefore": 50,
+        "cause": "damage"
+      }
+    ],
+    "damageEvents": [
+      {
+        "type": "damage",
+        "step": 104,
+        "damage": 50,
+        "victimHealthAfter": 0
+      }
+    ],
+    "attributionAfterKill": {
+      "coreIndex": 147,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 0,
+      "coreDestroyed": true,
+      "attackerIndex": 156,
+      "attackerGeneration": 4,
+      "serial": 2,
+      "source": "death-light",
+      "resolved": {
+        "index": 156,
+        "generation": 4,
+        "unitType": "islewrath-chief"
+      },
+      "indexOccupant": {
+        "index": 156,
+        "generation": 4,
+        "active": true,
+        "unitType": "islewrath-chief"
+      }
+    },
+    "finalVictim": {
+      "index": 147,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "health": 0,
+      "destroyed": true,
+      "corePosition": [
+        0,
+        0.9418,
+        -1.31
+      ]
+    },
+    "zeroHpGhosts": []
+  },
+  "indexReuse": {
+    "ok": true,
+    "oldPirate": {
+      "index": 155,
+      "generation": 6
+    },
+    "oldAfterKill": {
+      "exists": false,
+      "index": 155,
+      "generation": null,
+      "active": false
+    },
+    "respawned": {
+      "index": 155,
+      "exists": true,
+      "generation": 7,
+      "active": true,
+      "indexReused": true
+    },
+    "attributionBeforeKill": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 91,
+      "coreDestroyed": false,
+      "attackerIndex": 155,
+      "attackerGeneration": 6,
+      "serial": 5,
+      "source": "shell",
+      "resolved": {
+        "index": 155,
+        "generation": 6,
+        "unitType": "pirate-ship"
+      },
+      "indexOccupant": {
+        "index": 155,
+        "generation": 6,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    },
+    "attributionAfterRespawn": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 91,
+      "coreDestroyed": false,
+      "attackerIndex": 155,
+      "attackerGeneration": 6,
+      "serial": 5,
+      "source": "shell",
+      "resolved": null,
+      "indexOccupant": {
+        "index": 155,
+        "generation": 7,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    }
+  },
+  "indexReuseInFlight": {
+    "ok": true,
+    "oldPirate": {
+      "index": 155,
+      "generation": 8
+    },
+    "respawned": {
+      "index": 155,
+      "exists": true,
+      "generation": 9,
+      "active": true,
+      "indexReused": true
+    },
+    "shellAtLaunch": {
+      "index": 42,
+      "generation": 0,
+      "airborne": true,
+      "faction": "attacker",
+      "unitType": "pirate-ship",
+      "shooterIndex": 155,
+      "shooterGeneration": 8
+    },
+    "hit": {
+      "step": 39,
+      "attackerIndex": 155,
+      "shellIndex": 42
+    },
+    "attributionAfterHit": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 91,
+      "coreDestroyed": false,
+      "attackerIndex": 155,
+      "attackerGeneration": 8,
+      "serial": 6,
+      "source": "shell",
+      "resolved": null,
+      "indexOccupant": {
+        "index": 155,
+        "generation": 9,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    }
+  },
+  "pooledShell": {
+    "ok": true,
+    "firstShooter": {
+      "index": 155,
+      "generation": 10
+    },
+    "firstShell": {
+      "index": 43,
+      "generation": 0,
+      "airborne": true,
+      "faction": "attacker",
+      "unitType": "pirate-ship",
+      "shooterIndex": 155,
+      "shooterGeneration": 10
+    },
+    "recycledSlot": {
+      "index": 43,
+      "generation": 0,
+      "airborne": false,
+      "hasShellFaction": false,
+      "faction": null,
+      "unitType": null,
+      "shooterIndex": null,
+      "shooterGeneration": null,
+      "visible": false
+    },
+    "sameSlotReused": true,
+    "refireCycle": 44,
+    "refired": {
+      "cycle": 44,
+      "shell": {
+        "index": 43,
+        "generation": 0,
+        "airborne": true,
+        "faction": "attacker",
+        "unitType": "pirate-ship",
+        "shooterIndex": 158,
+        "shooterGeneration": 17
+      },
+      "shooterRole": {
+        "exists": true,
+        "index": 158,
+        "generation": 17,
+        "active": true,
+        "unitType": "pirate-ship",
+        "faction": "attacker",
+        "hasHitCore": true,
+        "hasHealth": true,
+        "hasGunCycle": false,
+        "hasLaserCycle": false,
+        "hasPirateCannon": true,
+        "hasDamageAttribution": true
+      },
+      "firedByCyclePirate": true,
+      "differsFromFirstPair": true,
+      "resolvedGenerationMatches": true,
+      "poolSlot": {
+        "index": 43,
+        "generation": 0,
+        "airborne": true,
+        "hasShellFaction": true,
+        "faction": "attacker",
+        "unitType": "pirate-ship",
+        "shooterIndex": 158,
+        "shooterGeneration": 17,
+        "visible": true
+      }
+    }
+  }
+}

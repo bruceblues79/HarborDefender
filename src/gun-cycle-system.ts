@@ -263,6 +263,8 @@ export class GunCycleSystem extends createSystem({
       faction: 'attacker',
       unitType: String(gun.getValue(GunCycle, 'shellUnitType')),
       damageMul: Number(gun.getValue(GunCycle, 'damageMul')),
+      shooterIndex: gun.index,
+      shooterGeneration: gun.generation,
     });
     spawnMuzzleFlash(
       this.queries.freeMuzzleFlashes.entities,

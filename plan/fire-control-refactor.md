@@ -86,7 +86,7 @@
 | `CannonAim` 是瞄准的唯一真相，每帧无条件写进 transform | `src/cannon-aim-system.ts:171-181` |
 | 拖拽会话标记 `AimDragging` 在手势两端写入/清除 | `src/cannon-aim-system.ts:197, 123, 229, 238, 250` |
 | 已有「瞄准成立」信号 `hot`：沿真实弧线采样、逐点测敌核半径，0.15 s 防抖 | `src/trajectory-preview-system.ts:247-276`；`src/level-config.ts:843` |
-| 守方壳命中是**几何判定**（线段到核心距离 ≤ `radius × 3/4`） | `src/shell-hit-system.ts:189-231`；`src/level-config.ts:631` |
+| 守方壳命中是**几何判定**（线段到核心距离 ≤ `radius × 3/4`） | `src/shell-hit-system.ts:190-247`；`src/level-config.ts:631` |
 
 ### 2.2 敌方开火与归因（改造的难点）
 
@@ -95,17 +95,17 @@
 | 敌方全部是**保证命中**拦截解算（真空弹道，drag 0） | `src/shell-launch.ts:19-37`；`src/pirate-fire-system.ts:225-234` |
 | 敌方开火权限 = `position.z >= fireLineZ`，`fireLineZ = def.stopZMin` | `src/pirate-fire-system.ts:114-119`；`src/level-wave-system.ts:670` |
 | 敌方选目标是**均匀随机重掷** | `src/free-lock-target-system.ts:62-86`；`src/pirate-fire-system.ts:151-175` |
-| **`ShellFaction` 只有 `faction / unitType / damageMul`——炮弹身上没有射手身份** | `src/components.ts:315-326` |
-| 伤害有**三条路径**，其中两条直接写 `Health.current`、不经炮弹 | 炮弹 `src/shell-hit-system.ts:285-290`；激光 `src/laser-cycle-system.ts:328-332`；死光 `src/chief-death-light-system.ts:162-165, 307-311` |
-| 死亡唯一真相在 `ShellHitSystem` 的死亡清扫 | `src/shell-hit-system.ts:271-277` |
+| **`ShellFaction` 原本只有 `faction / unitType / damageMul`——炮弹身上没有射手身份**（S1 已补 `shooterIndex` + `shooterGeneration`，见 §4.1） | `src/components.ts:315-337` |
+| 伤害有**三条路径**，其中两条直接写 `Health.current`、不经炮弹 | 炮弹 `src/shell-hit-system.ts:305-318`；激光 `src/laser-cycle-system.ts:329-337`；死光 `src/chief-death-light-system.ts:163-169, 311-317` |
+| 死亡唯一真相在 `ShellHitSystem` 的死亡清扫 | `src/shell-hit-system.ts:291-297` |
 
 ### 2.3 既有范式（可直接复用，不必发明）
 
 | 事实 | 位置 | 意义 |
 |---|---|---|
-| **Boss 激光已完整实现「锁定即必中」**：`lockedCoreIndex` 的核**跳过几何判定直接扣血**，原注释：*"that is the lock-on guarantee, and it holds no matter where the visible column drifts"* | `src/laser-cycle-system.ts:285-292, 310-332` | 方案 A 的范式已在项目里跑着 |
-| 激光在充能前**冻结轴**（origin/dir/length/lockedCoreIndex），目标中途死了也不重瞄 | `src/laser-cycle-system.ts:37-42, 238-267` | 目标死亡的先例 |
-| `LockTarget` 组件已做「目标实体索引 + 位置快照」 | `src/components.ts:590-597` | 规则层要的东西已有一半 |
+| **Boss 激光已完整实现「锁定即必中」**：`lockedCoreIndex` 的核**跳过几何判定直接扣血**，原注释：*"that is the lock-on guarantee, and it holds no matter where the visible column drifts"* | `src/laser-cycle-system.ts:285-296, 311-338` | 方案 A 的范式已在项目里跑着 |
+| 激光在充能前**冻结轴**（origin/dir/length/lockedCoreIndex），目标中途死了也不重瞄 | `src/laser-cycle-system.ts:37-42, 239-268` | 目标死亡的先例 |
+| `LockTarget` 组件已做「目标实体索引 + 位置快照」 | `src/components.ts:625-632` | 规则层要的东西已有一半 |
 | `DefenseUnitId = 'cannon'` 是单成员别名，`PLACEABLE_UNITS` / `ECONOMY.unitValues` / `DEFENDER_BAR_Y` 全是 `Record<DefenseUnitId, …>` | `src/level-config.ts:187, 208, 298-300, 852-854` | 多武器扩展点已在 |
 | 组件名叫 `CannonAim` / `CannonFire`，不叫 `TurretAim` / `WeaponFire` | `src/components.ts:197, 231` | 命名已泄漏「只有一种炮」的假设 |
 
@@ -134,7 +134,7 @@
 ### 3.1 射程 7.5 m 的余量（`03-range-7p5-margin.mjs`）
 
 炮口几何：`(±0.75 / 0, y=0.996, z=-1.5)`
-= `battle-setup.ts:181` 的 `0.8 + DEFENSE_PAD.height` + `cannon.scene-asset` pivotY 0.156 + `battle-setup.ts:644` 的 muzzle z −0.2。
+= `battle-setup.ts:182` 的 `0.8 + DEFENSE_PAD.height` + `cannon.scene-asset` pivotY 0.156 + `battle-setup.ts:648` 的 muzzle z −0.2。
 
 | 目标 | 开火线最坏距离 | 7.5 m 余量 |
 |---|---|---|
@@ -237,25 +237,28 @@ Boss 是硬约束：`fixedTarget` 停在 z=−7.0（`level-config.ts:938, 1234`�
 
 ### 4.1 归因链（地基，WP1）
 
-**每条伤害路径都要携带攻击者实体身份。** 建议在 `ShellFaction`（`components.ts:315-326`）加一个字段——规则 2 要「谁打的我」，规则 3 / 方案 A 要「我打的是谁」，**一个字段两处用**：
+**每条伤害路径都要携带攻击者实体身份。** 在 `ShellFaction`（`components.ts:315-337`）加字段——规则 2 要「谁打的我」，规则 3 / 方案 A 要「我打的是谁」，**一个字段两处用**。S1 落地为**带 generation 的一对**（裸 index 不安全）：
 
 ```
-shooterIndex: { type: 'Int32', default: -1 }   // 开火实体的 entity index
+shooterIndex:      { type: 'Int32', default: -1 }   // 开火实体的 entity index
+shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 generation
 ```
 
-- **炮弹路径**：`ShellHitSystem` 命中时（`shell-hit-system.ts:223-228` 算伤害处）把 `shooterIndex` 一并交给伤害结算。三处开火点都要写：`cannon-fire-system.ts:154-157`、`gun-cycle-system.ts:262-266`、`pirate-fire-system.ts:243-246`。
-- **激光路径**：`laser-cycle-system.ts:328-332` 写血处补归因（攻击者 = 激光实体自身；`lockedCoreIndex` 已是同一范式）。
-- **死光路径**：`chief-death-light-system.ts:162-165`（闪电）与 `:307-311`（扫射）写血处补归因（攻击者 = chief 实体）。
+解析统一走 `src/damage-attribution.ts` 的 `resolveAttacker(world, index, generation)`（`getEntityByIndex` + `active` + `entity.generation === generation`）；受害核心上由 `stampDamageAttribution` 写 `DamageAttribution`（`attackerIndex / attackerGeneration / serial / source`，`components.ts:352-361`），`serial` 单调递增供消费者识别新命中。
 
-⚠️ **必须保持「死亡唯一真相在 `ShellHitSystem` 的死亡清扫」不变**（`shell-hit-system.ts:271-277`）。归因只加**输入**，不改写血与死亡的所有权。
+- **炮弹路径**：`ShellHitSystem` 命中时（`shell-hit-system.ts:229-243` 算伤害并快照 shooter 处；`ShellFaction` 在结算前被移除，故快照先于移除）把 `(shooterIndex, shooterGeneration)` 一并交给伤害结算（`applyDamage`，`:305-318`）。三处开火点都要写：`cannon-fire-system.ts:154-159`、`gun-cycle-system.ts:262-268`、`pirate-fire-system.ts:243-248`。
+- **激光路径**：`laser-cycle-system.ts:329-337` 写血处补归因（攻击者 = 激光实体自身；`lockedCoreIndex` 已是同一范式）。
+- **死光路径**：`chief-death-light-system.ts:163-169`（闪电）与 `:311-317`（扫射）写血处补归因（攻击者 = chief 实体）。
 
-⚠️ **池化壳的脏字段风险**：`ShellFaction` 在每条回收路径上被移除（`shell-hit-system.ts:239`、`cannon-fire-system.ts:229`），新增字段随组件一起消失——但要确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的路径。
+⚠️ **必须保持「死亡唯一真相在 `ShellHitSystem` 的死亡清扫」不变**（`shell-hit-system.ts:291-297`）。归因只加**输入**，不改写血与死亡的所有权。
 
-⚠️ **实体 index 复用风险**：`removeDefenseUnit` 的注释（`battle-setup.ts:239`）说明守方 index 永不释放复用；攻击者 `dispose()` 后 index 是否会被新实体复用**必须实测**，否则规则 2 可能锁到一个「借尸还魂」的新敌人。锁定必须每帧对活体查询**重新校验**（照 `pirate-fire-system.ts:120-129` / `free-lock-target-system.ts:41-45` 的既有做法）。
+⚠️ **池化壳的脏字段风险**：`ShellFaction` 在每条回收路径上被移除（`shell-hit-system.ts:254`、`cannon-fire-system.ts:231`），新增字段随组件一起消失——但要确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的路径。
+
+⚠️ **实体 index 复用风险**：`removeDefenseUnit` 的注释（`battle-setup.ts:243`）说明守方 index 永不释放复用；攻击者 `dispose()` 后 index 是否会被新实体复用**必须实测**，否则规则 2 可能锁到一个「借尸还魂」的新敌人。锁定必须每帧对活体查询**重新校验**（照 `pirate-fire-system.ts:120-129` / `free-lock-target-system.ts:41-45` 的既有做法）——S0-3 已实测复用为真（`old 156/gen2 → new 156/gen3`），S1 因此采用 `(index, generation)` 对 + `resolveAttacker` 校验。
 
 ### 4.2 火控状态机（规则层，WP2）
 
-新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:892-950`）：
+新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:927-986`）：
 
 | 字段 | 含义 |
 |---|---|
@@ -294,7 +297,7 @@ shooterIndex: { type: 'Int32', default: -1 }   // 开火实体的 entity index
 
 ### 4.4 命中层（WP4）
 
-守方壳改为**携带锁定目标引用**，命中判定绑定该目标（照激光先例 `laser-cycle-system.ts:310-332`）：
+守方壳改为**携带锁定目标引用**，命中判定绑定该目标（照激光先例 `laser-cycle-system.ts:311-338`）：
 
 - 壳飞行走真空解算（`drag: 0` + `solveIntercept`），覆盖 7.5 m 射程球（§3.3 已验算）。
 - **必须打提前量**：目标速度 0.4 m/s × 飞行 0.31–0.75 s；Boss 炮塔有效半径 0.225 m < 位移 0.300 m，不打提前量必脱靶（§3.6）。
@@ -373,7 +376,7 @@ S4 平衡重标定 → S5 收口。每阶段带独立验收表。
 
 **S0 是本计划没有的阶段**：§6 的 V2/V3/V4/V9 都要构造特定场景，而项目零调试入口、
 零关卡注入点（`beginLevel()` 硬编码 `setActiveLevelList(endlessList)`，
-`level-wave-system.ts:260`）。没有 S0，后面每个阶段的验收都退化成主观判断。
+`level-wave-system.ts:261`）。没有 S0，后面每个阶段的验收都退化成主观判断。
 
 ### S0 验收基础设施（已落地，2026-12-23）
 
@@ -395,3 +398,25 @@ S4 平衡重标定 → S5 收口。每阶段带独立验收表。
   `plan/baseline/s0-scenarios.json`）。因此只按 `entity.index` 做锁会在旧目标死亡后
   锁到同 index 的新单位（V9 不是理论风险，是已复现事实）；锁定必须携带
   generation（`entityManager.packEntityRef` / `entity.generation`）或每帧活体校验。
+
+### S1 射击归因链（已落地，2026-12-23）
+
+- **事故修复（前置）**：`plan/fixture/harness.mjs` 原用 `spawnSync('npx.cmd', …)`，Node 22
+  （CVE-2024-27980）下 spawn `.cmd` 抛 `EINVAL`；改为 `process.execPath` 直接跑
+  `node_modules/@iwsdk/cli/bin/iwsdk.js dev up --headless --no-open`。停掉 dev server 后
+  裸跑 `node plan/baseline/run-baseline.mjs` 能自行拉起服务并跑完（S1-0）。
+- **新增四个基线**（改代码之前录制，`plan/baseline/`）：
+  `baseline-bombardier.json`、`baseline-ornithopter.json`、`baseline-mixed.json`、
+  `baseline-boss.json`（驱动脚本 `run-s1-baselines.mjs`）；连同 `baseline.json` 五个基线
+  改代码前后逐字节一致（S1-1）。
+- **归因设计**：`ShellFaction` 增加 `shooterIndex + shooterGeneration`（`components.ts:315-337`）；
+  受害核心新增 `DamageAttribution{attackerIndex, attackerGeneration, serial, source}`
+  （`components.ts:352-361`）；解析统一走 `src/damage-attribution.ts` 的
+  `resolveAttacker`（index 命中 + `active` + `generation` 比对）。授权者三条路径在写血处
+  stamp（炮弹/激光/死光），死亡仍只由 `ShellHitSystem` 死亡清扫（`:291-297`）决定。
+- **验收**：`node plan/baseline/run-s1-verify.mjs` → `plan/baseline/s1-verification.json`，
+  9 项全 PASS（报告原文见交付报告）。该验证文件含运行期实体 index/generation，非字节确定；
+  五个基线文件才是字节确定的回归基准。
+- **残余风险**：`entity.generation` 为 8-bit（`packEntityRef` 以 `& 0xff` 掩码），同一槽位
+  复用 ≥256 次后回绕，`resolveAttacker` 理论上可误认旧引用；S1 未改引擎位宽，S2 锁定层
+  需在每次目标死亡/重锁时刷新引用，不能无限期持有旧 (index, generation)。

@@ -243,6 +243,8 @@ export class PirateFireSystem extends createSystem({
     shell.addComponent(ShellFaction, {
       faction: String(ship.getValue(UnitTag, 'faction')),
       unitType: String(ship.getValue(UnitTag, 'unitType')),
+      shooterIndex: ship.index,
+      shooterGeneration: ship.generation,
     });
     spawnMuzzleFlash(
       this.queries.freeMuzzleFlashes.entities,
