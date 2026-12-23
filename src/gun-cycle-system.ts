@@ -22,6 +22,8 @@ import {
   StoneTag,
 } from './components.js';
 import { COMBAT } from './level-config.js';
+import { collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 import { spawnMuzzleFlash } from './muzzle-flash-system.js';
 import { solveIntercept } from './shell-launch.js';
 
@@ -68,13 +70,20 @@ export class GunCycleSystem extends createSystem({
   private readonly intercept = { vx: 0, vy: 0, vz: 0 };
   /** Parent-chain yaw decomposition scratch (hull yaw + baked seat yaw). */
   private readonly parentQuat = new Quaternion();
+  /** Stable-order buffers (see entity-order.ts). */
+  private readonly sortedGuns: Entity[] = [];
+  private readonly sortedShells: Entity[] = [];
+  private readonly sortedStones: Entity[] = [];
   private readonly parentEuler = new Euler();
 
   update(delta: number): void {
     // Shared three gates; the per-gun berth gate is component data.
     if (this.paused() || this.over() || !this.gameRunning()) return;
 
-    for (const gun of this.queries.guns.entities) {
+    for (const gun of collectSortedEntities(
+      this.queries.guns.entities,
+      this.sortedGuns,
+    )) {
       if (
         Number(gun.getValue(GunCycle, 'requireStopped')) &&
         !this.carrierStopped(gun)
@@ -127,7 +136,7 @@ export class GunCycleSystem extends createSystem({
           gun.setValue(GunCycle, 'state', 'cooldown');
           gun.setValue(LockTarget, 'targetCoreIndex', -1);
           timer =
-            Number(gun.getValue(GunCycle, 'fireInterval')) + this.rollJitter();
+            Number(gun.getValue(GunCycle, 'fireInterval')) + this.rollJitter(gun);
         } else {
           timer = RETRY_DELAY;
         }
@@ -220,7 +229,10 @@ export class GunCycleSystem extends createSystem({
    */
   /** Same discipline as firstFreeShell, over the stone pool. */
   private firstFreeStone(): Entity | undefined {
-    for (const stone of this.queries.freeStones.entities) {
+    for (const stone of collectSortedEntities(
+      this.queries.freeStones.entities,
+      this.sortedStones,
+    )) {
       // Backstop for same-frame claims made by another fire system.
       if (stone.hasComponent(BallisticFlight)) continue;
       return stone;
@@ -277,10 +289,10 @@ export class GunCycleSystem extends createSystem({
   }
 
   /** Shared per-shot jitter (one truth for every gun in the game). */
-  private rollJitter(): number {
+  private rollJitter(gun: Entity): number {
     return (
       COMBAT.fireJitterMin +
-      Math.random() * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
+      nextGameRandom(gun) * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
     );
   }
 
@@ -291,7 +303,10 @@ export class GunCycleSystem extends createSystem({
    * system before this query's snapshot refreshes.
    */
   private firstFreeShell(): Entity | undefined {
-    for (const shell of this.queries.freeShells.entities) {
+    for (const shell of collectSortedEntities(
+      this.queries.freeShells.entities,
+      this.sortedShells,
+    )) {
       if (shell.hasComponent(BallisticFlight)) continue;
       return shell;
     }

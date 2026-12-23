@@ -7,12 +7,12 @@
     "maxFrames": 3600,
     "level": "stock beginLevel() — endless seed wave [pirate-ship ×3], 3 cannons"
   },
-  "frames": 3600,
-  "gameOverAtFrame": null,
+  "frames": 3017,
+  "gameOverAtFrame": 3017,
   "director": {
-    "phase": "clearing",
+    "phase": "defeated",
     "gameStarted": true,
-    "gameOver": false,
+    "gameOver": true,
     "paused": false,
     "endless": true,
     "waveIntermission": false,
@@ -20,58 +20,86 @@
     "chiefDown": false
   },
   "summary": {
-    "defenderFireCount": 53,
-    "attackerFireCount": 31,
+    "defenderFireCount": 41,
+    "attackerFireCount": 37,
     "fireByUnitType": {
-      "defender:cannon": 53,
-      "attacker:pirate-ship": 31
+      "defender:cannon": 41,
+      "attacker:pirate-ship": 37
     },
-    "hitCount": 36,
+    "hitCount": 39,
     "directDamageCount": 0,
-    "shellSplashes": 48,
-    "damageToAttackers": 120,
-    "damageToDefenders": 254,
+    "shellSplashes": 39,
+    "damageToAttackers": 60,
+    "damageToDefenders": 300,
     "deaths": [
       {
         "order": 1,
-        "step": 1224,
-        "time": 20.4,
-        "entityIndex": 160,
-        "generation": 0,
-        "unitType": "pirate-ship",
-        "faction": "attacker"
-      },
-      {
-        "order": 2,
-        "step": 2824,
-        "time": 47.0667,
+        "step": 1800,
+        "time": 30,
         "entityIndex": 145,
         "generation": 0,
         "unitType": "cannon",
         "faction": "defender"
       },
       {
+        "order": 2,
+        "step": 2367,
+        "time": 39.45,
+        "entityIndex": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender"
+      },
+      {
         "order": 3,
-        "step": 2872,
-        "time": 47.8667,
+        "step": 3016,
+        "time": 50.2667,
         "entityIndex": 149,
         "generation": 0,
         "unitType": "cannon",
         "faction": "defender"
       }
     ],
-    "defenderHealthTotal": 46,
-    "attackerHpRemaining": 180
+    "defenderHealthTotal": 0,
+    "attackerHpRemaining": 240
   },
   "events": [
     {
       "type": "fire",
-      "step": 164,
-      "time": 2.7333,
-      "attackerIndex": 145,
+      "step": 163,
+      "time": 2.7167,
+      "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
       "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 163,
+      "time": 2.7167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 167,
+      "time": 2.7833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
       "position": [
         -0.75,
         1.1659,
@@ -80,27 +108,27 @@
     },
     {
       "type": "fire",
-      "step": 168,
-      "time": 2.8,
+      "step": 326,
+      "time": 5.4333,
       "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 326,
+      "time": 5.4333,
+      "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
       "shellIndex": 18,
       "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 173,
-      "time": 2.8833,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 19,
-      "position": [
         0.75,
         1.1659,
         -1.7152
@@ -108,40 +136,12 @@
     },
     {
       "type": "fire",
-      "step": 338,
-      "time": 5.6333,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 20,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 343,
-      "time": 5.7167,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 21,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 344,
-      "time": 5.7333,
+      "step": 334,
+      "time": 5.5667,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 22,
+      "shellIndex": 19,
       "position": [
         -0.75,
         1.1659,
@@ -150,12 +150,12 @@
     },
     {
       "type": "hit",
-      "step": 384,
-      "time": 6.4,
+      "step": 374,
+      "time": 6.2333,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 22,
+      "shellIndex": 19,
       "victimIndex": 155,
       "victimUnitType": "pirate-ship",
       "victimFaction": "attacker",
@@ -169,1002 +169,22 @@
     },
     {
       "type": "fire",
-      "step": 502,
-      "time": 8.3667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 23,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 519,
-      "time": 8.65,
+      "step": 490,
+      "time": 8.1667,
       "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 24,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 520,
-      "time": 8.6667,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 25,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 546,
-      "time": 9.1,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 23,
-      "victimIndex": 160,
-      "victimUnitType": "pirate-ship",
-      "victimFaction": "attacker",
-      "damage": 20,
-      "victimHealthAfter": 80,
-      "impactPosition": [
-        0,
-        0.962,
-        -9.2704
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 549,
-      "time": 9.15,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 26,
-      "position": [
-        -0.1707,
-        1.0762,
-        -7.2802
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 584,
-      "time": 9.7333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 26,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 91,
-      "impactPosition": [
-        -0.7341,
-        0.9427,
-        -1.4742
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 636,
-      "time": 10.6,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 27,
-      "position": [
-        1.5538,
-        1.0762,
-        -7.2584
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 672,
-      "time": 11.2,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 27,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 91,
-      "impactPosition": [
-        0.7503,
-        0.8659,
-        -1.3125
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 682,
-      "time": 11.3667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 28,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 683,
-      "time": 11.3833,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 29,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 694,
-      "time": 11.5667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 30,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 721,
-      "time": 12.0167,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 28,
-      "victimIndex": 160,
-      "victimUnitType": "pirate-ship",
-      "victimFaction": "attacker",
-      "damage": 20,
-      "victimHealthAfter": 60,
-      "impactPosition": [
-        0,
-        1.3449,
-        -8.6636
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 758,
-      "time": 12.6333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 31,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 790,
-      "time": 13.1667,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 31,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 82,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 833,
-      "time": 13.8833,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 32,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 847,
-      "time": 14.1167,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 33,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 848,
-      "time": 14.1333,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 34,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 867,
-      "time": 14.45,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 32,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 82,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 873,
-      "time": 14.55,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 35,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 886,
-      "time": 14.7667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 33,
-      "victimIndex": 160,
-      "victimUnitType": "pirate-ship",
-      "victimFaction": "attacker",
-      "damage": 20,
-      "victimHealthAfter": 40,
-      "impactPosition": [
-        0,
-        1.3449,
-        -8.6636
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 953,
-      "time": 15.8833,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 36,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 985,
-      "time": 16.4167,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 36,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 73,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1015,
-      "time": 16.9167,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 37,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1022,
-      "time": 17.0333,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 38,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1027,
-      "time": 17.1167,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 39,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1038,
-      "time": 17.3,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 40,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1054,
-      "time": 17.5667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 37,
-      "victimIndex": 160,
-      "victimUnitType": "pirate-ship",
-      "victimFaction": "attacker",
-      "damage": 20,
-      "victimHealthAfter": 20,
-      "impactPosition": [
-        0,
-        1.3449,
-        -8.6636
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1061,
-      "time": 17.6833,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 39,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 73,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1157,
-      "time": 19.2833,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 41,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1185,
-      "time": 19.75,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 42,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1189,
-      "time": 19.8167,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 41,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 64,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1199,
-      "time": 19.9833,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 43,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1207,
-      "time": 20.1167,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 44,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1224,
-      "time": 20.4,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 42,
-      "victimIndex": 160,
-      "victimUnitType": "pirate-ship",
-      "victimFaction": "attacker",
-      "damage": 20,
-      "victimHealthAfter": 0,
-      "impactPosition": [
-        0,
-        1.3449,
-        -8.6636
-      ]
-    },
-    {
-      "type": "death",
-      "step": 1224,
-      "time": 20.4,
-      "order": 1,
-      "entityIndex": 160,
-      "generation": 0,
-      "unitType": "pirate-ship",
-      "faction": "attacker",
-      "healthBefore": 20,
-      "cause": "damage"
-    },
-    {
-      "type": "fire",
-      "step": 1230,
-      "time": 20.5,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 45,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1264,
-      "time": 21.0667,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 45,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 64,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1362,
-      "time": 22.7,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 46,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1365,
-      "time": 22.75,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 47,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1368,
-      "time": 22.8,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 48,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1383,
-      "time": 23.05,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 49,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1397,
-      "time": 23.2833,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 47,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 55,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1429,
-      "time": 23.8167,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1463,
-      "time": 24.3833,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 55,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1541,
-      "time": 25.6833,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 51,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1542,
-      "time": 25.7,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 52,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1563,
-      "time": 26.05,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 53,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1574,
-      "time": 26.2333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 54,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1606,
-      "time": 26.7667,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 54,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 46,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1622,
-      "time": 27.0333,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 55,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1656,
-      "time": 27.6,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 55,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 46,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1705,
-      "time": 28.4167,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 56,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1710,
-      "time": 28.5,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 57,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1738,
-      "time": 28.9667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 58,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1769,
-      "time": 29.4833,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 59,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1801,
-      "time": 30.0167,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 59,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 37,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1827,
-      "time": 30.45,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 60,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1861,
-      "time": 31.0167,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 60,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 37,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1878,
-      "time": 31.3,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 61,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1889,
-      "time": 31.4833,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 62,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1917,
-      "time": 31.95,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 63,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1976,
-      "time": 32.9333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 64,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2008,
-      "time": 33.4667,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 64,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 28,
-      "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2034,
-      "time": 33.9,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
       "shellIndex": 17,
       "position": [
-        1.5286,
-        1.074,
-        -7.0886
+        0.75,
+        1.1659,
+        -1.7152
       ]
     },
     {
       "type": "fire",
-      "step": 2044,
-      "time": 34.0667,
+      "step": 495,
+      "time": 8.25,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
@@ -1177,8 +197,8 @@
     },
     {
       "type": "fire",
-      "step": 2054,
-      "time": 34.2333,
+      "step": 507,
+      "time": 8.45,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
@@ -1190,32 +210,704 @@
       ]
     },
     {
+      "type": "fire",
+      "step": 525,
+      "time": 8.75,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "position": [
+        -0.5778,
+        1.0759,
+        -7.2597
+      ]
+    },
+    {
       "type": "hit",
-      "step": 2068,
-      "time": 34.4667,
+      "step": 531,
+      "time": 8.85,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "victimIndex": 156,
+      "victimUnitType": "pirate-ship",
+      "victimFaction": "attacker",
+      "damage": 20,
+      "victimHealthAfter": 80,
+      "impactPosition": [
+        0.75,
+        1.2004,
+        -8.9124
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 538,
+      "time": 8.9667,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "victimIndex": 160,
+      "victimUnitType": "pirate-ship",
+      "victimFaction": "attacker",
+      "damage": 20,
+      "victimHealthAfter": 80,
+      "impactPosition": [
+        0,
+        1.0443,
+        -9.1531
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 560,
+      "time": 9.3333,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 91,
+      "impactPosition": [
+        -0.0139,
+        0.9332,
+        -1.4536
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 658,
+      "time": 10.9667,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 668,
+      "time": 11.1333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 682,
+      "time": 11.3667,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 726,
+      "time": 12.1,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.2821,
+        1.0589,
+        -5.9547
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 727,
+      "time": 12.1167,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.0256,
+        1.0769,
+        -7.3116
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 753,
+      "time": 12.55,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        -0.0093,
+        0.9391,
+        -1.4629
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 755,
+      "time": 12.5833,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.4721,
+        1.0756,
+        -7.2556
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 763,
+      "time": 12.7167,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 91,
+      "impactPosition": [
+        -0.7434,
+        0.8891,
+        -1.3611
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 790,
+      "time": 13.1667,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        -0.7445,
+        0.9215,
+        -1.4286
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 822,
+      "time": 13.7,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 834,
+      "time": 13.9,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 859,
+      "time": 14.3167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 931,
+      "time": 15.5167,
       "attackerIndex": 156,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
       "shellIndex": 17,
-      "victimIndex": 149,
+      "position": [
+        -0.3473,
+        1.0686,
+        -6.6982
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 935,
+      "time": 15.5833,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.0151,
+        1.041,
+        -4.5981
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 954,
+      "time": 15.9,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 73,
+      "impactPosition": [
+        0.0006,
+        0.9327,
+        -1.4315
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 962,
+      "time": 16.0333,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.6305,
+        1.0599,
+        -6.0403
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 963,
+      "time": 16.05,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 73,
+      "impactPosition": [
+        -0.7448,
+        0.9027,
+        -1.3797
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 990,
+      "time": 16.5,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        -0.7484,
+        0.9058,
+        -1.3751
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 994,
+      "time": 16.5667,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1009,
+      "time": 16.8167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1026,
+      "time": 17.1,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1141,
+      "time": 19.0167,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.3473,
+        1.0686,
+        -6.6982
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1142,
+      "time": 19.0333,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.0389,
+        1.0395,
+        -4.4859
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1161,
+      "time": 19.35,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -0.6305,
+        1.0599,
+        -6.0403
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1161,
+      "time": 19.35,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        0.0001,
+        0.9027,
+        -1.3194
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1162,
+      "time": 19.3667,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1173,
+      "time": 19.55,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 55,
+      "impactPosition": [
+        -0.7448,
+        0.9027,
+        -1.3797
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1176,
+      "time": 19.6,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1189,
+      "time": 19.8167,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 46,
+      "impactPosition": [
+        -0.7484,
+        0.9058,
+        -1.3751
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1193,
+      "time": 19.8833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1329,
+      "time": 22.15,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1345,
+      "time": 22.4167,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.0389,
+        1.0395,
+        -4.4859
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1346,
+      "time": 22.4333,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -0.3473,
+        1.0686,
+        -6.6982
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1350,
+      "time": 22.5,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 20,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1356,
+      "time": 22.6,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 21,
+      "position": [
+        -0.6305,
+        1.0599,
+        -6.0403
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1364,
+      "time": 22.7333,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 55,
+      "impactPosition": [
+        0.0001,
+        0.9027,
+        -1.3194
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1366,
+      "time": 22.7667,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1378,
+      "time": 22.9667,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 37,
+      "impactPosition": [
+        -0.7448,
+        0.9027,
+        -1.3797
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1384,
+      "time": 23.0667,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 21,
+      "victimIndex": 145,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 28,
       "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
+        -0.7484,
+        0.9058,
+        -1.3751
       ]
     },
     {
       "type": "fire",
-      "step": 2080,
-      "time": 34.6667,
+      "step": 1506,
+      "time": 25.1,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1520,
+      "time": 25.3333,
       "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 22,
+      "shellIndex": 18,
       "position": [
         0.75,
         1.1659,
@@ -1224,228 +916,125 @@
     },
     {
       "type": "fire",
-      "step": 2182,
-      "time": 36.3667,
+      "step": 1536,
+      "time": 25.6,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1542,
+      "time": 25.7,
       "attackerIndex": 155,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
       "shellIndex": 20,
       "position": [
-        0.032,
-        1.0695,
-        -6.7288
+        0.0389,
+        1.0395,
+        -4.4859
       ]
     },
     {
       "type": "fire",
-      "step": 2207,
-      "time": 36.7833,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
+      "step": 1550,
+      "time": 25.8333,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
       "shellIndex": 21,
       "position": [
-        0,
-        1.1659,
-        -1.7152
+        -0.3473,
+        1.0686,
+        -6.6982
       ]
     },
     {
       "type": "hit",
-      "step": 2214,
-      "time": 36.9,
+      "step": 1561,
+      "time": 26.0167,
       "attackerIndex": 155,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
       "shellIndex": 20,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 46,
+      "impactPosition": [
+        0.0001,
+        0.9027,
+        -1.3194
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1562,
+      "time": 26.0333,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.6305,
+        1.0599,
+        -6.0403
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1582,
+      "time": 26.3667,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 21,
       "victimIndex": 145,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 19,
       "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2232,
-      "time": 37.2,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 23,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2232,
-      "time": 37.2,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 24,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2260,
-      "time": 37.6667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 25,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
+        -0.7448,
+        0.9027,
+        -1.3797
       ]
     },
     {
       "type": "hit",
-      "step": 2266,
-      "time": 37.7667,
-      "attackerIndex": 156,
+      "step": 1590,
+      "time": 26.5,
+      "attackerIndex": 160,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 24,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 19,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2382,
-      "time": 39.7,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 26,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2382,
-      "time": 39.7,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 27,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2396,
-      "time": 39.9333,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 28,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2414,
-      "time": 40.2333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 27,
+      "shellIndex": 17,
       "victimIndex": 145,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 10,
       "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
+        -0.7484,
+        0.9058,
+        -1.3751
       ]
     },
     {
       "type": "fire",
-      "step": 2440,
-      "time": 40.6667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 29,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2440,
-      "time": 40.6667,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 30,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2474,
-      "time": 41.2333,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 30,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 10,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2556,
-      "time": 42.6,
+      "step": 1677,
+      "time": 27.95,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 31,
+      "shellIndex": 17,
       "position": [
         0,
         1.1659,
@@ -1454,12 +1043,26 @@
     },
     {
       "type": "fire",
-      "step": 2560,
-      "time": 42.6667,
+      "step": 1697,
+      "time": 28.2833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1714,
+      "time": 28.5667,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 32,
+      "shellIndex": 19,
       "position": [
         -0.75,
         1.1659,
@@ -1468,164 +1071,108 @@
     },
     {
       "type": "fire",
-      "step": 2592,
-      "time": 43.2,
+      "step": 1745,
+      "time": 29.0833,
       "attackerIndex": 155,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 33,
+      "shellIndex": 17,
       "position": [
-        0.032,
-        1.0695,
-        -6.7288
+        0.0389,
+        1.0395,
+        -4.4859
       ]
     },
     {
       "type": "fire",
-      "step": 2611,
-      "time": 43.5167,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 34,
+      "step": 1750,
+      "time": 29.1667,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
       "position": [
-        0.75,
-        1.1659,
-        -1.7152
+        -0.3473,
+        1.0686,
+        -6.6982
       ]
     },
     {
       "type": "hit",
-      "step": 2624,
-      "time": 43.7333,
+      "step": 1764,
+      "time": 29.4,
       "attackerIndex": 155,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 33,
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 37,
+      "impactPosition": [
+        0.0001,
+        0.9027,
+        -1.3194
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1772,
+      "time": 29.5333,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.6305,
+        1.0599,
+        -6.0403
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1782,
+      "time": 29.7,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
       "victimIndex": 145,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 1,
       "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2639,
-      "time": 43.9833,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 35,
-      "position": [
-        1.5286,
-        1.074,
-        -7.0886
+        -0.7448,
+        0.9027,
+        -1.3797
       ]
     },
     {
       "type": "hit",
-      "step": 2673,
-      "time": 44.55,
-      "attackerIndex": 156,
+      "step": 1800,
+      "time": 30,
+      "attackerIndex": 160,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 35,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 1,
-      "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2734,
-      "time": 45.5667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 36,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2740,
-      "time": 45.6667,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 37,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2789,
-      "time": 46.4833,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 39,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2792,
-      "time": 46.5333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 38,
-      "position": [
-        0.032,
-        1.0695,
-        -6.7288
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2824,
-      "time": 47.0667,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 38,
+      "shellIndex": 17,
       "victimIndex": 145,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 1,
       "victimHealthAfter": 0,
       "impactPosition": [
-        -0.7298,
-        0.933,
-        -1.4502
+        -0.7484,
+        0.9058,
+        -1.3751
       ]
     },
     {
       "type": "death",
-      "step": 2824,
-      "time": 47.0667,
-      "order": 2,
+      "step": 1800,
+      "time": 30,
+      "order": 1,
       "entityIndex": 145,
       "generation": 0,
       "unitType": "cannon",
@@ -1635,43 +1182,353 @@
     },
     {
       "type": "fire",
-      "step": 2838,
-      "time": 47.3,
+      "step": 1854,
+      "time": 30.9,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1876,
+      "time": 31.2667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1949,
+      "time": 32.4833,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.0389,
+        1.0395,
+        -4.4859
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1954,
+      "time": 32.5667,
       "attackerIndex": 156,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 40,
+      "shellIndex": 18,
       "position": [
-        1.5286,
-        1.074,
-        -7.0886
+        -0.2997,
+        1.0685,
+        -6.6977
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1966,
+      "time": 32.7667,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -0.526,
+        1.0622,
+        -6.0528
       ]
     },
     {
       "type": "hit",
-      "step": 2872,
-      "time": 47.8667,
+      "step": 1968,
+      "time": 32.8,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        0.0001,
+        0.9027,
+        -1.3194
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1986,
+      "time": 33.1,
       "attackerIndex": 156,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 40,
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 19,
+      "impactPosition": [
+        -0.0035,
+        0.8996,
+        -1.3726
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1995,
+      "time": 33.25,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
       "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 91,
+      "impactPosition": [
+        0.7297,
+        0.9095,
+        -1.3854
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2026,
+      "time": 33.7667,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2053,
+      "time": 34.2167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2154,
+      "time": 35.9,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.0389,
+        1.0395,
+        -4.4859
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2162,
+      "time": 36.0333,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.2997,
+        1.0685,
+        -6.6977
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2173,
+      "time": 36.2167,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        0.0001,
+        0.9027,
+        -1.3194
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2174,
+      "time": 36.2333,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.526,
+        1.0622,
+        -6.0528
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2194,
+      "time": 36.5667,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 1,
+      "impactPosition": [
+        -0.0035,
+        0.8996,
+        -1.3726
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2195,
+      "time": 36.5833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2203,
+      "time": 36.7167,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        0.7297,
+        0.9095,
+        -1.3854
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2224,
+      "time": 37.0667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2348,
+      "time": 39.1333,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.0389,
+        1.0395,
+        -4.4859
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2356,
+      "time": 39.2667,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.2997,
+        1.0685,
+        -6.6977
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2366,
+      "time": 39.4333,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2367,
+      "time": 39.45,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 1,
       "victimHealthAfter": 0,
       "impactPosition": [
-        0.7719,
-        0.9424,
-        -1.4726
+        0.0001,
+        0.9027,
+        -1.3194
       ]
     },
     {
       "type": "death",
-      "step": 2872,
-      "time": 47.8667,
-      "order": 3,
-      "entityIndex": 149,
+      "step": 2367,
+      "time": 39.45,
+      "order": 2,
+      "entityIndex": 147,
       "generation": 0,
       "unitType": "cannon",
       "faction": "defender",
@@ -1680,285 +1537,401 @@
     },
     {
       "type": "fire",
-      "step": 2907,
-      "time": 48.45,
-      "attackerIndex": 147,
+      "step": 2368,
+      "time": 39.4667,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.526,
+        1.0622,
+        -6.0528
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2393,
+      "time": 39.8833,
+      "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 41,
+      "shellIndex": 18,
       "position": [
-        0,
+        0.75,
         1.1659,
         -1.7152
       ]
     },
     {
-      "type": "fire",
-      "step": 3002,
-      "time": 50.0333,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 42,
-      "position": [
-        0.079,
-        1.0687,
-        -6.7251
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3033,
-      "time": 50.55,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 43,
-      "position": [
-        1.4863,
-        1.0759,
-        -7.0968
-      ]
-    },
-    {
       "type": "hit",
-      "step": 3034,
-      "time": 50.5667,
-      "attackerIndex": 155,
+      "step": 2397,
+      "time": 39.95,
+      "attackerIndex": 160,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 42,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 91,
-      "impactPosition": [
-        0.0012,
-        0.9079,
-        -1.3924
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 3068,
-      "time": 51.1333,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 43,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 9,
-      "victimHealthAfter": 82,
-      "impactPosition": [
-        0.0352,
-        0.9318,
-        -1.4469
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3085,
-      "time": 51.4167,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 44,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3196,
-      "time": 53.2667,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 45,
-      "position": [
-        0.079,
-        1.0687,
-        -6.7251
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 3228,
-      "time": 53.8,
-      "attackerIndex": 155,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 45,
-      "victimIndex": 147,
+      "shellIndex": 17,
+      "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 73,
       "impactPosition": [
-        0.0012,
-        0.9079,
-        -1.3924
+        0.7297,
+        0.9095,
+        -1.3854
       ]
     },
     {
       "type": "fire",
-      "step": 3242,
-      "time": 54.0333,
+      "step": 2542,
+      "time": 42.3667,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.1151,
+        1.0404,
+        -4.4929
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2561,
+      "time": 42.6833,
       "attackerIndex": 156,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 47,
+      "shellIndex": 18,
       "position": [
-        1.4863,
-        1.0759,
-        -7.0968
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3263,
-      "time": 54.3833,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 46,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
+        -0.253,
+        1.0696,
+        -6.7034
       ]
     },
     {
       "type": "hit",
-      "step": 3277,
-      "time": 54.6167,
-      "attackerIndex": 156,
+      "step": 2561,
+      "time": 42.6833,
+      "attackerIndex": 155,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 47,
-      "victimIndex": 147,
+      "shellIndex": 17,
+      "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 64,
       "impactPosition": [
-        0.0352,
-        0.9318,
-        -1.4469
+        0.7346,
+        0.9213,
+        -1.3874
       ]
     },
     {
       "type": "fire",
-      "step": 3390,
-      "time": 56.5,
-      "attackerIndex": 155,
+      "step": 2572,
+      "time": 42.8667,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2576,
+      "time": 42.9333,
+      "attackerIndex": 160,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 48,
+      "shellIndex": 19,
       "position": [
-        0.079,
-        1.0687,
-        -6.7251
+        -0.526,
+        1.0622,
+        -6.0528
       ]
     },
     {
       "type": "hit",
-      "step": 3422,
-      "time": 57.0333,
-      "attackerIndex": 155,
+      "step": 2593,
+      "time": 43.2167,
+      "attackerIndex": 156,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 48,
-      "victimIndex": 147,
+      "shellIndex": 18,
+      "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 55,
       "impactPosition": [
-        0.0012,
-        0.9079,
-        -1.3924
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3430,
-      "time": 57.1667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 49,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3440,
-      "time": 57.3333,
-      "attackerIndex": 156,
-      "attackerUnitType": "pirate-ship",
-      "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "position": [
-        1.4863,
-        1.0759,
-        -7.0968
+        0.7221,
+        0.9376,
+        -1.4599
       ]
     },
     {
       "type": "hit",
-      "step": 3475,
-      "time": 57.9167,
-      "attackerIndex": 156,
+      "step": 2605,
+      "time": 43.4167,
+      "attackerIndex": 160,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "victimIndex": 147,
+      "shellIndex": 19,
+      "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 9,
       "victimHealthAfter": 46,
       "impactPosition": [
-        0.0352,
-        0.9318,
-        -1.4469
+        0.7297,
+        0.9095,
+        -1.3854
       ]
     },
     {
       "type": "fire",
-      "step": 3594,
-      "time": 59.9,
-      "attackerIndex": 147,
+      "step": 2738,
+      "time": 45.6333,
+      "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 51,
+      "shellIndex": 17,
       "position": [
-        0,
+        0.75,
         1.1659,
         -1.7152
       ]
     },
     {
       "type": "fire",
-      "step": 3597,
-      "time": 59.95,
+      "step": 2746,
+      "time": 45.7667,
       "attackerIndex": 155,
       "attackerUnitType": "pirate-ship",
       "attackerFaction": "attacker",
-      "shellIndex": 52,
+      "shellIndex": 18,
       "position": [
-        0.079,
-        1.0687,
-        -6.7251
+        0.1151,
+        1.0404,
+        -4.4929
       ]
+    },
+    {
+      "type": "fire",
+      "step": 2757,
+      "time": 45.95,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -0.253,
+        1.0696,
+        -6.7034
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2765,
+      "time": 46.0833,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 37,
+      "impactPosition": [
+        0.7346,
+        0.9213,
+        -1.3874
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2779,
+      "time": 46.3167,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.526,
+        1.0622,
+        -6.0528
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2789,
+      "time": 46.4833,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        0.7221,
+        0.9376,
+        -1.4599
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2808,
+      "time": 46.8,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 19,
+      "impactPosition": [
+        0.7297,
+        0.9095,
+        -1.3854
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2905,
+      "time": 48.4167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2946,
+      "time": 49.1,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.1151,
+        1.0404,
+        -4.4929
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2965,
+      "time": 49.4167,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.253,
+        1.0696,
+        -6.7034
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2965,
+      "time": 49.4167,
+      "attackerIndex": 155,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        0.7346,
+        0.9213,
+        -1.3874
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2987,
+      "time": 49.7833,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.526,
+        1.0622,
+        -6.0528
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2997,
+      "time": 49.95,
+      "attackerIndex": 156,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 9,
+      "victimHealthAfter": 1,
+      "impactPosition": [
+        0.7221,
+        0.9376,
+        -1.4599
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3016,
+      "time": 50.2667,
+      "attackerIndex": 160,
+      "attackerUnitType": "pirate-ship",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 1,
+      "victimHealthAfter": 0,
+      "impactPosition": [
+        0.7297,
+        0.9095,
+        -1.3854
+      ]
+    },
+    {
+      "type": "death",
+      "step": 3016,
+      "time": 50.2667,
+      "order": 3,
+      "entityIndex": 149,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 1,
+      "cause": "damage"
     }
   ],
   "stateSequence": [
@@ -2005,9 +1978,9 @@
       }
     },
     {
-      "step": 584,
-      "time": 9.7333,
-      "entityIndex": 145,
+      "step": 560,
+      "time": 9.3333,
+      "entityIndex": 147,
       "state": {
         "unitType": "cannon",
         "health": 91,
@@ -2019,9 +1992,23 @@
       }
     },
     {
-      "step": 672,
-      "time": 11.2,
-      "entityIndex": 149,
+      "step": 753,
+      "time": 12.55,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 82,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 763,
+      "time": 12.7167,
+      "entityIndex": 145,
       "state": {
         "unitType": "cannon",
         "health": 91,
@@ -2047,12 +2034,12 @@
       }
     },
     {
-      "step": 867,
-      "time": 14.45,
-      "entityIndex": 149,
+      "step": 954,
+      "time": 15.9,
+      "entityIndex": 147,
       "state": {
         "unitType": "cannon",
-        "health": 82,
+        "health": 73,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -2061,8 +2048,8 @@
       }
     },
     {
-      "step": 985,
-      "time": 16.4167,
+      "step": 963,
+      "time": 16.05,
       "entityIndex": 145,
       "state": {
         "unitType": "cannon",
@@ -2075,12 +2062,40 @@
       }
     },
     {
-      "step": 1061,
-      "time": 17.6833,
-      "entityIndex": 149,
+      "step": 990,
+      "time": 16.5,
+      "entityIndex": 145,
       "state": {
         "unitType": "cannon",
-        "health": 73,
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1161,
+      "time": 19.35,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1173,
+      "time": 19.55,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 55,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -2094,62 +2109,6 @@
       "entityIndex": 145,
       "state": {
         "unitType": "cannon",
-        "health": 64,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1264,
-      "time": 21.0667,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 64,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1397,
-      "time": 23.2833,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 55,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1463,
-      "time": 24.3833,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 55,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1606,
-      "time": 26.7667,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
         "health": 46,
         "destroyed": false,
         "yawDeg": 0,
@@ -2159,191 +2118,163 @@
       }
     },
     {
-      "step": 1656,
-      "time": 27.6,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 46,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1801,
-      "time": 30.0167,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 37,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1861,
-      "time": 31.0167,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 37,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2008,
-      "time": 33.4667,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 28,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2068,
-      "time": 34.4667,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 28,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2214,
-      "time": 36.9,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 19,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2266,
-      "time": 37.7667,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 19,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2414,
-      "time": 40.2333,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 10,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2474,
-      "time": 41.2333,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 10,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2624,
-      "time": 43.7333,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 1,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2673,
-      "time": 44.55,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 1,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2824,
-      "time": 47.0667,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 0,
-        "destroyed": true,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2872,
-      "time": 47.8667,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 0,
-        "destroyed": true,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 3034,
-      "time": 50.5667,
+      "step": 1364,
+      "time": 22.7333,
       "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 55,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1378,
+      "time": 22.9667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 37,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1384,
+      "time": 23.0667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1561,
+      "time": 26.0167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 46,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1582,
+      "time": 26.3667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 19,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1590,
+      "time": 26.5,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1764,
+      "time": 29.4,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 37,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1782,
+      "time": 29.7,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 1,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1800,
+      "time": 30,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1968,
+      "time": 32.8,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1986,
+      "time": 33.1,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 19,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1995,
+      "time": 33.25,
+      "entityIndex": 149,
       "state": {
         "unitType": "cannon",
         "health": 91,
@@ -2355,9 +2286,37 @@
       }
     },
     {
-      "step": 3068,
-      "time": 51.1333,
+      "step": 2173,
+      "time": 36.2167,
       "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2194,
+      "time": 36.5667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 1,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2203,
+      "time": 36.7167,
+      "entityIndex": 149,
       "state": {
         "unitType": "cannon",
         "health": 82,
@@ -2369,9 +2328,23 @@
       }
     },
     {
-      "step": 3228,
-      "time": 53.8,
+      "step": 2367,
+      "time": 39.45,
       "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2397,
+      "time": 39.95,
+      "entityIndex": 149,
       "state": {
         "unitType": "cannon",
         "health": 73,
@@ -2383,9 +2356,9 @@
       }
     },
     {
-      "step": 3277,
-      "time": 54.6167,
-      "entityIndex": 147,
+      "step": 2561,
+      "time": 42.6833,
+      "entityIndex": 149,
       "state": {
         "unitType": "cannon",
         "health": 64,
@@ -2397,9 +2370,9 @@
       }
     },
     {
-      "step": 3422,
-      "time": 57.0333,
-      "entityIndex": 147,
+      "step": 2593,
+      "time": 43.2167,
+      "entityIndex": 149,
       "state": {
         "unitType": "cannon",
         "health": 55,
@@ -2411,9 +2384,9 @@
       }
     },
     {
-      "step": 3475,
-      "time": 57.9167,
-      "entityIndex": 147,
+      "step": 2605,
+      "time": 43.4167,
+      "entityIndex": 149,
       "state": {
         "unitType": "cannon",
         "health": 46,
@@ -2423,11 +2396,95 @@
         "dragging": false,
         "fireControl": null
       }
+    },
+    {
+      "step": 2765,
+      "time": 46.0833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 37,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2789,
+      "time": 46.4833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2808,
+      "time": 46.8,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 19,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2965,
+      "time": 49.4167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2997,
+      "time": 49.95,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 1,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3016,
+      "time": 50.2667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
     }
   ],
   "finalState": {
-    "time": 60,
-    "steps": 3600,
+    "time": 50.2833,
+    "steps": 3017,
     "defenders": [
       {
         "index": 145,
@@ -2448,8 +2505,8 @@
         "index": 147,
         "generation": 0,
         "unitType": "cannon",
-        "health": 46,
-        "destroyed": false,
+        "health": 0,
+        "destroyed": true,
         "yawDeg": 0,
         "pitchDeg": 22.5,
         "fireControl": null,
@@ -2483,24 +2540,37 @@
         "faction": "attacker",
         "state": "stopped",
         "position": [
-          -0.0558,
+          -0.0442,
           0.66,
-          -7.4449
+          -5.2223
         ],
-        "targetCoreIndex": 147
+        "targetCoreIndex": 149
       },
       {
         "index": 156,
         "generation": 0,
         "unitType": "pirate-ship",
         "faction": "attacker",
+        "state": "moving",
+        "position": [
+          -0.1147,
+          0.66,
+          -7.3836
+        ],
+        "targetCoreIndex": 149
+      },
+      {
+        "index": 160,
+        "generation": 0,
+        "unitType": "pirate-ship",
+        "faction": "attacker",
         "state": "stopped",
         "position": [
-          1.6336,
+          -0.5697,
           0.66,
-          -7.8278
+          -6.7833
         ],
-        "targetCoreIndex": 147
+        "targetCoreIndex": 149
       }
     ],
     "cores": [
@@ -2522,8 +2592,8 @@
         "generation": 0,
         "unitType": "cannon",
         "faction": "defender",
-        "health": 46,
-        "destroyed": false,
+        "health": 0,
+        "destroyed": true,
         "corePosition": [
           0,
           0.9418,
@@ -2551,9 +2621,9 @@
         "health": 80,
         "destroyed": false,
         "corePosition": [
-          -0.0459,
+          -0.0381,
           1.0388,
-          -7.4201
+          -5.1962
         ]
       },
       {
@@ -2561,12 +2631,25 @@
         "generation": 0,
         "unitType": "pirate-ship",
         "faction": "attacker",
-        "health": 100,
+        "health": 80,
         "destroyed": false,
         "corePosition": [
-          1.6296,
+          -0.1292,
           1.0388,
-          -7.8013
+          -7.3611
+        ]
+      },
+      {
+        "index": 160,
+        "generation": 0,
+        "unitType": "pirate-ship",
+        "faction": "attacker",
+        "health": 80,
+        "destroyed": false,
+        "corePosition": [
+          -0.5733,
+          1.0388,
+          -6.7568
         ]
       }
     ]

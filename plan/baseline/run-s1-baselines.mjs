@@ -15,9 +15,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { withFixture, WORKSPACE_ROOT } from '../fixture/harness.mjs';
+import { verifyDeterminism } from './self-check.mjs';
+
+const IS_CHILD = process.env.HD_BASELINE_CHILD === '1';
 
 const DT = 1 / 60;
-const OUT_DIR = path.join(WORKSPACE_ROOT, 'plan', 'baseline');
+const OUT_DIR = process.env.HD_BASELINE_DIR
+  ? path.resolve(process.env.HD_BASELINE_DIR)
+  : path.join(WORKSPACE_ROOT, 'plan', 'baseline');
 
 const SCENARIOS = [
   {
@@ -214,5 +219,12 @@ for (const scenario of SCENARIOS) {
       `deaths=${s.deaths.length} units=${JSON.stringify(s.fireByUnitType)}`,
   );
   console.log(`  written: ${outFile}`);
+}
+if (!IS_CHILD) {
+  verifyDeterminism({
+    scriptUrl: import.meta.url,
+    outDir: OUT_DIR,
+    fileNames: SCENARIOS.map((s) => `baseline-${s.id}.json`),
+  });
 }
 process.exit(0);

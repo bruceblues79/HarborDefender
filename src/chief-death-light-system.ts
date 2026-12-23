@@ -21,6 +21,8 @@ import {
 } from './components.js';
 import { COMBAT, DEATH_LIGHT, WALL_SEA_FACE_Z } from './level-config.js';
 import { stampDamageAttribution } from './damage-attribution.js';
+import { byEntityIndex, collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 
 const DEG2RAD = Math.PI / 180;
 /** Yaw error under this (rad) snaps the aim and opens the hold beat. */
@@ -77,11 +79,17 @@ export class ChiefDeathLightSystem extends createSystem({
   private readonly claimed = new Set<number>();
   /** Hit-bloom pool entities claimed this frame (query refreshes next frame). */
   private readonly claimedFlashes = new Set<number>();
+  /** Stable-order buffers (see entity-order.ts). */
+  private readonly sortedChiefs: Entity[] = [];
+  private readonly sortedCores: Entity[] = [];
 
   update(delta: number): void {
     if (this.paused() || this.over() || !this.gameRunning()) return;
     this.claimedFlashes.clear();
-    for (const chief of this.queries.chiefs.entities) {
+    for (const chief of collectSortedEntities(
+      this.queries.chiefs.entities,
+      this.sortedChiefs,
+    )) {
       // Bolt life burns down no matter which state the head is in — the
       // flash is fire-and-forget, the beat clock never waits for it.
       const boltTimer =
@@ -140,38 +148,34 @@ export class ChiefDeathLightSystem extends createSystem({
    * beat clock just rolls on.
    */
   private fireBolt(chief: Entity): void {
-    let defenderCount = 0;
+    const candidates = this.sortedCores;
+    candidates.length = 0;
     for (const core of this.queries.cores.entities) {
-      if (core.getValue(HitCore, 'faction') === 'defender') defenderCount += 1;
+      if (core.getValue(HitCore, 'faction') === 'defender') candidates.push(core);
     }
+    candidates.sort(byEntityIndex);
+    const defenderCount = candidates.length;
     if (defenderCount === 0 || !this.resolveOrigin(chief)) return;
-    let pick = Math.floor(Math.random() * defenderCount);
-    for (const core of this.queries.cores.entities) {
-      if (core.getValue(HitCore, 'faction') !== 'defender') continue;
-      if (pick > 0) {
-        pick -= 1;
-        continue;
-      }
-      core.object3D?.getWorldPosition(this.corePos);
-      chief.setValue(ChiefDeathLight, 'boltOriginX', this.origin.x);
-      chief.setValue(ChiefDeathLight, 'boltOriginY', this.origin.y);
-      chief.setValue(ChiefDeathLight, 'boltOriginZ', this.origin.z);
-      chief.setValue(ChiefDeathLight, 'boltTargetX', this.corePos.x);
-      chief.setValue(ChiefDeathLight, 'boltTargetY', this.corePos.y);
-      chief.setValue(ChiefDeathLight, 'boltTargetZ', this.corePos.z);
-      chief.setValue(ChiefDeathLight, 'boltTimer', DEATH_LIGHT.boltLifeSec);
-      const max = Number(core.getValue(Health, 'max'));
-      const hp =
-        Number(core.getValue(Health, 'current')) - max * DEATH_LIGHT.damageRatio;
-      core.setValue(Health, 'current', Math.max(0, hp));
-      // Attribution input only; the chief head is the attacker. Death stays
-      // single-truthed in ShellHitSystem's same-frame death sweep.
-      stampDamageAttribution(core, chief.index, chief.generation, 'death-light');
-      // Hit bloom at the victim's centre — the same pool/look a defender
-      // shell strike uses (defender-size peak).
-      this.spawnHitFlash(this.corePos, 1);
-      return;
-    }
+    const pick = Math.floor(nextGameRandom(chief) * defenderCount);
+    const core = candidates[pick];
+    core.object3D?.getWorldPosition(this.corePos);
+    chief.setValue(ChiefDeathLight, 'boltOriginX', this.origin.x);
+    chief.setValue(ChiefDeathLight, 'boltOriginY', this.origin.y);
+    chief.setValue(ChiefDeathLight, 'boltOriginZ', this.origin.z);
+    chief.setValue(ChiefDeathLight, 'boltTargetX', this.corePos.x);
+    chief.setValue(ChiefDeathLight, 'boltTargetY', this.corePos.y);
+    chief.setValue(ChiefDeathLight, 'boltTargetZ', this.corePos.z);
+    chief.setValue(ChiefDeathLight, 'boltTimer', DEATH_LIGHT.boltLifeSec);
+    const max = Number(core.getValue(Health, 'max'));
+    const hp =
+      Number(core.getValue(Health, 'current')) - max * DEATH_LIGHT.damageRatio;
+    core.setValue(Health, 'current', Math.max(0, hp));
+    // Attribution input only; the chief head is the attacker. Death stays
+    // single-truthed in ShellHitSystem's same-frame death sweep.
+    stampDamageAttribution(core, chief.index, chief.generation, 'death-light');
+    // Hit bloom at the victim's centre — the same pool/look a defender
+    // shell strike uses (defender-size peak).
+    this.spawnHitFlash(this.corePos, 1);
   }
 
   /**
@@ -182,7 +186,7 @@ export class ChiefDeathLightSystem extends createSystem({
    */
   private beginSweep(chief: Entity): void {
     if (!this.resolveOrigin(chief)) return;
-    const leftFirst = Math.random() < 0.5;
+    const leftFirst = nextGameRandom(chief) < 0.5;
     const ax = leftFirst ? -DEATH_LIGHT.sweepSpanX : DEATH_LIGHT.sweepSpanX;
     const bx = leftFirst ? DEATH_LIGHT.sweepSpanX : -DEATH_LIGHT.sweepSpanX;
     chief.setValue(ChiefDeathLight, 'originX', this.origin.x);
@@ -295,7 +299,10 @@ export class ChiefDeathLightSystem extends createSystem({
       chief.object3D.rotation.y = Math.atan2(this.beamDir.x, this.beamDir.z);
     }
     const beamLength = aimDist * DEATH_LIGHT.beamLengthBoost;
-    for (const core of this.queries.cores.entities) {
+    for (const core of collectSortedEntities(
+      this.queries.cores.entities,
+      this.sortedCores,
+    )) {
       if (core.getValue(HitCore, 'faction') !== 'defender') continue;
       if (this.claimed.has(core.index)) continue;
       core.object3D?.getWorldPosition(this.corePos);

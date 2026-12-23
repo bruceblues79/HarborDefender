@@ -41,6 +41,7 @@ import {
   RewardTier,
 } from './level-config.js';
 import { stampDamageAttribution } from './damage-attribution.js';
+import { collectSortedEntities } from './entity-order.js';
 
 /**
  * Squared distance from a point to the segment a->b. Scalar math only, so the
@@ -129,6 +130,9 @@ export class ShellHitSystem extends createSystem({
   private readonly claimedWreckFires = new Set<number>();
   /** Zero-health snapshot buffer for the death sweep; reused per frame. */
   private readonly dying: Entity[] = [];
+  /** Stable-order buffers (see entity-order.ts). */
+  private readonly sortedShells: Entity[] = [];
+  private readonly sortedCores: Entity[] = [];
 
   init(): void {
     this.queries.cores.subscribe('qualify', (entity) => {
@@ -179,7 +183,17 @@ export class ShellHitSystem extends createSystem({
       node.getWorldPosition(this.corePositions.get(index)!);
     }
 
-    for (const shell of this.queries.shells.entities) {
+    // Stable order: shells resolve in entity.index order, and each shell
+    // tests cores in entity.index order (query order shifts when components
+    // are added; gameplay must not).
+    const coresInOrder = collectSortedEntities(
+      this.queries.cores.entities,
+      this.sortedCores,
+    );
+    for (const shell of collectSortedEntities(
+      this.queries.shells.entities,
+      this.sortedShells,
+    )) {
       const shellObject = shell.object3D;
       if (!shellObject) continue;
       const faction = String(shell.getValue(ShellFaction, 'faction'));
@@ -192,7 +206,7 @@ export class ShellHitSystem extends createSystem({
       const px = sx - Number(shell.getValue(BallisticFlight, 'vx')) * delta;
       const py = sy - Number(shell.getValue(BallisticFlight, 'vy')) * delta;
       const pz = sz - Number(shell.getValue(BallisticFlight, 'vz')) * delta;
-      for (const core of this.queries.cores.entities) {
+      for (const core of coresInOrder) {
         if (String(core.getValue(HitCore, 'faction')) === faction) continue;
         const position = this.corePositions.get(core.index);
         if (!position) continue;
@@ -289,7 +303,10 @@ export class ShellHitSystem extends createSystem({
     // then skips anything already killed this frame (its disqualify ran and
     // cleared the cache).
     this.dying.length = 0;
-    for (const core of this.queries.cores.entities) {
+    for (const core of collectSortedEntities(
+      this.queries.cores.entities,
+      this.sortedCores,
+    )) {
       if (Number(core.getValue(Health, 'current')) <= 0) this.dying.push(core);
     }
     for (const core of this.dying) {

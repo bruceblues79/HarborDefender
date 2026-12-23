@@ -18,6 +18,7 @@ import {
   WAKE_STRENGTH_HALTED,
   WAKE_STRENGTH_MOVING,
 } from './level-config.js';
+import { collectSortedEntities } from './entity-order.js';
 
 /**
  * Runs the shared march pattern (`default-ship` / `default-flyer`).
@@ -44,9 +45,15 @@ export class ShipMovementSystem extends createSystem({
   movers: { required: [ShipMovement, UnitTag] },
   directors: { required: [LevelDirector] },
 }) {
+  /** Stable-order buffer for the march (see entity-order.ts). */
+  private readonly sortedMovers: Entity[] = [];
+
   update(delta: number): void {
     if (this.paused()) return;
-    for (const entity of this.queries.movers.entities) {
+    for (const entity of collectSortedEntities(
+      this.queries.movers.entities,
+      this.sortedMovers,
+    )) {
       const object = entity.object3D;
       if (!object) continue;
       if (entity.getValue(ShipMovement, 'state') !== 'stopped') {

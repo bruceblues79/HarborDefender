@@ -24,6 +24,8 @@ import {
   UnitTag,
 } from './components.js';
 import { COMBAT } from './level-config.js';
+import { byEntityIndex, collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 import { spawnMuzzleFlash } from './muzzle-flash-system.js';
 import { solveIntercept } from './shell-launch.js';
 
@@ -78,6 +80,11 @@ export class PirateFireSystem extends createSystem({
   private readonly coreNodes = new Map<number, Object3D>();
   /** Shells handed out this frame; the free-shell query only refreshes next frame. */
   private readonly claimed = new Set<number>();
+  /** Stable-order buffers (see entity-order.ts). */
+  private readonly sortedShips: Entity[] = [];
+  private readonly sortedCores: Entity[] = [];
+  private readonly sortedShells: Entity[] = [];
+  private readonly sortedStones: Entity[] = [];
   private readonly muzzlePos = new Vector3();
   private readonly corePos = new Vector3();
   private readonly pivotPos = new Vector3();
@@ -107,7 +114,10 @@ export class PirateFireSystem extends createSystem({
     // holds the game, or after the run has ended.
     if (this.paused() || this.over() || !this.gameRunning()) return;
     this.claimed.clear();
-    for (const ship of this.queries.ships.entities) {
+    for (const ship of collectSortedEntities(
+      this.queries.ships.entities,
+      this.sortedShips,
+    )) {
       // Fire permission: crossing this unit's own fire line (PirateCannon
       // .fireLineZ, written from the unit sheet at spawn), not stopping.
       const object = ship.object3D;
@@ -143,35 +153,30 @@ export class PirateFireSystem extends createSystem({
   }
 
   /**
-   * Pick one random defender core and snapshot it. Two passes over the query
-   * (count, then pick) keep update() allocation free; this runs on first
-   * acquisition and again whenever the previous target's cannon was knocked
-   * out.
+   * Pick one random defender core and snapshot it. The candidate list is
+   * collected in entity.index order (query iteration order is not stable
+   * when components are added), so the random pick is order-independent.
    */
   private acquireTarget(ship: Entity): boolean {
-    let defenderCount = 0;
+    const candidates = this.sortedCores;
+    candidates.length = 0;
     for (const core of this.queries.cores.entities) {
-      if (core.getValue(HitCore, 'faction') === 'defender') defenderCount += 1;
+      if (core.getValue(HitCore, 'faction') === 'defender') candidates.push(core);
     }
+    candidates.sort(byEntityIndex);
+    const defenderCount = candidates.length;
     if (defenderCount === 0) return false;
-    let pick = Math.floor(Math.random() * defenderCount);
-    for (const core of this.queries.cores.entities) {
-      if (core.getValue(HitCore, 'faction') !== 'defender') continue;
-      if (pick > 0) {
-        pick -= 1;
-        continue;
-      }
-      const node = this.coreNodes.get(core.index);
-      if (!node) return false;
-      node.getWorldPosition(this.corePos);
-      ship.setValue(PirateCannon, 'targetCoreIndex', core.index);
-      ship.setValue(PirateCannon, 'targetX', this.corePos.x);
-      ship.setValue(PirateCannon, 'targetY', this.corePos.y);
-      ship.setValue(PirateCannon, 'targetZ', this.corePos.z);
-      ship.setValue(PirateCannon, 'hasTarget', true);
-      return true;
-    }
-    return false;
+    const pick = Math.floor(nextGameRandom(ship) * defenderCount);
+    const core = candidates[pick];
+    const node = this.coreNodes.get(core.index);
+    if (!node) return false;
+    node.getWorldPosition(this.corePos);
+    ship.setValue(PirateCannon, 'targetCoreIndex', core.index);
+    ship.setValue(PirateCannon, 'targetX', this.corePos.x);
+    ship.setValue(PirateCannon, 'targetY', this.corePos.y);
+    ship.setValue(PirateCannon, 'targetZ', this.corePos.z);
+    ship.setValue(PirateCannon, 'hasTarget', true);
+    return true;
   }
 
   /**
@@ -261,13 +266,16 @@ export class PirateFireSystem extends createSystem({
     return (
       Number(ship.getValue(PirateCannon, 'interval')) +
       COMBAT.fireJitterMin +
-      Math.random() * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
+      nextGameRandom(ship) * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
     );
   }
 
   /** First pooled shell neither airborne nor already claimed this frame. */
   private firstFreeShell(): Entity | undefined {
-    for (const shell of this.queries.freeShells.entities) {
+    for (const shell of collectSortedEntities(
+      this.queries.freeShells.entities,
+      this.sortedShells,
+    )) {
       if (this.claimed.has(shell.index)) continue;
       // Live guard: CannonFireSystem may have claimed it earlier this frame.
       if (shell.hasComponent(BallisticFlight)) continue;
@@ -279,7 +287,10 @@ export class PirateFireSystem extends createSystem({
 
   /** Same discipline as firstFreeShell, over the stone pool. */
   private firstFreeStone(): Entity | undefined {
-    for (const stone of this.queries.freeStones.entities) {
+    for (const stone of collectSortedEntities(
+      this.queries.freeStones.entities,
+      this.sortedStones,
+    )) {
       if (this.claimed.has(stone.index)) continue;
       if (stone.hasComponent(BallisticFlight)) continue;
       this.claimed.add(stone.index);

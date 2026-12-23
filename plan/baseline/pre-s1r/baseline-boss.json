@@ -1,0 +1,1605 @@
+{
+  "schema": "harbor-defender/baseline@1",
+  "generatedBy": "plan/baseline/run-s1-baselines.mjs",
+  "scenario": "boss",
+  "config": {
+    "seed": 20261227,
+    "dt": 0.016666666666666666,
+    "maxFrames": 1680,
+    "level": "spawnAt('boss_islewrath') at (0, -7), director paused; 3 cannons healed to 100 each frame; kill all 5 turret parts after 480 frames to raise the chief; 28 s total",
+    "killTurretsAtFrame": 480,
+    "healDefenders": true,
+    "startMoney": 9999
+  },
+  "frames": 1680,
+  "gameOverAtFrame": null,
+  "director": {
+    "phase": "dispatching",
+    "gameStarted": true,
+    "gameOver": false,
+    "paused": false,
+    "endless": false,
+    "waveIntermission": false,
+    "nextWaveCommand": false,
+    "chiefDown": false
+  },
+  "summary": {
+    "defenderFireCount": 27,
+    "attackerFireCount": 9,
+    "fireByUnitType": {
+      "attacker:islewrath-turret": 9,
+      "defender:cannon": 27
+    },
+    "hitCount": 10,
+    "directDamageCount": 9,
+    "shellSplashes": 17,
+    "damageToAttackers": 4,
+    "damageToDefenders": 596,
+    "deaths": [
+      {
+        "order": 1,
+        "step": 481,
+        "time": 8.0167,
+        "entityIndex": 156,
+        "generation": 3,
+        "unitType": "islewrath-turret",
+        "faction": "attacker"
+      },
+      {
+        "order": 2,
+        "step": 481,
+        "time": 8.0167,
+        "entityIndex": 157,
+        "generation": 39,
+        "unitType": "islewrath-turret",
+        "faction": "attacker"
+      },
+      {
+        "order": 3,
+        "step": 481,
+        "time": 8.0167,
+        "entityIndex": 161,
+        "generation": 2,
+        "unitType": "islewrath-turret",
+        "faction": "attacker"
+      },
+      {
+        "order": 4,
+        "step": 481,
+        "time": 8.0167,
+        "entityIndex": 162,
+        "generation": 2,
+        "unitType": "islewrath-turret",
+        "faction": "attacker"
+      },
+      {
+        "order": 5,
+        "step": 481,
+        "time": 8.0167,
+        "entityIndex": 163,
+        "generation": 12,
+        "unitType": "islewrath-turret",
+        "faction": "attacker"
+      }
+    ],
+    "defenderHealthTotal": 300,
+    "attackerHpRemaining": 100
+  },
+  "events": [
+    {
+      "type": "spawn",
+      "step": 0,
+      "time": 0,
+      "entityIndex": 164,
+      "generation": 1,
+      "unitType": "boss_islewrath",
+      "position": [
+        0,
+        0.675,
+        -7
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 89,
+      "time": 1.4833,
+      "attackerIndex": 162,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 37,
+      "position": [
+        0.4017,
+        1.6897,
+        -5.4512
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 114,
+      "time": 1.9,
+      "attackerIndex": 162,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 37,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        -0.7147,
+        0.9518,
+        -1.4369
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 139,
+      "time": 2.3167,
+      "attackerIndex": 157,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 40,
+      "position": [
+        -1.0964,
+        1.7008,
+        -6.2225
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 157,
+      "time": 2.6167,
+      "attackerIndex": 156,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 39,
+      "position": [
+        -0.4079,
+        2.1321,
+        -7.4943
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 168,
+      "time": 2.8,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 38,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 168,
+      "time": 2.8,
+      "attackerIndex": 157,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 40,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        -0.7564,
+        0.9265,
+        -1.4012
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 170,
+      "time": 2.8333,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 43,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 174,
+      "time": 2.9,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 41,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 176,
+      "time": 2.9333,
+      "attackerIndex": 161,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 46,
+      "position": [
+        1.0865,
+        2.1166,
+        -6.7215
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 194,
+      "time": 3.2333,
+      "attackerIndex": 156,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 39,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        0.727,
+        0.9442,
+        -1.433
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 194,
+      "time": 3.2333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 41,
+      "victimIndex": 162,
+      "victimUnitType": "islewrath-turret",
+      "victimFaction": "attacker",
+      "damage": 2,
+      "victimHealthAfter": 98,
+      "impactPosition": [
+        0.75,
+        2.0547,
+        -5.8362
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 208,
+      "time": 3.4667,
+      "attackerIndex": 161,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 46,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        0.7555,
+        0.9277,
+        -1.3984
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 236,
+      "time": 3.9333,
+      "attackerIndex": 163,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": null,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 236,
+      "time": 3.9333,
+      "source": "laser",
+      "attackerIndex": 163,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 48,
+      "victimHealthAfter": 52
+    },
+    {
+      "type": "fire",
+      "step": 320,
+      "time": 5.3333,
+      "attackerIndex": 162,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 44,
+      "position": [
+        0.4794,
+        1.6869,
+        -5.4356
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 338,
+      "time": 5.6333,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 42,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 339,
+      "time": 5.65,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 45,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 342,
+      "time": 5.7,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 47,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 344,
+      "time": 5.7333,
+      "attackerIndex": 162,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 44,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        0.0177,
+        0.9633,
+        -1.4623
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 359,
+      "time": 5.9833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 45,
+      "victimIndex": 162,
+      "victimUnitType": "islewrath-turret",
+      "victimFaction": "attacker",
+      "damage": 2,
+      "victimHealthAfter": 96,
+      "impactPosition": [
+        0.75,
+        2.0547,
+        -5.8362
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 374,
+      "time": 6.2333,
+      "attackerIndex": 157,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 50,
+      "position": [
+        -0.9558,
+        1.7059,
+        -6.2512
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 388,
+      "time": 6.4667,
+      "attackerIndex": 156,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 51,
+      "position": [
+        -0.4657,
+        2.1304,
+        -7.4866
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 397,
+      "time": 6.6167,
+      "attackerIndex": 161,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 48,
+      "position": [
+        1.0191,
+        2.1183,
+        -6.7299
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 405,
+      "time": 6.75,
+      "attackerIndex": 157,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 50,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        0.7302,
+        0.9075,
+        -1.3674
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 425,
+      "time": 7.0833,
+      "attackerIndex": 156,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 51,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        -0.0021,
+        0.8806,
+        -1.3374
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 430,
+      "time": 7.1667,
+      "attackerIndex": 161,
+      "attackerUnitType": "islewrath-turret",
+      "attackerFaction": "attacker",
+      "shellIndex": 48,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 16,
+      "victimHealthAfter": 84,
+      "impactPosition": [
+        0.0027,
+        0.8802,
+        -1.3246
+      ]
+    },
+    {
+      "type": "death",
+      "step": 481,
+      "time": 8.0167,
+      "order": 1,
+      "entityIndex": 156,
+      "generation": 3,
+      "unitType": "islewrath-turret",
+      "faction": "attacker",
+      "healthBefore": 0,
+      "cause": "unknown"
+    },
+    {
+      "type": "death",
+      "step": 481,
+      "time": 8.0167,
+      "order": 2,
+      "entityIndex": 157,
+      "generation": 39,
+      "unitType": "islewrath-turret",
+      "faction": "attacker",
+      "healthBefore": 0,
+      "cause": "unknown"
+    },
+    {
+      "type": "death",
+      "step": 481,
+      "time": 8.0167,
+      "order": 3,
+      "entityIndex": 161,
+      "generation": 2,
+      "unitType": "islewrath-turret",
+      "faction": "attacker",
+      "healthBefore": 0,
+      "cause": "unknown"
+    },
+    {
+      "type": "death",
+      "step": 481,
+      "time": 8.0167,
+      "order": 4,
+      "entityIndex": 162,
+      "generation": 2,
+      "unitType": "islewrath-turret",
+      "faction": "attacker",
+      "healthBefore": 0,
+      "cause": "unknown"
+    },
+    {
+      "type": "death",
+      "step": 481,
+      "time": 8.0167,
+      "order": 5,
+      "entityIndex": 163,
+      "generation": 12,
+      "unitType": "islewrath-turret",
+      "faction": "attacker",
+      "healthBefore": 0,
+      "cause": "unknown"
+    },
+    {
+      "type": "fire",
+      "step": 509,
+      "time": 8.4833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 49,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 511,
+      "time": 8.5167,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 53,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 517,
+      "time": 8.6167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 52,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 584,
+      "time": 9.7333,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 60,
+      "victimHealthAfter": 40
+    },
+    {
+      "type": "fire",
+      "step": 681,
+      "time": 11.35,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 54,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 685,
+      "time": 11.4167,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 57,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 689,
+      "time": 11.4833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 55,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 765,
+      "time": 12.75,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 60,
+      "victimHealthAfter": 40
+    },
+    {
+      "type": "fire",
+      "step": 853,
+      "time": 14.2167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 56,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 854,
+      "time": 14.2333,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 58,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 857,
+      "time": 14.2833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 60,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 946,
+      "time": 15.7667,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 60,
+      "victimHealthAfter": 40
+    },
+    {
+      "type": "fire",
+      "step": 1029,
+      "time": 17.15,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 64,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1031,
+      "time": 17.1833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 61,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1033,
+      "time": 17.2167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 59,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 1175,
+      "time": 19.5833,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 40,
+      "victimHealthAfter": 60
+    },
+    {
+      "type": "damage",
+      "step": 1191,
+      "time": 19.85,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 40,
+      "victimHealthAfter": 60
+    },
+    {
+      "type": "fire",
+      "step": 1197,
+      "time": 19.95,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 62,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1205,
+      "time": 20.0833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 63,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1207,
+      "time": 20.1167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 1207,
+      "time": 20.1167,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 40,
+      "victimHealthAfter": 60
+    },
+    {
+      "type": "fire",
+      "step": 1374,
+      "time": 22.9,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1377,
+      "time": 22.95,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1386,
+      "time": 23.1,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 22,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 1413,
+      "time": 23.55,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 60,
+      "victimHealthAfter": 40
+    },
+    {
+      "type": "fire",
+      "step": 1548,
+      "time": 25.8,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 20,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1554,
+      "time": 25.9,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 21,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1559,
+      "time": 25.9833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 23,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "damage",
+      "step": 1594,
+      "time": 26.5667,
+      "source": "direct",
+      "attackerIndex": null,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 60,
+      "victimHealthAfter": 40
+    }
+  ],
+  "stateSequence": [
+    {
+      "step": 1,
+      "time": 0.0167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1,
+      "time": 0.0167,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1,
+      "time": 0.0167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 114,
+      "time": 1.9,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 115,
+      "time": 1.9167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 168,
+      "time": 2.8,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 169,
+      "time": 2.8167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 194,
+      "time": 3.2333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 195,
+      "time": 3.25,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 208,
+      "time": 3.4667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 209,
+      "time": 3.4833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 236,
+      "time": 3.9333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 52,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 237,
+      "time": 3.95,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 344,
+      "time": 5.7333,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 345,
+      "time": 5.75,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 405,
+      "time": 6.75,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 406,
+      "time": 6.7667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 425,
+      "time": 7.0833,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 426,
+      "time": 7.1,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 430,
+      "time": 7.1667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 84,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 431,
+      "time": 7.1833,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 584,
+      "time": 9.7333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 585,
+      "time": 9.75,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 765,
+      "time": 12.75,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 766,
+      "time": 12.7667,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 946,
+      "time": 15.7667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 947,
+      "time": 15.7833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1175,
+      "time": 19.5833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 60,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1176,
+      "time": 19.6,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1191,
+      "time": 19.85,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 60,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1192,
+      "time": 19.8667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1207,
+      "time": 20.1167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 60,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1208,
+      "time": 20.1333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1413,
+      "time": 23.55,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1414,
+      "time": 23.5667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1594,
+      "time": 26.5667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1595,
+      "time": 26.5833,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    }
+  ],
+  "finalState": {
+    "time": 28,
+    "steps": 1680,
+    "defenders": [
+      {
+        "index": 145,
+        "generation": 0,
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "fireControl": null,
+        "position": [
+          -0.75,
+          0.84,
+          -1.3
+        ]
+      },
+      {
+        "index": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "fireControl": null,
+        "position": [
+          0,
+          0.84,
+          -1.3
+        ]
+      },
+      {
+        "index": 149,
+        "generation": 0,
+        "unitType": "cannon",
+        "health": 100,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "fireControl": null,
+        "position": [
+          0.75,
+          0.84,
+          -1.3
+        ]
+      }
+    ],
+    "units": [
+      {
+        "index": 164,
+        "generation": 1,
+        "unitType": "boss_islewrath",
+        "faction": "attacker",
+        "state": "stopped",
+        "position": [
+          0,
+          0.675,
+          -7
+        ],
+        "targetCoreIndex": -1
+      }
+    ],
+    "cores": [
+      {
+        "index": 145,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          -0.75,
+          0.9418,
+          -1.31
+        ]
+      },
+      {
+        "index": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          0,
+          0.9418,
+          -1.31
+        ]
+      },
+      {
+        "index": 149,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          0.75,
+          0.9418,
+          -1.31
+        ]
+      },
+      {
+        "index": 163,
+        "generation": 13,
+        "unitType": "islewrath-chief",
+        "faction": "attacker",
+        "health": 100,
+        "destroyed": false,
+        "corePosition": [
+          0.0319,
+          2.7375,
+          -7.0679
+        ]
+      }
+    ]
+  }
+}

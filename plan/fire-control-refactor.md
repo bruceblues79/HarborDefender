@@ -41,7 +41,7 @@
 |---|---|---|---|
 | Q1 | ✅ 已预设（bruce 可推翻） | **拖拽期间挨打：照常记录归因，不改变当前火控状态，松手后按结果结算。** 归因写入 `pendingAttackerIndex`（拖拽期间只记第一个有效攻击者，射程外/已死的不记）；期间不切 `retaliate`、不动 `targetIndex`。松手时：若手动瞄准成立 → `manual(T)` 抢占，丢弃 `pendingAttackerIndex`；若瞄准不成立 → 当前 `idle` 且该 pending 攻击者仍存活且在射程内则进入 `retaliate(pending)`，否则维持原状态；`retaliate`/`manual` 状态松手后不变。 | 防止玩家「按住不放」免疫规则 2 的锁定；拖拽是瞄准交互、不是防御姿态，与 D5（拖拽即接管、自动攻击暂停）自洽。 |
 | Q2 | ⛔ **未预设 — 阻塞 S2，bruce 必须定** | 规则 2 锁 Boss 炮塔是纯亏（§3.4：单炮 142.5 s 击杀 / 期间挨 752 伤害 / 炮台先死）。两个选项的实现影响见下方 **Q2 选项对比**。 | 玩法级决策：影响 Boss 战可解性、ENDLESS 压力曲线与规则 3 的存在理由；不能在 bruce 缺席时替他单选。 |
-| Q3 | ✅ 已预设（bruce 可推翻） | **锁定目标在炮弹飞行途中死亡：照激光先例，自然落空。** 守方壳不重定向、不二次索敌；飞行结束时目标已无血可扣，壳按未命中回收（落水/回收，不产生伤害事件）。**顺路经过的其他敌核不拦截、不结算**：壳只认锁定目标，避免杂兵「吸走」必中弹、破坏 D6 的锁定即必中契约。 | 与 `laser-cycle-system.ts:37-42, 238-267` 冻结轴、不重瞄的先例一致；`laser-cycle-system.ts:312-325` 的 collateral 仅作后续扩展参考，不用于守方壳。 |
+| Q3 | ✅ 已预设（bruce 可推翻） | **锁定目标在炮弹飞行途中死亡：照激光先例，自然落空。** 守方壳不重定向、不二次索敌；飞行结束时目标已无血可扣，壳按未命中回收（落水/回收，不产生伤害事件）。**顺路经过的其他敌核不拦截、不结算**：壳只认锁定目标，避免杂兵「吸走」必中弹、破坏 D6 的锁定即必中契约。 | 与 `laser-cycle-system.ts:39-44, 238-267` 冻结轴、不重瞄的先例一致；`laser-cycle-system.ts:323-336` 的 collateral 仅作后续扩展参考，不用于守方壳。 |
 
 #### Q2 选项对比（bruce 必须定，阻塞 S2）
 
@@ -80,32 +80,32 @@
 
 | 事实 | 位置 |
 |---|---|
-| 炮台**无目标概念**，冷却归零就朝炮口方向打 | `src/cannon-fire-system.ts:105-121` |
-| 冷却 = `interval + [jitterMin, jitterMax]`，周期均值 2.85 s | `src/cannon-fire-system.ts:124-130`；`src/level-config.ts:538,545-546` |
-| 守方壳 `drag = COMBAT.shellDrag = 1.0`，v0 = 16，g = 15 | `src/cannon-fire-system.ts:145-150`；`src/level-config.ts:563,571,554` |
+| 炮台**无目标概念**，冷却归零就朝炮口方向打 | `src/cannon-fire-system.ts:110-129` |
+| 冷却 = `interval + [jitterMin, jitterMax]`，周期均值 2.85 s | `src/cannon-fire-system.ts:132-138`；`src/level-config.ts:538,545-546` |
+| 守方壳 `drag = COMBAT.shellDrag = 1.0`，v0 = 16，g = 15 | `src/cannon-fire-system.ts:153-158`；`src/level-config.ts:563,571,554` |
 | `CannonAim` 是瞄准的唯一真相，每帧无条件写进 transform | `src/cannon-aim-system.ts:171-181` |
 | 拖拽会话标记 `AimDragging` 在手势两端写入/清除 | `src/cannon-aim-system.ts:197, 123, 229, 238, 250` |
 | 已有「瞄准成立」信号 `hot`：沿真实弧线采样、逐点测敌核半径，0.15 s 防抖 | `src/trajectory-preview-system.ts:247-276`；`src/level-config.ts:843` |
-| 守方壳命中是**几何判定**（线段到核心距离 ≤ `radius × 3/4`） | `src/shell-hit-system.ts:190-247`；`src/level-config.ts:631` |
+| 守方壳命中是**几何判定**（线段到核心距离 ≤ `radius × 3/4`） | `src/shell-hit-system.ts:204-261`；`src/level-config.ts:631` |
 
 ### 2.2 敌方开火与归因（改造的难点）
 
 | 事实 | 位置 |
 |---|---|
-| 敌方全部是**保证命中**拦截解算（真空弹道，drag 0） | `src/shell-launch.ts:19-37`；`src/pirate-fire-system.ts:225-234` |
-| 敌方开火权限 = `position.z >= fireLineZ`，`fireLineZ = def.stopZMin` | `src/pirate-fire-system.ts:114-119`；`src/level-wave-system.ts:670` |
-| 敌方选目标是**均匀随机重掷** | `src/free-lock-target-system.ts:62-86`；`src/pirate-fire-system.ts:151-175` |
+| 敌方全部是**保证命中**拦截解算（真空弹道，drag 0） | `src/shell-launch.ts:19-37`；`src/pirate-fire-system.ts:230-239` |
+| 敌方开火权限 = `position.z >= fireLineZ`，`fireLineZ = def.stopZMin` | `src/pirate-fire-system.ts:124-129`；`src/level-wave-system.ts:693` |
+| 敌方选目标是**均匀随机重掷** | `src/free-lock-target-system.ts:70-90`；`src/pirate-fire-system.ts:160-180` |
 | **`ShellFaction` 原本只有 `faction / unitType / damageMul`——炮弹身上没有射手身份**（S1 已补 `shooterIndex` + `shooterGeneration`，见 §4.1） | `src/components.ts:315-337` |
-| 伤害有**三条路径**，其中两条直接写 `Health.current`、不经炮弹 | 炮弹 `src/shell-hit-system.ts:305-318`；激光 `src/laser-cycle-system.ts:329-337`；死光 `src/chief-death-light-system.ts:163-169, 311-317` |
-| 死亡唯一真相在 `ShellHitSystem` 的死亡清扫 | `src/shell-hit-system.ts:291-297` |
+| 伤害有**三条路径**，其中两条直接写 `Health.current`、不经炮弹 | 炮弹 `src/shell-hit-system.ts:322-336`；激光 `src/laser-cycle-system.ts:340-348`；死光 `src/chief-death-light-system.ts:169-175, 311-317` |
+| 死亡唯一真相在 `ShellHitSystem` 的死亡清扫 | `src/shell-hit-system.ts:305-314` |
 
 ### 2.3 既有范式（可直接复用，不必发明）
 
 | 事实 | 位置 | 意义 |
 |---|---|---|
-| **Boss 激光已完整实现「锁定即必中」**：`lockedCoreIndex` 的核**跳过几何判定直接扣血**，原注释：*"that is the lock-on guarantee, and it holds no matter where the visible column drifts"* | `src/laser-cycle-system.ts:285-296, 311-338` | 方案 A 的范式已在项目里跑着 |
-| 激光在充能前**冻结轴**（origin/dir/length/lockedCoreIndex），目标中途死了也不重瞄 | `src/laser-cycle-system.ts:37-42, 239-268` | 目标死亡的先例 |
-| `LockTarget` 组件已做「目标实体索引 + 位置快照」 | `src/components.ts:625-632` | 规则层要的东西已有一半 |
+| **Boss 激光已完整实现「锁定即必中」**：`lockedCoreIndex` 的核**跳过几何判定直接扣血**，原注释：*"that is the lock-on guarantee, and it holds no matter where the visible column drifts"* | `src/laser-cycle-system.ts:293-304, 311-338` | 方案 A 的范式已在项目里跑着 |
+| 激光在充能前**冻结轴**（origin/dir/length/lockedCoreIndex），目标中途死了也不重瞄 | `src/laser-cycle-system.ts:39-44, 239-268` | 目标死亡的先例 |
+| `LockTarget` 组件已做「目标实体索引 + 位置快照」 | `src/components.ts:641-648` | 规则层要的东西已有一半 |
 | `DefenseUnitId = 'cannon'` 是单成员别名，`PLACEABLE_UNITS` / `ECONOMY.unitValues` / `DEFENDER_BAR_Y` 全是 `Record<DefenseUnitId, …>` | `src/level-config.ts:187, 208, 298-300, 852-854` | 多武器扩展点已在 |
 | 组件名叫 `CannonAim` / `CannonFire`，不叫 `TurretAim` / `WeaponFire` | `src/components.ts:197, 231` | 命名已泄漏「只有一种炮」的假设 |
 
@@ -134,7 +134,7 @@
 ### 3.1 射程 7.5 m 的余量（`03-range-7p5-margin.mjs`）
 
 炮口几何：`(±0.75 / 0, y=0.996, z=-1.5)`
-= `battle-setup.ts:182` 的 `0.8 + DEFENSE_PAD.height` + `cannon.scene-asset` pivotY 0.156 + `battle-setup.ts:648` 的 muzzle z −0.2。
+= `battle-setup.ts:183` 的 `0.8 + DEFENSE_PAD.height` + `cannon.scene-asset` pivotY 0.156 + `battle-setup.ts:652` 的 muzzle z −0.2。
 
 | 目标 | 开火线最坏距离 | 7.5 m 余量 |
 |---|---|---|
@@ -145,7 +145,7 @@
 
 **关键阈值 6.95 m**：R ≥ 6.95 m 时，「任何敌人一旦能开火，就必然在你的射程内」——规则 2 永远不会遇到射程外的攻击者，不需要待锁定队列、不需要脱锁机制。
 
-⚠️ 海盗船 0.55 m 是全项目最薄的余量。`SHIP_STOP_Z_MIN = OCEAN.centerZ - 1.5`（`level-config.ts:358`）配 `fireLineZ = stopZMin`（`level-wave-system.ts:670`）；而 `level-config.ts:348` 的注释明说这个 1.5 m 是 *"the knob to turn when attackers should close in / pull back"*——**将来把停泊带外推，7.5 m 立刻不够**。建议在 `COMBAT` 里把射程与停泊带外推量绑在一个注释块里，或加一条构建期断言。
+⚠️ 海盗船 0.55 m 是全项目最薄的余量。`SHIP_STOP_Z_MIN = OCEAN.centerZ - 1.5`（`level-config.ts:358`）配 `fireLineZ = stopZMin`（`level-wave-system.ts:693`）；而 `level-config.ts:348` 的注释明说这个 1.5 m 是 *"the knob to turn when attackers should close in / pull back"*——**将来把停泊带外推，7.5 m 立刻不够**。建议在 `COMBAT` 里把射程与停泊带外推量绑在一个注释块里，或加一条构建期断言。
 
 ### 3.2 射程 < 6.95 m 会发生什么（`02-range-feasibility.mjs`）
 
@@ -246,19 +246,19 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 
 解析统一走 `src/damage-attribution.ts` 的 `resolveAttacker(world, index, generation)`（`getEntityByIndex` + `active` + `entity.generation === generation`）；受害核心上由 `stampDamageAttribution` 写 `DamageAttribution`（`attackerIndex / attackerGeneration / serial / source`，`components.ts:352-361`），`serial` 单调递增供消费者识别新命中。
 
-- **炮弹路径**：`ShellHitSystem` 命中时（`shell-hit-system.ts:229-243` 算伤害并快照 shooter 处；`ShellFaction` 在结算前被移除，故快照先于移除）把 `(shooterIndex, shooterGeneration)` 一并交给伤害结算（`applyDamage`，`:305-318`）。三处开火点都要写：`cannon-fire-system.ts:154-159`、`gun-cycle-system.ts:262-268`、`pirate-fire-system.ts:243-248`。
-- **激光路径**：`laser-cycle-system.ts:329-337` 写血处补归因（攻击者 = 激光实体自身；`lockedCoreIndex` 已是同一范式）。
-- **死光路径**：`chief-death-light-system.ts:163-169`（闪电）与 `:311-317`（扫射）写血处补归因（攻击者 = chief 实体）。
+- **炮弹路径**：`ShellHitSystem` 命中时（`shell-hit-system.ts:243-257` 算伤害并快照 shooter 处；`ShellFaction` 在结算前被移除，故快照先于移除）把 `(shooterIndex, shooterGeneration)` 一并交给伤害结算（`applyDamage`，`:305-318`）。三处开火点都要写：`cannon-fire-system.ts:162-167`、`gun-cycle-system.ts:274-280`、`pirate-fire-system.ts:248-253`。
+- **激光路径**：`laser-cycle-system.ts:340-348` 写血处补归因（攻击者 = 激光实体自身；`lockedCoreIndex` 已是同一范式）。
+- **死光路径**：`chief-death-light-system.ts:169-175`（闪电）与 `:311-317`（扫射）写血处补归因（攻击者 = chief 实体）。
 
-⚠️ **必须保持「死亡唯一真相在 `ShellHitSystem` 的死亡清扫」不变**（`shell-hit-system.ts:291-297`）。归因只加**输入**，不改写血与死亡的所有权。
+⚠️ **必须保持「死亡唯一真相在 `ShellHitSystem` 的死亡清扫」不变**（`shell-hit-system.ts:305-314`）。归因只加**输入**，不改写血与死亡的所有权。
 
-⚠️ **池化壳的脏字段风险**：`ShellFaction` 在每条回收路径上被移除（`shell-hit-system.ts:254`、`cannon-fire-system.ts:231`），新增字段随组件一起消失——但要确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的路径。
+⚠️ **池化壳的脏字段风险**：`ShellFaction` 在每条回收路径上被移除（`shell-hit-system.ts:268`、`cannon-fire-system.ts:242`），新增字段随组件一起消失——但要确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的路径。
 
-⚠️ **实体 index 复用风险**：`removeDefenseUnit` 的注释（`battle-setup.ts:243`）说明守方 index 永不释放复用；攻击者 `dispose()` 后 index 是否会被新实体复用**必须实测**，否则规则 2 可能锁到一个「借尸还魂」的新敌人。锁定必须每帧对活体查询**重新校验**（照 `pirate-fire-system.ts:120-129` / `free-lock-target-system.ts:41-45` 的既有做法）——S0-3 已实测复用为真（`old 156/gen2 → new 156/gen3`），S1 因此采用 `(index, generation)` 对 + `resolveAttacker` 校验。
+⚠️ **实体 index 复用风险**：`removeDefenseUnit` 的注释（`battle-setup.ts:247`）说明守方 index 永不释放复用；攻击者 `dispose()` 后 index 是否会被新实体复用**必须实测**，否则规则 2 可能锁到一个「借尸还魂」的新敌人。锁定必须每帧对活体查询**重新校验**（照 `pirate-fire-system.ts:130-139` / `free-lock-target-system.ts:46-53` 的既有做法）——S0-3 已实测复用为真（`old 156/gen2 → new 156/gen3`），S1 因此采用 `(index, generation)` 对 + `resolveAttacker` 校验。
 
 ### 4.2 火控状态机（规则层，WP2）
 
-新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:927-986`）：
+新增组件（`src/components.ts`，必须经 `defineComponents()` 导出，`src/components.ts:943-1003`）：
 
 | 字段 | 含义 |
 |---|---|
@@ -280,7 +280,7 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 | 任意 | 开始拖拽 | **自动攻击暂停**（D5）；归因照记不改状态 |
 | 任意 | 射程外目标 | 不可锁（准入失败） |
 
-**锁定持有活体实体引用，不是位置快照**——敌人会移动（`ship-movement-system.ts:96-99`）。每帧对活体核心查询重新校验，目标消亡即回 idle。
+**锁定持有活体实体引用，不是位置快照**——敌人会移动（`ship-movement-system.ts:103-106`）。每帧对活体核心查询重新校验，目标消亡即回 idle。
 
 **规则 3 的抢占是无条件的**：这是「手动用瞄准换目标」的语义，也是 Boss 战唯一的出口（D2）。
 
@@ -297,12 +297,12 @@ shooterGeneration: { type: 'Int32', default: -1 }   // 同上，发射时的 gen
 
 ### 4.4 命中层（WP4）
 
-守方壳改为**携带锁定目标引用**，命中判定绑定该目标（照激光先例 `laser-cycle-system.ts:311-338`）：
+守方壳改为**携带锁定目标引用**，命中判定绑定该目标（照激光先例 `laser-cycle-system.ts:319-349`）：
 
 - 壳飞行走真空解算（`drag: 0` + `solveIntercept`），覆盖 7.5 m 射程球（§3.3 已验算）。
 - **必须打提前量**：目标速度 0.4 m/s × 飞行 0.31–0.75 s；Boss 炮塔有效半径 0.225 m < 位移 0.300 m，不打提前量必脱靶（§3.6）。
 - 目标飞行途中死亡：照激光先例——扣血时已无血可扣，自然落空（Q3 已按建议预设）。
-- 顺路撞到的其他敌核：**不拦截、不结算**（Q3 已按建议预设）；只认锁定目标，避免杂兵吸走必中弹；`laser-cycle-system.ts:312-325` 的 collateral 仅作后续扩展参考。
+- 顺路撞到的其他敌核：**不拦截、不结算**（Q3 已按建议预设）；只认锁定目标，避免杂兵吸走必中弹；`laser-cycle-system.ts:323-336` 的 collateral 仅作后续扩展参考。
 
 ---
 
@@ -376,7 +376,7 @@ S4 平衡重标定 → S5 收口。每阶段带独立验收表。
 
 **S0 是本计划没有的阶段**：§6 的 V2/V3/V4/V9 都要构造特定场景，而项目零调试入口、
 零关卡注入点（`beginLevel()` 硬编码 `setActiveLevelList(endlessList)`，
-`level-wave-system.ts:261`）。没有 S0，后面每个阶段的验收都退化成主观判断。
+`level-wave-system.ts:270`）。没有 S0，后面每个阶段的验收都退化成主观判断。
 
 ### S0 验收基础设施（已落地，2026-12-23）
 

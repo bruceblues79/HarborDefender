@@ -14,8 +14,8 @@
     ],
     "startMoney": 320
   },
-  "frames": 3413,
-  "gameOverAtFrame": 3413,
+  "frames": 3223,
+  "gameOverAtFrame": 3223,
   "director": {
     "phase": "defeated",
     "gameStarted": true,
@@ -27,41 +27,41 @@
     "chiefDown": false
   },
   "summary": {
-    "defenderFireCount": 47,
-    "attackerFireCount": 52,
+    "defenderFireCount": 44,
+    "attackerFireCount": 51,
     "fireByUnitType": {
-      "defender:cannon": 47,
-      "attacker:bombardier": 52
+      "defender:cannon": 44,
+      "attacker:bombardier": 51
     },
     "hitCount": 51,
     "directDamageCount": 0,
-    "shellSplashes": 48,
+    "shellSplashes": 44,
     "damageToAttackers": 0,
     "damageToDefenders": 300,
     "deaths": [
       {
         "order": 1,
-        "step": 2155,
-        "time": 35.9167,
-        "entityIndex": 145,
-        "generation": 0,
-        "unitType": "cannon",
-        "faction": "defender"
-      },
-      {
-        "order": 2,
-        "step": 2816,
-        "time": 46.9333,
+        "step": 1962,
+        "time": 32.7,
         "entityIndex": 149,
         "generation": 0,
         "unitType": "cannon",
         "faction": "defender"
       },
       {
-        "order": 3,
-        "step": 3412,
-        "time": 56.8667,
+        "order": 2,
+        "step": 2665,
+        "time": 44.4167,
         "entityIndex": 147,
+        "generation": 0,
+        "unitType": "cannon",
+        "faction": "defender"
+      },
+      {
+        "order": 3,
+        "step": 3222,
+        "time": 53.7,
+        "entityIndex": 145,
         "generation": 0,
         "unitType": "cannon",
         "faction": "defender"
@@ -73,12 +73,40 @@
   "events": [
     {
       "type": "fire",
-      "step": 164,
-      "time": 2.7333,
-      "attackerIndex": 145,
+      "step": 163,
+      "time": 2.7167,
+      "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
       "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 163,
+      "time": 2.7167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 167,
+      "time": 2.7833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
       "position": [
         -0.75,
         1.1659,
@@ -87,8 +115,22 @@
     },
     {
       "type": "fire",
-      "step": 168,
-      "time": 2.8,
+      "step": 333,
+      "time": 5.55,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 337,
+      "time": 5.6167,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
@@ -101,26 +143,12 @@
     },
     {
       "type": "fire",
-      "step": 173,
-      "time": 2.8833,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 19,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 327,
-      "time": 5.45,
+      "step": 347,
+      "time": 5.7833,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 20,
+      "shellIndex": 19,
       "position": [
         -0.75,
         1.1659,
@@ -129,12 +157,12 @@
     },
     {
       "type": "fire",
-      "step": 341,
-      "time": 5.6833,
+      "step": 508,
+      "time": 8.4667,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 21,
+      "shellIndex": 17,
       "position": [
         0,
         1.1659,
@@ -143,28 +171,14 @@
     },
     {
       "type": "fire",
-      "step": 351,
-      "time": 5.85,
+      "step": 511,
+      "time": 8.5167,
       "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 22,
+      "shellIndex": 18,
       "position": [
         0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 490,
-      "time": 8.1667,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 23,
-      "position": [
-        -0.75,
         1.1659,
         -1.7152
       ]
@@ -173,38 +187,10 @@
       "type": "fire",
       "step": 514,
       "time": 8.5667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 24,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 522,
-      "time": 8.7,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 25,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 661,
-      "time": 11.0167,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 26,
+      "shellIndex": 19,
       "position": [
         -0.75,
         1.1659,
@@ -213,896 +199,22 @@
     },
     {
       "type": "fire",
-      "step": 693,
-      "time": 11.55,
+      "step": 672,
+      "time": 11.2,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 27,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 696,
-      "time": 11.6,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 28,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 825,
-      "time": 13.75,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 29,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 872,
-      "time": 14.5333,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 30,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 874,
-      "time": 14.5667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 31,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 893,
-      "time": 14.8833,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 32,
-      "position": [
-        0.8554,
-        3.1093,
-        -5.9526
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 922,
-      "time": 15.3667,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 32,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 94,
-      "impactPosition": [
-        -0.7242,
-        0.9428,
-        -1.3847
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 990,
-      "time": 16.5,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 33,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1027,
-      "time": 17.1167,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 34,
-      "position": [
-        1.2676,
-        3.0938,
-        -5.182
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1042,
-      "time": 17.3667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 35,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1048,
-      "time": 17.4667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 36,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1053,
-      "time": 17.55,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 34,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 88,
-      "impactPosition": [
-        -0.7349,
-        0.9124,
-        -1.3391
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1086,
-      "time": 18.1,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 37,
-      "position": [
-        -0.2276,
-        3.1044,
-        -5.938
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1114,
-      "time": 18.5667,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 37,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 94,
-      "impactPosition": [
-        0.7369,
-        0.9326,
-        -1.3721
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1123,
-      "time": 18.7167,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 38,
-      "position": [
-        0.753,
-        3.1082,
-        -5.9431
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1152,
-      "time": 19.2,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 38,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 82,
-      "impactPosition": [
-        -0.7384,
-        0.9095,
-        -1.3456
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1161,
-      "time": 19.35,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 39,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1166,
-      "time": 19.4333,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 40,
-      "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1191,
-      "time": 19.85,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 40,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 76,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1221,
-      "time": 20.35,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 41,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1225,
-      "time": 20.4167,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 42,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1227,
-      "time": 20.45,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 43,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1251,
-      "time": 20.85,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 43,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 88,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1261,
-      "time": 21.0167,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 44,
-      "position": [
-        0.5036,
-        3.0806,
-        -5.0576
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1284,
-      "time": 21.4,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 44,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 70,
-      "impactPosition": [
-        -0.7124,
-        0.99,
-        -1.4223
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1308,
-      "time": 21.8,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 45,
-      "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1326,
-      "time": 22.1,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 46,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1333,
-      "time": 22.2167,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 45,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 64,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1365,
-      "time": 22.75,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 47,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1388,
-      "time": 23.1333,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 48,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1389,
-      "time": 23.15,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 47,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 82,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1394,
-      "time": 23.2333,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 49,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1395,
-      "time": 23.25,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "position": [
-        0.3496,
-        3.0595,
-        -4.5124
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1415,
-      "time": 23.5833,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 58,
-      "impactPosition": [
-        -0.7329,
-        0.9441,
-        -1.3597
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1447,
-      "time": 24.1167,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 51,
-      "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1472,
-      "time": 24.5333,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 51,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 52,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1503,
-      "time": 25.05,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 52,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1503,
-      "time": 25.05,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 53,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1527,
-      "time": 25.45,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 53,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 76,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1543,
-      "time": 25.7167,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 54,
-      "position": [
-        0.3496,
-        3.0595,
-        -4.5124
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1563,
-      "time": 26.05,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 54,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 46,
-      "impactPosition": [
-        -0.7329,
-        0.9441,
-        -1.3597
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1564,
-      "time": 26.0667,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 55,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1565,
-      "time": 26.0833,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 56,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1583,
-      "time": 26.3833,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 57,
-      "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1608,
-      "time": 26.8,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 57,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 40,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1640,
-      "time": 27.3333,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 58,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1664,
-      "time": 27.7333,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 58,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 70,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1674,
-      "time": 27.9,
-      "attackerIndex": 145,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 59,
-      "position": [
-        -0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1693,
-      "time": 28.2167,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 60,
-      "position": [
-        0.3496,
-        3.0595,
-        -4.5124
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1713,
-      "time": 28.55,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 60,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 34,
-      "impactPosition": [
-        -0.7329,
-        0.9441,
-        -1.3597
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1733,
-      "time": 28.8833,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 61,
-      "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1738,
-      "time": 28.9667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 62,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1742,
-      "time": 29.0333,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 63,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1758,
-      "time": 29.3,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 61,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 28,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1777,
-      "time": 29.6167,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 64,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1801,
-      "time": 30.0167,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 64,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 64,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1842,
-      "time": 30.7,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
       "shellIndex": 17,
       "position": [
-        0.3496,
-        3.0595,
-        -4.5124
+        0,
+        1.1659,
+        -1.7152
       ]
     },
     {
       "type": "fire",
-      "step": 1846,
-      "time": 30.7667,
+      "step": 679,
+      "time": 11.3167,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
@@ -1114,61 +226,347 @@
       ]
     },
     {
-      "type": "hit",
-      "step": 1862,
-      "time": 31.0333,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 17,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 22,
-      "impactPosition": [
-        -0.7329,
-        0.9441,
-        -1.3597
+      "type": "fire",
+      "step": 690,
+      "time": 11.5,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
       ]
     },
     {
       "type": "fire",
-      "step": 1868,
-      "time": 31.1333,
+      "step": 797,
+      "time": 13.2833,
       "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -1.4405,
+        3.1149,
+        -5.9461
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 827,
+      "time": 13.7833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 94,
+      "impactPosition": [
+        0.6955,
+        0.9791,
+        -1.4253
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 835,
+      "time": 13.9167,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 842,
+      "time": 14.0333,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 859,
+      "time": 14.3167,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 947,
+      "time": 15.7833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -1.2298,
+        3.0875,
+        -4.9709
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 953,
+      "time": 15.8833,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.8888,
+        3.1014,
+        -5.9329
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 972,
+      "time": 16.2,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 88,
+      "impactPosition": [
+        0.7522,
+        0.8837,
+        -1.3059
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 980,
+      "time": 16.3333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        0.7538,
+        0.984,
+        -1.4349
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 998,
+      "time": 16.6333,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1017,
+      "time": 16.95,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1034,
+      "time": 17.2333,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1045,
+      "time": 17.4167,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "position": [
+        -0.3187,
+        3.1016,
+        -5.9322
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1072,
+      "time": 17.8667,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 94,
+      "impactPosition": [
+        -0.0092,
+        0.9906,
+        -1.4429
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1080,
+      "time": 18,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -1.2249,
+        3.0868,
+        -4.9485
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1090,
+      "time": 18.1667,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.5827,
+        3.0743,
+        -5.077
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1104,
+      "time": 18.4,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 76,
+      "impactPosition": [
+        0.6832,
+        1.0043,
+        -1.433
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1112,
+      "time": 18.5333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 70,
+      "impactPosition": [
+        0.7454,
+        0.9814,
+        -1.4139
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1169,
+      "time": 19.4833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1183,
+      "time": 19.7167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1186,
+      "time": 19.7667,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
       "shellIndex": 19,
       "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1893,
-      "time": 31.55,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 19,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 16,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
+        -0.296,
+        3.099,
+        -5.8402
       ]
     },
     {
       "type": "fire",
-      "step": 1907,
-      "time": 31.7833,
+      "step": 1206,
+      "time": 20.1,
       "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
@@ -1180,13 +578,112 @@
       ]
     },
     {
+      "type": "hit",
+      "step": 1213,
+      "time": 20.2167,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 88,
+      "impactPosition": [
+        -0.0026,
+        0.9159,
+        -1.3498
+      ]
+    },
+    {
       "type": "fire",
-      "step": 1909,
-      "time": 31.8167,
+      "step": 1214,
+      "time": 20.2333,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -1.2249,
+        3.0868,
+        -4.9485
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1233,
+      "time": 20.55,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.5381,
+        3.0698,
+        -4.951
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1238,
+      "time": 20.6333,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        0.6832,
+        1.0043,
+        -1.433
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1255,
+      "time": 20.9167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 58,
+      "impactPosition": [
+        0.7511,
+        0.8771,
+        -1.2905
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1330,
+      "time": 22.1667,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1335,
+      "time": 22.25,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 21,
+      "shellIndex": 18,
       "position": [
         0,
         1.1659,
@@ -1195,92 +692,26 @@
     },
     {
       "type": "fire",
-      "step": 1923,
-      "time": 32.05,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 22,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 1947,
-      "time": 32.45,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 22,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 58,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 1990,
-      "time": 33.1667,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 23,
-      "position": [
-        0.3496,
-        3.0595,
-        -4.5124
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2008,
-      "time": 33.4667,
+      "step": 1356,
+      "time": 22.6,
       "attackerIndex": 155,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 24,
+      "shellIndex": 19,
       "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2010,
-      "time": 33.5,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 23,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 10,
-      "impactPosition": [
-        -0.7329,
-        0.9441,
-        -1.3597
+        -1.2249,
+        3.0868,
+        -4.9485
       ]
     },
     {
       "type": "fire",
-      "step": 2018,
-      "time": 33.6333,
+      "step": 1357,
+      "time": 22.6167,
       "attackerIndex": 145,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 25,
+      "shellIndex": 20,
       "position": [
         -0.75,
         1.1659,
@@ -1289,518 +720,31 @@
     },
     {
       "type": "hit",
-      "step": 2033,
-      "time": 33.8833,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 24,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 4,
-      "impactPosition": [
-        -0.7192,
-        0.9376,
-        -1.3625
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2068,
-      "time": 34.4667,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 26,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2076,
-      "time": 34.6,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 27,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2081,
-      "time": 34.6833,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 28,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2092,
-      "time": 34.8667,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 26,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 52,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2135,
-      "time": 35.5833,
+      "step": 1357,
+      "time": 22.6167,
       "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 29,
-      "position": [
-        0.3496,
-        3.0595,
-        -4.5124
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2144,
-      "time": 35.7333,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 30,
-      "position": [
-        1.3879,
-        3.0896,
-        -4.9571
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2155,
-      "time": 35.9167,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 29,
-      "victimIndex": 145,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 4,
-      "victimHealthAfter": 0,
-      "impactPosition": [
-        -0.7329,
-        0.9441,
-        -1.3597
-      ]
-    },
-    {
-      "type": "death",
-      "step": 2155,
-      "time": 35.9167,
-      "order": 1,
-      "entityIndex": 145,
-      "generation": 0,
-      "unitType": "cannon",
-      "faction": "defender",
-      "healthBefore": 4,
-      "cause": "damage"
-    },
-    {
-      "type": "fire",
-      "step": 2214,
-      "time": 36.9,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 31,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2238,
-      "time": 37.3,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 31,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 46,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2252,
-      "time": 37.5333,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 32,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2257,
-      "time": 37.6167,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 33,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2278,
-      "time": 37.9667,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 34,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2282,
-      "time": 38.0333,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 35,
-      "position": [
-        0.4208,
-        3.052,
-        -4.5042
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2301,
-      "time": 38.35,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 34,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 94,
-      "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2301,
-      "time": 38.35,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 35,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 40,
-      "impactPosition": [
-        0.7454,
-        0.9399,
-        -1.3542
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2362,
-      "time": 39.3667,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 36,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2386,
-      "time": 39.7667,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 36,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 34,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2422,
-      "time": 40.3667,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 37,
-      "position": [
-        0.4208,
-        3.052,
-        -4.5042
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2424,
-      "time": 40.4,
-      "attackerIndex": 149,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 38,
-      "position": [
-        0.75,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2428,
-      "time": 40.4667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 40,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2428,
-      "time": 40.4667,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 39,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2441,
-      "time": 40.6833,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 37,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 28,
-      "impactPosition": [
-        0.7454,
-        0.9399,
-        -1.3542
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2451,
-      "time": 40.85,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 39,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 88,
-      "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2507,
-      "time": 41.7833,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 43,
-      "position": [
-        -0.4467,
-        3.0862,
-        -5.254
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2531,
-      "time": 42.1833,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 43,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 22,
-      "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2555,
-      "time": 42.5833,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 41,
-      "position": [
-        0.4208,
-        3.052,
-        -4.5042
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2570,
-      "time": 42.8333,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 42,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2574,
-      "time": 42.9,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 41,
-      "victimIndex": 149,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 16,
-      "impactPosition": [
-        0.7454,
-        0.9399,
-        -1.3542
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2593,
-      "time": 43.2167,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 42,
+      "shellIndex": 17,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 82,
       "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
+        -0.0026,
+        0.9159,
+        -1.3498
       ]
     },
     {
       "type": "fire",
-      "step": 2602,
-      "time": 43.3667,
-      "attackerIndex": 147,
-      "attackerUnitType": "cannon",
-      "attackerFaction": "defender",
-      "shellIndex": 44,
-      "position": [
-        0,
-        1.1659,
-        -1.7152
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2604,
-      "time": 43.4,
+      "step": 1371,
+      "time": 22.85,
       "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 45,
+      "shellIndex": 17,
       "position": [
         0.75,
         1.1659,
@@ -1809,111 +753,111 @@
     },
     {
       "type": "fire",
-      "step": 2655,
-      "time": 44.25,
+      "step": 1375,
+      "time": 22.9167,
       "attackerIndex": 156,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 46,
+      "shellIndex": 21,
       "position": [
-        -0.4467,
-        3.0862,
-        -5.254
+        0.5381,
+        3.0698,
+        -4.951
       ]
     },
     {
       "type": "hit",
-      "step": 2679,
-      "time": 44.65,
-      "attackerIndex": 156,
+      "step": 1380,
+      "time": 23,
+      "attackerIndex": 155,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 46,
+      "shellIndex": 19,
       "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
-      "victimHealthAfter": 10,
+      "victimHealthAfter": 52,
       "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2692,
-      "time": 44.8667,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 47,
-      "position": [
-        0.4208,
-        3.052,
-        -4.5042
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2709,
-      "time": 45.15,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 50,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
+        0.6832,
+        1.0043,
+        -1.433
       ]
     },
     {
       "type": "hit",
-      "step": 2711,
-      "time": 45.1833,
-      "attackerIndex": 160,
+      "step": 1397,
+      "time": 23.2833,
+      "attackerIndex": 156,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 47,
+      "shellIndex": 21,
       "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
-      "victimHealthAfter": 4,
+      "victimHealthAfter": 46,
       "impactPosition": [
-        0.7454,
-        0.9399,
-        -1.3542
+        0.7511,
+        0.8771,
+        -1.2905
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1468,
+      "time": 24.4667,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1489,
+      "time": 24.8167,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -1.2249,
+        3.0868,
+        -4.9485
       ]
     },
     {
       "type": "hit",
-      "step": 2732,
-      "time": 45.5333,
-      "attackerIndex": 155,
+      "step": 1495,
+      "time": 24.9167,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 50,
+      "shellIndex": 17,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 76,
       "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
+        -0.0026,
+        0.9159,
+        -1.3498
       ]
     },
     {
       "type": "fire",
-      "step": 2777,
-      "time": 46.2833,
+      "step": 1510,
+      "time": 25.1667,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 48,
+      "shellIndex": 17,
       "position": [
         0,
         1.1659,
@@ -1922,12 +866,78 @@
     },
     {
       "type": "fire",
-      "step": 2782,
-      "time": 46.3667,
+      "step": 1511,
+      "time": 25.1833,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        0.5381,
+        3.0698,
+        -4.951
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1513,
+      "time": 25.2167,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 40,
+      "impactPosition": [
+        0.6832,
+        1.0043,
+        -1.433
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1533,
+      "time": 25.55,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 34,
+      "impactPosition": [
+        0.7511,
+        0.8771,
+        -1.2905
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1534,
+      "time": 25.5667,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1548,
+      "time": 25.8,
       "attackerIndex": 149,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 49,
+      "shellIndex": 19,
       "position": [
         0.75,
         1.1659,
@@ -1936,42 +946,390 @@
     },
     {
       "type": "fire",
-      "step": 2792,
-      "time": 46.5333,
-      "attackerIndex": 156,
+      "step": 1605,
+      "time": 26.75,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 51,
+      "shellIndex": 17,
       "position": [
-        -0.4467,
-        3.0862,
-        -5.254
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1631,
+      "time": 27.1833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -1.2249,
+        3.0868,
+        -4.9485
       ]
     },
     {
       "type": "hit",
-      "step": 2816,
-      "time": 46.9333,
+      "step": 1632,
+      "time": 27.2,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 70,
+      "impactPosition": [
+        -0.0026,
+        0.9159,
+        -1.3498
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1654,
+      "time": 27.5667,
       "attackerIndex": 156,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 51,
+      "shellIndex": 17,
+      "position": [
+        0.5381,
+        3.0698,
+        -4.951
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1655,
+      "time": 27.5833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        0.6832,
+        1.0043,
+        -1.433
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1675,
+      "time": 27.9167,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1676,
+      "time": 27.9333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 22,
+      "impactPosition": [
+        0.7511,
+        0.8771,
+        -1.2905
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1709,
+      "time": 28.4833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1722,
+      "time": 28.7,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1755,
+      "time": 29.25,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1767,
+      "time": 29.45,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -1.2249,
+        3.0868,
+        -4.9485
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1782,
+      "time": 29.7,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        -0.0026,
+        0.9159,
+        -1.3498
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1791,
+      "time": 29.85,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 16,
+      "impactPosition": [
+        0.6832,
+        1.0043,
+        -1.433
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1798,
+      "time": 29.9667,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.5381,
+        3.0698,
+        -4.951
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1820,
+      "time": 30.3333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        0.7511,
+        0.8771,
+        -1.2905
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1841,
+      "time": 30.6833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1884,
+      "time": 31.4,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1889,
+      "time": 31.4833,
+      "attackerIndex": 149,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1903,
+      "time": 31.7167,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1906,
+      "time": 31.7667,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "position": [
+        -1.2249,
+        3.0868,
+        -4.9485
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1930,
+      "time": 32.1667,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 58,
+      "impactPosition": [
+        -0.0026,
+        0.9159,
+        -1.3498
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1930,
+      "time": 32.1667,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "victimIndex": 149,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 4,
+      "impactPosition": [
+        0.6832,
+        1.0043,
+        -1.433
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 1940,
+      "time": 32.3333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.5381,
+        3.0698,
+        -4.951
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 1962,
+      "time": 32.7,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
       "victimIndex": 149,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 4,
       "victimHealthAfter": 0,
       "impactPosition": [
-        0.7147,
-        0.9895,
-        -1.4263
+        0.7511,
+        0.8771,
+        -1.2905
       ]
     },
     {
       "type": "death",
-      "step": 2816,
-      "time": 46.9333,
-      "order": 2,
+      "step": 1962,
+      "time": 32.7,
+      "order": 1,
       "entityIndex": 149,
       "generation": 0,
       "unitType": "cannon",
@@ -1981,92 +1339,12 @@
     },
     {
       "type": "fire",
-      "step": 2830,
-      "time": 47.1667,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 53,
-      "position": [
-        0.3838,
-        3.0523,
-        -4.5045
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2849,
-      "time": 47.4833,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 53,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 70,
-      "impactPosition": [
-        0.0061,
-        0.9456,
-        -1.3605
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2850,
-      "time": 47.5,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 52,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 2873,
-      "time": 47.8833,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 52,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 64,
-      "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2926,
-      "time": 48.7667,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 54,
-      "position": [
-        -0.4751,
-        3.0811,
-        -5.248
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2944,
-      "time": 49.0667,
+      "step": 2016,
+      "time": 33.6,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 57,
+      "shellIndex": 17,
       "position": [
         0,
         1.1659,
@@ -2074,145 +1352,140 @@
       ]
     },
     {
-      "type": "hit",
-      "step": 2949,
-      "time": 49.15,
-      "attackerIndex": 156,
+      "type": "fire",
+      "step": 2041,
+      "time": 34.0167,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 54,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 58,
-      "impactPosition": [
-        -0.016,
-        1.002,
-        -1.4423
+      "shellIndex": 18,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
       ]
     },
     {
       "type": "fire",
-      "step": 2968,
-      "time": 49.4667,
-      "attackerIndex": 160,
+      "step": 2048,
+      "time": 34.1333,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2053,
+      "time": 34.2167,
+      "attackerIndex": 155,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 55,
+      "shellIndex": 20,
       "position": [
-        0.3838,
-        3.0523,
-        -4.5045
+        -1.2803,
+        3.0702,
+        -4.9301
       ]
     },
     {
       "type": "hit",
-      "step": 2987,
-      "time": 49.7833,
+      "step": 2068,
+      "time": 34.4667,
       "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 55,
+      "shellIndex": 18,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 52,
       "impactPosition": [
-        0.0061,
-        0.9456,
-        -1.3605
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 2992,
-      "time": 49.8667,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 56,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
+        -0.0026,
+        0.9159,
+        -1.3498
       ]
     },
     {
       "type": "hit",
-      "step": 3015,
-      "time": 50.25,
+      "step": 2075,
+      "time": 34.5833,
       "attackerIndex": 155,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 56,
+      "shellIndex": 20,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 94,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2077,
+      "time": 34.6167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.5055,
+        3.0709,
+        -4.9523
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2099,
+      "time": 34.9833,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 46,
       "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
+        0.0014,
+        0.9029,
+        -1.3204
       ]
     },
     {
       "type": "fire",
-      "step": 3068,
-      "time": 51.1333,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 58,
-      "position": [
-        -0.4751,
-        3.0811,
-        -5.248
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 3091,
-      "time": 51.5167,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 58,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 40,
-      "impactPosition": [
-        -0.016,
-        1.002,
-        -1.4423
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3106,
-      "time": 51.7667,
+      "step": 2178,
+      "time": 36.3,
       "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 60,
+      "shellIndex": 17,
       "position": [
-        0.3838,
-        3.0523,
-        -4.5045
+        -0.296,
+        3.099,
+        -5.8402
       ]
     },
     {
       "type": "fire",
-      "step": 3107,
-      "time": 51.7833,
+      "step": 2189,
+      "time": 36.4833,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
-      "shellIndex": 59,
+      "shellIndex": 18,
       "position": [
         0,
         1.1659,
@@ -2220,141 +1493,155 @@
       ]
     },
     {
+      "type": "fire",
+      "step": 2203,
+      "time": 36.7167,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
       "type": "hit",
-      "step": 3125,
-      "time": 52.0833,
+      "step": 2205,
+      "time": 36.75,
       "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 60,
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 40,
+      "impactPosition": [
+        -0.0026,
+        0.9159,
+        -1.3498
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2211,
+      "time": 36.85,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2217,
+      "time": 36.95,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
+      "position": [
+        0.5055,
+        3.0709,
+        -4.9523
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2225,
+      "time": 37.0833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 88,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2239,
+      "time": 37.3167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 20,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 34,
       "impactPosition": [
-        0.0061,
-        0.9456,
-        -1.3605
+        0.0014,
+        0.9029,
+        -1.3204
       ]
     },
     {
       "type": "fire",
-      "step": 3139,
-      "time": 52.3167,
+      "step": 2313,
+      "time": 38.55,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2337,
+      "time": 38.95,
       "attackerIndex": 155,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 61,
+      "shellIndex": 18,
       "position": [
-        1.4118,
-        3.0788,
-        -4.9455
+        -1.2803,
+        3.0702,
+        -4.9301
       ]
     },
     {
       "type": "hit",
-      "step": 3162,
-      "time": 52.7,
-      "attackerIndex": 155,
+      "step": 2340,
+      "time": 39,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 61,
+      "shellIndex": 17,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 28,
       "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
+        -0.0026,
+        0.9159,
+        -1.3498
       ]
     },
     {
       "type": "fire",
-      "step": 3207,
-      "time": 53.45,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 62,
-      "position": [
-        -0.4751,
-        3.0811,
-        -5.248
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 3230,
-      "time": 53.8333,
-      "attackerIndex": 156,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 62,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 22,
-      "impactPosition": [
-        -0.016,
-        1.002,
-        -1.4423
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3247,
-      "time": 54.1167,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 63,
-      "position": [
-        0.3838,
-        3.0523,
-        -4.5045
-      ]
-    },
-    {
-      "type": "hit",
-      "step": 3266,
-      "time": 54.4333,
-      "attackerIndex": 160,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 63,
-      "victimIndex": 147,
-      "victimUnitType": "cannon",
-      "victimFaction": "defender",
-      "damage": 6,
-      "victimHealthAfter": 16,
-      "impactPosition": [
-        0.0061,
-        0.9456,
-        -1.3605
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3272,
-      "time": 54.5333,
-      "attackerIndex": 155,
-      "attackerUnitType": "bombardier",
-      "attackerFaction": "attacker",
-      "shellIndex": 64,
-      "position": [
-        1.4118,
-        3.0788,
-        -4.9455
-      ]
-    },
-    {
-      "type": "fire",
-      "step": 3273,
-      "time": 54.55,
+      "step": 2358,
+      "time": 39.3,
       "attackerIndex": 147,
       "attackerUnitType": "cannon",
       "attackerFaction": "defender",
@@ -2367,75 +1654,282 @@
     },
     {
       "type": "hit",
-      "step": 3295,
-      "time": 54.9167,
+      "step": 2359,
+      "time": 39.3167,
       "attackerIndex": 155,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 64,
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 82,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2360,
+      "time": 39.3333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.5055,
+        3.0709,
+        -4.9523
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2382,
+      "time": 39.7,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 22,
+      "impactPosition": [
+        0.0014,
+        0.9029,
+        -1.3204
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2388,
+      "time": 39.8,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2456,
+      "time": 40.9333,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.296,
+        3.099,
+        -5.8402
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2483,
+      "time": 41.3833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2483,
+      "time": 41.3833,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 147,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 16,
+      "impactPosition": [
+        -0.0026,
+        0.9159,
+        -1.3498
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2501,
+      "time": 41.6833,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.5055,
+        3.0709,
+        -4.9523
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2505,
+      "time": 41.75,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 76,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2523,
+      "time": 42.05,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 10,
       "impactPosition": [
-        0.0241,
-        0.9475,
-        -1.3722
+        0.0014,
+        0.9029,
+        -1.3204
       ]
     },
     {
       "type": "fire",
-      "step": 3342,
-      "time": 55.7,
-      "attackerIndex": 156,
+      "step": 2525,
+      "time": 42.0833,
+      "attackerIndex": 147,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        0,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2561,
+      "time": 42.6833,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 18,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2589,
+      "time": 43.15,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 19,
+      "shellIndex": 17,
       "position": [
-        -0.4751,
-        3.0811,
-        -5.248
+        -0.296,
+        3.099,
+        -5.8402
       ]
     },
     {
       "type": "hit",
-      "step": 3365,
-      "time": 56.0833,
-      "attackerIndex": 156,
+      "step": 2616,
+      "time": 43.6,
+      "attackerIndex": 160,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
-      "shellIndex": 19,
+      "shellIndex": 17,
       "victimIndex": 147,
       "victimUnitType": "cannon",
       "victimFaction": "defender",
       "damage": 6,
       "victimHealthAfter": 4,
       "impactPosition": [
-        -0.016,
-        1.002,
-        -1.4423
+        -0.0026,
+        0.9159,
+        -1.3498
       ]
     },
     {
       "type": "fire",
-      "step": 3393,
-      "time": 56.55,
-      "attackerIndex": 160,
+      "step": 2621,
+      "time": 43.6833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2643,
+      "time": 44.05,
+      "attackerIndex": 156,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
       "shellIndex": 18,
       "position": [
-        0.3838,
-        3.0523,
-        -4.5045
+        0.5055,
+        3.0709,
+        -4.9523
       ]
     },
     {
       "type": "hit",
-      "step": 3412,
-      "time": 56.8667,
-      "attackerIndex": 160,
+      "step": 2643,
+      "time": 44.05,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 70,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2665,
+      "time": 44.4167,
+      "attackerIndex": 156,
       "attackerUnitType": "bombardier",
       "attackerFaction": "attacker",
       "shellIndex": 18,
@@ -2445,17 +1939,467 @@
       "damage": 4,
       "victimHealthAfter": 0,
       "impactPosition": [
-        0.0061,
-        0.9456,
-        -1.3605
+        0.0014,
+        0.9029,
+        -1.3204
       ]
     },
     {
       "type": "death",
-      "step": 3412,
-      "time": 56.8667,
-      "order": 3,
+      "step": 2665,
+      "time": 44.4167,
+      "order": 2,
       "entityIndex": 147,
+      "generation": 0,
+      "unitType": "cannon",
+      "faction": "defender",
+      "healthBefore": 4,
+      "cause": "damage"
+    },
+    {
+      "type": "fire",
+      "step": 2727,
+      "time": 45.45,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2738,
+      "time": 45.6333,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -0.3225,
+        3.0993,
+        -5.8406
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2761,
+      "time": 46.0167,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2765,
+      "time": 46.0833,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 64,
+      "impactPosition": [
+        -0.7452,
+        0.9246,
+        -1.3605
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2780,
+      "time": 46.3333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.4754,
+        3.0771,
+        -4.9594
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2783,
+      "time": 46.3833,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 58,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2803,
+      "time": 46.7167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 52,
+      "impactPosition": [
+        -0.7448,
+        0.9055,
+        -1.3254
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2885,
+      "time": 48.0833,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.3225,
+        3.0993,
+        -5.8406
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2900,
+      "time": 48.3333,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2904,
+      "time": 48.4,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 19,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2912,
+      "time": 48.5333,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 46,
+      "impactPosition": [
+        -0.7452,
+        0.9246,
+        -1.3605
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 2917,
+      "time": 48.6167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        0.4754,
+        3.0771,
+        -4.9594
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2922,
+      "time": 48.7,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 40,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 2940,
+      "time": 49,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 34,
+      "impactPosition": [
+        -0.7448,
+        0.9055,
+        -1.3254
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3032,
+      "time": 50.5333,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.3225,
+        3.0993,
+        -5.8406
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3050,
+      "time": 50.8333,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3055,
+      "time": 50.9167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        0.4754,
+        3.0771,
+        -4.9594
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3059,
+      "time": 50.9833,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 28,
+      "impactPosition": [
+        -0.7452,
+        0.9246,
+        -1.3605
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3067,
+      "time": 51.1167,
+      "attackerIndex": 145,
+      "attackerUnitType": "cannon",
+      "attackerFaction": "defender",
+      "shellIndex": 17,
+      "position": [
+        -0.75,
+        1.1659,
+        -1.7152
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3072,
+      "time": 51.2,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 22,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3078,
+      "time": 51.3,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 16,
+      "impactPosition": [
+        -0.7448,
+        0.9055,
+        -1.3254
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3179,
+      "time": 52.9833,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "position": [
+        -0.3225,
+        3.0993,
+        -5.8406
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3194,
+      "time": 53.2333,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "position": [
+        0.4754,
+        3.0771,
+        -4.9594
+      ]
+    },
+    {
+      "type": "fire",
+      "step": 3200,
+      "time": 53.3333,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "position": [
+        -1.2803,
+        3.0702,
+        -4.9301
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3206,
+      "time": 53.4333,
+      "attackerIndex": 160,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 17,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 10,
+      "impactPosition": [
+        -0.7452,
+        0.9246,
+        -1.3605
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3217,
+      "time": 53.6167,
+      "attackerIndex": 156,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 18,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 6,
+      "victimHealthAfter": 4,
+      "impactPosition": [
+        -0.7448,
+        0.9055,
+        -1.3254
+      ]
+    },
+    {
+      "type": "hit",
+      "step": 3222,
+      "time": 53.7,
+      "attackerIndex": 155,
+      "attackerUnitType": "bombardier",
+      "attackerFaction": "attacker",
+      "shellIndex": 19,
+      "victimIndex": 145,
+      "victimUnitType": "cannon",
+      "victimFaction": "defender",
+      "damage": 4,
+      "victimHealthAfter": 0,
+      "impactPosition": [
+        -0.7488,
+        0.887,
+        -1.3021
+      ]
+    },
+    {
+      "type": "death",
+      "step": 3222,
+      "time": 53.7,
+      "order": 3,
+      "entityIndex": 145,
       "generation": 0,
       "unitType": "cannon",
       "faction": "defender",
@@ -2507,36 +2451,8 @@
       }
     },
     {
-      "step": 922,
-      "time": 15.3667,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 94,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1053,
-      "time": 17.55,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 88,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1114,
-      "time": 18.5667,
+      "step": 827,
+      "time": 13.7833,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
@@ -2549,36 +2465,8 @@
       }
     },
     {
-      "step": 1152,
-      "time": 19.2,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 82,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1191,
-      "time": 19.85,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 76,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1251,
-      "time": 20.85,
+      "step": 972,
+      "time": 16.2,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
@@ -2591,36 +2479,8 @@
       }
     },
     {
-      "step": 1284,
-      "time": 21.4,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 70,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1333,
-      "time": 22.2167,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 64,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1389,
-      "time": 23.15,
+      "step": 980,
+      "time": 16.3333,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
@@ -2633,12 +2493,12 @@
       }
     },
     {
-      "step": 1415,
-      "time": 23.5833,
-      "entityIndex": 145,
+      "step": 1072,
+      "time": 17.8667,
+      "entityIndex": 147,
       "state": {
         "unitType": "cannon",
-        "health": 58,
+        "health": 94,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -2647,22 +2507,8 @@
       }
     },
     {
-      "step": 1472,
-      "time": 24.5333,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 52,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1527,
-      "time": 25.45,
+      "step": 1104,
+      "time": 18.4,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
@@ -2675,36 +2521,8 @@
       }
     },
     {
-      "step": 1563,
-      "time": 26.05,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 46,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1608,
-      "time": 26.8,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 40,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1664,
-      "time": 27.7333,
+      "step": 1112,
+      "time": 18.5333,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
@@ -2717,218 +2535,8 @@
       }
     },
     {
-      "step": 1713,
-      "time": 28.55,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 34,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1758,
-      "time": 29.3,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 28,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1801,
-      "time": 30.0167,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 64,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1862,
-      "time": 31.0333,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 22,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1893,
-      "time": 31.55,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 16,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 1947,
-      "time": 32.45,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 58,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2010,
-      "time": 33.5,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 10,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2033,
-      "time": 33.8833,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 4,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2092,
-      "time": 34.8667,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 52,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2155,
-      "time": 35.9167,
-      "entityIndex": 145,
-      "state": {
-        "unitType": "cannon",
-        "health": 0,
-        "destroyed": true,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2238,
-      "time": 37.3,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 46,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2301,
-      "time": 38.35,
-      "entityIndex": 147,
-      "state": {
-        "unitType": "cannon",
-        "health": 94,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2301,
-      "time": 38.35,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 40,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2386,
-      "time": 39.7667,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 34,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2441,
-      "time": 40.6833,
-      "entityIndex": 149,
-      "state": {
-        "unitType": "cannon",
-        "health": 28,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2451,
-      "time": 40.85,
+      "step": 1213,
+      "time": 20.2167,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -2941,12 +2549,12 @@
       }
     },
     {
-      "step": 2531,
-      "time": 42.1833,
+      "step": 1238,
+      "time": 20.6333,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
-        "health": 22,
+        "health": 64,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -2955,12 +2563,12 @@
       }
     },
     {
-      "step": 2574,
-      "time": 42.9,
+      "step": 1255,
+      "time": 20.9167,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
-        "health": 16,
+        "health": 58,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -2969,8 +2577,8 @@
       }
     },
     {
-      "step": 2593,
-      "time": 43.2167,
+      "step": 1357,
+      "time": 22.6167,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -2983,12 +2591,12 @@
       }
     },
     {
-      "step": 2679,
-      "time": 44.65,
+      "step": 1380,
+      "time": 23,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
-        "health": 10,
+        "health": 52,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -2997,12 +2605,12 @@
       }
     },
     {
-      "step": 2711,
-      "time": 45.1833,
+      "step": 1397,
+      "time": 23.2833,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
-        "health": 4,
+        "health": 46,
         "destroyed": false,
         "yawDeg": 0,
         "pitchDeg": 22.5,
@@ -3011,8 +2619,8 @@
       }
     },
     {
-      "step": 2732,
-      "time": 45.5333,
+      "step": 1495,
+      "time": 24.9167,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3025,8 +2633,148 @@
       }
     },
     {
-      "step": 2816,
-      "time": 46.9333,
+      "step": 1513,
+      "time": 25.2167,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1533,
+      "time": 25.55,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 34,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1632,
+      "time": 27.2,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 70,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1655,
+      "time": 27.5833,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1676,
+      "time": 27.9333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 22,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1782,
+      "time": 29.7,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1791,
+      "time": 29.85,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 16,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1820,
+      "time": 30.3333,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1930,
+      "time": 32.1667,
+      "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 58,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1930,
+      "time": 32.1667,
+      "entityIndex": 149,
+      "state": {
+        "unitType": "cannon",
+        "health": 4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 1962,
+      "time": 32.7,
       "entityIndex": 149,
       "state": {
         "unitType": "cannon",
@@ -3039,50 +2787,8 @@
       }
     },
     {
-      "step": 2849,
-      "time": 47.4833,
-      "entityIndex": 147,
-      "state": {
-        "unitType": "cannon",
-        "health": 70,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2873,
-      "time": 47.8833,
-      "entityIndex": 147,
-      "state": {
-        "unitType": "cannon",
-        "health": 64,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2949,
-      "time": 49.15,
-      "entityIndex": 147,
-      "state": {
-        "unitType": "cannon",
-        "health": 58,
-        "destroyed": false,
-        "yawDeg": 0,
-        "pitchDeg": 22.5,
-        "dragging": false,
-        "fireControl": null
-      }
-    },
-    {
-      "step": 2987,
-      "time": 49.7833,
+      "step": 2068,
+      "time": 34.4667,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3095,8 +2801,22 @@
       }
     },
     {
-      "step": 3015,
-      "time": 50.25,
+      "step": 2075,
+      "time": 34.5833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 94,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2099,
+      "time": 34.9833,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3109,8 +2829,8 @@
       }
     },
     {
-      "step": 3091,
-      "time": 51.5167,
+      "step": 2205,
+      "time": 36.75,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3123,8 +2843,22 @@
       }
     },
     {
-      "step": 3125,
-      "time": 52.0833,
+      "step": 2225,
+      "time": 37.0833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 88,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2239,
+      "time": 37.3167,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3137,8 +2871,8 @@
       }
     },
     {
-      "step": 3162,
-      "time": 52.7,
+      "step": 2340,
+      "time": 39,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3151,8 +2885,22 @@
       }
     },
     {
-      "step": 3230,
-      "time": 53.8333,
+      "step": 2359,
+      "time": 39.3167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 82,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2382,
+      "time": 39.7,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3165,8 +2913,8 @@
       }
     },
     {
-      "step": 3266,
-      "time": 54.4333,
+      "step": 2483,
+      "time": 41.3833,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3179,8 +2927,22 @@
       }
     },
     {
-      "step": 3295,
-      "time": 54.9167,
+      "step": 2505,
+      "time": 41.75,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 76,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2523,
+      "time": 42.05,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3193,8 +2955,8 @@
       }
     },
     {
-      "step": 3365,
-      "time": 56.0833,
+      "step": 2616,
+      "time": 43.6,
       "entityIndex": 147,
       "state": {
         "unitType": "cannon",
@@ -3207,9 +2969,191 @@
       }
     },
     {
-      "step": 3412,
-      "time": 56.8667,
+      "step": 2643,
+      "time": 44.05,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 70,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2665,
+      "time": 44.4167,
       "entityIndex": 147,
+      "state": {
+        "unitType": "cannon",
+        "health": 0,
+        "destroyed": true,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2765,
+      "time": 46.0833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 64,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2783,
+      "time": 46.3833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 58,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2803,
+      "time": 46.7167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 52,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2912,
+      "time": 48.5333,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 46,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2922,
+      "time": 48.7,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 40,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 2940,
+      "time": 49,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 34,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3059,
+      "time": 50.9833,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 28,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3072,
+      "time": 51.2,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 22,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3078,
+      "time": 51.3,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 16,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3206,
+      "time": 53.4333,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 10,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3217,
+      "time": 53.6167,
+      "entityIndex": 145,
+      "state": {
+        "unitType": "cannon",
+        "health": 4,
+        "destroyed": false,
+        "yawDeg": 0,
+        "pitchDeg": 22.5,
+        "dragging": false,
+        "fireControl": null
+      }
+    },
+    {
+      "step": 3222,
+      "time": 53.7,
+      "entityIndex": 145,
       "state": {
         "unitType": "cannon",
         "health": 0,
@@ -3222,8 +3166,8 @@
     }
   ],
   "finalState": {
-    "time": 56.8833,
-    "steps": 3413,
+    "time": 53.7167,
+    "steps": 3223,
     "defenders": [
       {
         "index": 145,
@@ -3279,11 +3223,11 @@
         "faction": "attacker",
         "state": "stopped",
         "position": [
-          1.4225,
+          -1.3251,
           3.3,
-          -5.19
+          -5.1949
         ],
-        "targetCoreIndex": 147
+        "targetCoreIndex": 145
       },
       {
         "index": 156,
@@ -3292,11 +3236,11 @@
         "faction": "attacker",
         "state": "stopped",
         "position": [
-          -0.4624,
+          0.564,
           3.3,
-          -5.5101
+          -5.213
         ],
-        "targetCoreIndex": 147
+        "targetCoreIndex": 145
       },
       {
         "index": 160,
@@ -3305,11 +3249,11 @@
         "faction": "attacker",
         "state": "stopped",
         "position": [
-          0.4312,
+          -0.3319,
           3.3,
-          -4.7682
+          -6.1054
         ],
-        "targetCoreIndex": 147
+        "targetCoreIndex": 145
       }
     ],
     "cores": [
@@ -3360,9 +3304,9 @@
         "health": 100,
         "destroyed": false,
         "corePosition": [
-          1.403,
+          -1.3332,
           3.3646,
-          -5.2249
+          -5.234
         ]
       },
       {
@@ -3373,9 +3317,9 @@
         "health": 100,
         "destroyed": false,
         "corePosition": [
-          -0.4495,
+          0.5779,
           3.3646,
-          -5.5479
+          -5.2505
         ]
       },
       {
@@ -3386,9 +3330,9 @@
         "health": 100,
         "destroyed": false,
         "corePosition": [
-          0.442,
+          -0.3417,
           3.3646,
-          -4.8067
+          -6.1442
         ]
       }
     ]

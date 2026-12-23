@@ -24,6 +24,7 @@ import {
   EndlessMode,
   GameOver,
   GamePaused,
+  GameRng,
   GameStarted,
   GunCycle,
   Health,
@@ -67,6 +68,8 @@ import {
 } from './level-config.js';
 import type { UnitTypeDef } from './level-config.js';
 import { syncBatteryToLevel } from './battle-setup.js';
+import { collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 
 /** Local z of the muzzle helper under a gun_rotate pivot (barrel -Z tip). */
 const MUZZLE_LOCAL_Z = -0.2;
@@ -205,11 +208,17 @@ export class LevelWaveSystem extends createSystem({
   private readonly prototypes = new Map<string, Object3D>();
   /** Snapshot buffer for bulk disposal; allocated once, reused per call. */
   private readonly retiring: Entity[] = [];
+  /** Stable-order scratch for gameplay loops (see entity-order.ts). */
+  private readonly sortBuffer: Entity[] = [];
   private director!: Entity;
 
   init(): void {
     const director = this.world.createEntity();
     director.addComponent(LevelDirector, { phase: 'waiting-start' });
+    // Gameplay RNG stream for the director's own rolls (spawn berths + the
+    // endless planner's composition). Entity-owned, derived from
+    // (root seed, index, generation).
+    director.addComponent(GameRng);
     // Player wallet rides the director; RepairSystem drains it per frame,
     // BuildPanelSystem deducts builds, this system resets it per run.
     director.addComponent(Wallet);
@@ -341,13 +350,22 @@ export class LevelWaveSystem extends createSystem({
     // and the phase-two chief head (IslewrathChief) carry no UnitTag/
     // ShipMovement, so the attackers query above cannot see them — those
     // tags are their only teardown handles.
-    for (const entity of this.queries.chiefs.entities) {
+    for (const entity of collectSortedEntities(
+      this.queries.chiefs.entities,
+      this.sortBuffer,
+    )) {
       this.retiring.push(entity);
     }
-    for (const entity of this.queries.bossTurrets.entities) {
+    for (const entity of collectSortedEntities(
+      this.queries.bossTurrets.entities,
+      this.sortBuffer,
+    )) {
       this.retiring.push(entity);
     }
-    for (const entity of this.queries.attackers.entities) {
+    for (const entity of collectSortedEntities(
+      this.queries.attackers.entities,
+      this.sortBuffer,
+    )) {
       this.retiring.push(entity);
     }
     for (const entity of this.retiring) {
@@ -432,12 +450,12 @@ export class LevelWaveSystem extends createSystem({
 
   /** World x a ship may emerge at: the wide far-edge band. */
   private rollSpawnX(): number {
-    return (Math.random() * 2 - 1) * SPAWN_HALF_WIDTH;
+    return (nextGameRandom(this.director) * 2 - 1) * SPAWN_HALF_WIDTH;
   }
 
   /** World x a berth may claim: the wall-width band against the wall. */
   private rollStopX(): number {
-    return (Math.random() * 2 - 1) * SPAWN_FAN.stopHalfWidth;
+    return (nextGameRandom(this.director) * 2 - 1) * SPAWN_FAN.stopHalfWidth;
   }
 
   /**
@@ -476,7 +494,9 @@ export class LevelWaveSystem extends createSystem({
   }
 
   private rollZ(stopZMin: number, stopZMax: number): number {
-    return stopZMin + Math.random() * (stopZMax - stopZMin);
+    return (
+      stopZMin + nextGameRandom(this.director) * (stopZMax - stopZMin)
+    );
   }
 
   /**
@@ -598,6 +618,9 @@ export class LevelWaveSystem extends createSystem({
     prepareSpawnMaterials(object);
 
     const entity = this.world.createTransformEntity(object);
+    // Entity-owned gameplay RNG stream (index reuse across generations still
+    // yields a fresh sequence: the seed includes entity.generation).
+    entity.addComponent(GameRng);
     entity.addComponent(UnitTag, { unitType, faction: def.faction });
     // No `state`: ShipMovement defaults to 'moving', so the run starts on the
     // spawn frame while SpawnFadeSystem materialises the hull in parallel.
@@ -742,6 +765,8 @@ export class LevelWaveSystem extends createSystem({
       const wrapper = root.getObjectByName(spec.wrapper);
       if (!wrapper) continue;
       const part = this.world.createTransformEntity(wrapper, boss);
+      // Entity-owned gameplay RNG stream (opening-delay jitter below).
+      part.addComponent(GameRng);
       // Lifecycle only: no UnitTag (parts must not count as wave units),
       // teardown finds them through BossTurret (see disposeAttackers).
       part.addComponent(BossTurret);
@@ -762,7 +787,8 @@ export class LevelWaveSystem extends createSystem({
           timer:
             BOSS.openFireDelay +
             COMBAT.fireJitterMin +
-            Math.random() * (COMBAT.fireJitterMax - COMBAT.fireJitterMin),
+            nextGameRandom(part) *
+              (COMBAT.fireJitterMax - COMBAT.fireJitterMin),
           chargeSec: BOSS.laserChargeSec,
           fireSec: BOSS.laserFireSec,
           cooldownSec: BOSS.laserCooldownSec,
@@ -796,7 +822,8 @@ export class LevelWaveSystem extends createSystem({
           BOSS.openFireDelay +
           (seat - 1) * BOSS.openFireStagger +
           COMBAT.fireJitterMin +
-          Math.random() * (COMBAT.fireJitterMax - COMBAT.fireJitterMin),
+          nextGameRandom(part) *
+            (COMBAT.fireJitterMax - COMBAT.fireJitterMin),
         fireInterval: BOSS.fireInterval,
         turnSpeedDeg: BOSS.turnSpeedDeg,
         turnThresholdDeg: BOSS.turnThresholdDeg,

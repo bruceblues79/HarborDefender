@@ -36,6 +36,7 @@ import {
   EndlessMode,
   GameOver,
   GamePaused,
+  GameRng,
   GunCycle,
   Health,
   HitCore,
@@ -61,6 +62,14 @@ import {
 import type { LevelSpec } from './level-config.js';
 import { LevelWaveSystem } from './level-wave-system.js';
 import { resolveAttacker } from './damage-attribution.js';
+import {
+  getGameplaySeed,
+  getGameplaySeedVersion,
+  isGameplaySeedPinned,
+  previewGameStream,
+  randomizeGameplaySeed,
+  setGameplaySeed,
+} from './game-rng.js';
 
 const DEFAULT_DT = 1 / 60;
 
@@ -282,6 +291,9 @@ export class DevFixture {
   private readonly gunsQuery: { entities: Set<Entity> };
   private readonly lasersQuery: { entities: Set<Entity> };
   private readonly shellPoolQuery: { entities: Set<Entity> };
+  private readonly cannonsQuery: { entities: Set<Entity> };
+  /** Reusable sort buffer for defender state diffing (stable order). */
+  private readonly defenderScratch: DefenderSnap[] = [];
 
   private readonly coreNodes = new Map<number, Vector3>();
   private readonly scratch = new Vector3();
@@ -334,6 +346,9 @@ export class DevFixture {
     this.shellPoolQuery = world.queryManager.registerQuery({
       required: [ShellTag],
     });
+    this.cannonsQuery = world.queryManager.registerQuery({
+      required: [CannonFire],
+    });
   }
 
   // ---------------------------------------------------------------- boot / control
@@ -370,7 +385,14 @@ export class DevFixture {
     return this.frozen;
   }
 
-  /** Deterministic RNG for the simulation (save/restore Math.random). */
+  /**
+   * Deterministic RNG for the simulation. Two independent layers:
+   * - gameplay: `setGameplaySeed` pins the root of the per-entity GameRng
+   *   streams (`src/game-rng.ts`); every stream re-derives lazily.
+   * - presentation/legacy: `Math.random` is replaced with a seeded generator
+   *   too, so any remaining dev-time global draw is still reproducible (it
+   *   can no longer influence gameplay).
+   */
   seed(seed: number): void {
     if (!this.seeded) {
       this.originalRandom = Math.random;
@@ -378,11 +400,55 @@ export class DevFixture {
     }
     this.seedValue = seed >>> 0;
     Math.random = mulberry32(this.seedValue);
+    setGameplaySeed(this.seedValue);
   }
 
   unseed(): void {
     if (this.originalRandom) Math.random = this.originalRandom;
     this.seeded = false;
+    randomizeGameplaySeed();
+  }
+
+  /**
+   * Read-only probe of an entity's gameplay RNG stream: the derived first
+   * `count` values for its (index, generation) plus its stored state. Never
+   * advances or writes the stream.
+   */
+  gameRngState(entityIndex: number, count = 4): Record<string, unknown> | null {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity) return null;
+    const has = entity.hasComponent(GameRng);
+    return {
+      index: entity.index,
+      generation: entity.generation,
+      rootSeed: getGameplaySeed(),
+      rootSeedVersion: getGameplaySeedVersion(),
+      pinned: isGameplaySeedPinned(),
+      hasGameRng: has,
+      state: has ? Number(entity.getValue(GameRng, 'state')) : null,
+      stateVersion: has
+        ? Number(entity.getValue(GameRng, 'seedVersion'))
+        : null,
+      stream: previewGameStream(entity.index, entity.generation, count),
+    };
+  }
+
+  /** Raw query iteration orders (dev diagnostic for order-independence tests). */
+  queryOrder(): Record<string, number[]> {
+    const of = (source: { entities: Set<Entity> }): number[] => {
+      const out: number[] = [];
+      for (const entity of source.entities) out.push(entity.index);
+      return out;
+    };
+    return {
+      cannons: of(this.cannonsQuery),
+      cores: of(this.coresQuery),
+      shells: of(this.shellsQuery),
+      units: of(this.unitsQuery),
+      guns: of(this.gunsQuery),
+      lasers: of(this.lasersQuery),
+      shellPool: of(this.shellPoolQuery),
+    };
   }
 
   private waveSystem(): LevelWaveSystem {
@@ -1374,8 +1440,15 @@ export class DevFixture {
     }
 
     // Defender fire-control state sequence: only on change (health, destroyed,
-    // aim, and the future FireControl component if present).
+    // aim, and the future FireControl component if present). Iterated in
+    // entity.index order so the emitted sequence does not depend on query
+    // order (same-frame changes must be recorded deterministically).
+    this.defenderScratch.length = 0;
     for (const defender of after.defenders.values()) {
+      this.defenderScratch.push(defender);
+    }
+    this.defenderScratch.sort((a, b) => a.index - b.index);
+    for (const defender of this.defenderScratch) {
       const state: Record<string, unknown> = {
         unitType: defender.unitType,
         health: defender.health === null ? null : round(defender.health),
@@ -1662,6 +1735,9 @@ export function installDevFixture(world: World): void {
     getState: () => fixture.getState(),
     getAttributionState: () => fixture.getAttributionState(),
     getShellPoolState: () => fixture.getShellPoolState(),
+    gameRngState: (index: number, count?: number) =>
+      fixture.gameRngState(index, count),
+    queryOrder: () => fixture.queryOrder(),
     getReport: () => fixture.getReport(),
     directorState: () => fixture.directorState(),
   };

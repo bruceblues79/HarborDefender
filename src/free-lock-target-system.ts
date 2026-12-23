@@ -15,6 +15,8 @@ import {
   LevelDirector,
   LockTarget,
 } from './components.js';
+import { byEntityIndex, collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 
 /**
  * Free random targeting (自由索敌) for every gun entity that carries a
@@ -35,10 +37,16 @@ export class FreeLockTargetSystem extends createSystem({
   directors: { required: [LevelDirector] },
 }) {
   private readonly corePos = new Vector3();
+  /** Stable-order buffers (see entity-order.ts). */
+  private readonly sortedGuns: Entity[] = [];
+  private readonly sortedCores: Entity[] = [];
 
   update(): void {
     if (this.paused() || this.over() || !this.gameRunning()) return;
-    for (const gun of this.queries.guns.entities) {
+    for (const gun of collectSortedEntities(
+      this.queries.guns.entities,
+      this.sortedGuns,
+    )) {
       const locked = Number(gun.getValue(LockTarget, 'targetCoreIndex'));
       if (locked !== -1 && this.isLiveDefender(locked)) continue;
       this.rollTarget(gun);
@@ -56,33 +64,29 @@ export class FreeLockTargetSystem extends createSystem({
 
   /**
    * Roll one uniform-random live defender core and snapshot its hit_core
-   * world position into the gun's slot. Two passes over the query (count,
-   * then pick) keep the roll allocation-free.
+   * world position into the gun's slot. Candidate cores are collected in
+   * entity.index order so the pick is independent of query iteration order.
    */
   private rollTarget(gun: Entity): void {
-    let defenderCount = 0;
+    const candidates = this.sortedCores;
+    candidates.length = 0;
     for (const core of this.queries.cores.entities) {
-      if (core.getValue(HitCore, 'faction') === 'defender') defenderCount += 1;
+      if (core.getValue(HitCore, 'faction') === 'defender') candidates.push(core);
     }
+    candidates.sort(byEntityIndex);
+    const defenderCount = candidates.length;
     if (defenderCount === 0) return;
-    let pick = Math.floor(Math.random() * defenderCount);
-    for (const core of this.queries.cores.entities) {
-      if (core.getValue(HitCore, 'faction') !== 'defender') continue;
-      if (pick > 0) {
-        pick -= 1;
-        continue;
-      }
-      const node = core.object3D?.getObjectByName(
-        String(core.getValue(HitCore, 'nodeName')),
-      );
-      if (!node) return;
-      node.getWorldPosition(this.corePos);
-      gun.setValue(LockTarget, 'targetCoreIndex', core.index);
-      gun.setValue(LockTarget, 'targetX', this.corePos.x);
-      gun.setValue(LockTarget, 'targetY', this.corePos.y);
-      gun.setValue(LockTarget, 'targetZ', this.corePos.z);
-      return;
-    }
+    const pick = Math.floor(nextGameRandom(gun) * defenderCount);
+    const core = candidates[pick];
+    const node = core.object3D?.getObjectByName(
+      String(core.getValue(HitCore, 'nodeName')),
+    );
+    if (!node) return;
+    node.getWorldPosition(this.corePos);
+    gun.setValue(LockTarget, 'targetCoreIndex', core.index);
+    gun.setValue(LockTarget, 'targetX', this.corePos.x);
+    gun.setValue(LockTarget, 'targetY', this.corePos.y);
+    gun.setValue(LockTarget, 'targetZ', this.corePos.z);
   }
 
   /** True once the START hand-off has moved the director past waiting-start. */

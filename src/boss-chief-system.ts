@@ -20,6 +20,7 @@ import {
   DamageAttribution,
   GameOver,
   GamePaused,
+  GameRng,
   Health,
   HitCore,
   IslewrathChief,
@@ -155,6 +156,8 @@ export class BossChiefSystem extends createSystem({
     this.prepareFadeMaterials(head);
 
     const entity = this.world.createTransformEntity(head, boss);
+    // Entity-owned gameplay RNG stream (death-light victim / sweep direction).
+    entity.addComponent(GameRng);
     entity.addComponent(IslewrathChief);
     entity.addComponent(Health, {
       current: BOSS_CHIEF.health,

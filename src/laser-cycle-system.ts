@@ -20,6 +20,8 @@ import {
 } from './components.js';
 import { BOSS, COMBAT } from './level-config.js';
 import { stampDamageAttribution } from './damage-attribution.js';
+import { collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 
 const DEG2RAD = Math.PI / 180;
 /** Wait while the targeting system has not handed this cannon a target (s). */
@@ -77,12 +79,18 @@ export class LaserCycleSystem extends createSystem({
   private readonly corePos = new Vector3();
   private readonly toCore = new Vector3();
   private readonly closest = new Vector3();
+  /** Stable-order buffers (see entity-order.ts). */
+  private readonly sortedLasers: Entity[] = [];
+  private readonly sortedCores: Entity[] = [];
 
   update(delta: number): void {
     // Shared three gates; the per-cannon berth gate is component data.
     if (this.paused() || this.over() || !this.gameRunning()) return;
 
-    for (const laser of this.queries.lasers.entities) {
+    for (const laser of collectSortedEntities(
+      this.queries.lasers.entities,
+      this.sortedLasers,
+    )) {
       if (
         Number(laser.getValue(LaserCycle, 'requireStopped')) &&
         !this.carrierStopped(laser)
@@ -159,7 +167,7 @@ export class LaserCycleSystem extends createSystem({
         laser.setValue(LockTarget, 'targetCoreIndex', -1);
         timer =
           Number(laser.getValue(LaserCycle, 'cooldownSec')) +
-          this.rollJitter();
+          this.rollJitter(laser);
       }
       laser.setValue(LaserCycle, 'timer', timer);
     }
@@ -308,7 +316,10 @@ export class LaserCycleSystem extends createSystem({
     const beamLength = Number(laser.getValue(LaserCycle, 'length'));
     const lockedIndex = Number(laser.getValue(LaserCycle, 'lockedCoreIndex'));
     if (beamLength <= 0) return;
-    for (const core of this.queries.cores.entities) {
+    for (const core of collectSortedEntities(
+      this.queries.cores.entities,
+      this.sortedCores,
+    )) {
       if (core.getValue(HitCore, 'faction') !== 'defender') continue;
       if (core.index !== lockedIndex) {
         core.object3D?.getWorldPosition(this.corePos);
@@ -339,10 +350,10 @@ export class LaserCycleSystem extends createSystem({
   }
 
   /** Shared per-emission jitter (one truth for every gun in the game). */
-  private rollJitter(): number {
+  private rollJitter(laser: Entity): number {
     return (
       COMBAT.fireJitterMin +
-      Math.random() * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
+      nextGameRandom(laser) * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
     );
   }
 

@@ -17,6 +17,7 @@ import {
   Wallet,
 } from './components.js';
 import { ECONOMY } from './level-config.js';
+import { collectSortedEntities } from './entity-order.js';
 
 /**
  * Repair drain — the only per-frame writer of the wallet. Every entity
@@ -35,6 +36,8 @@ export class RepairSystem extends createSystem({
   directors: { required: [LevelDirector] },
 }) {
   private walletEntity: Entity | null = null;
+  /** Stable-order buffer (see entity-order.ts): who drains first must not hinge on query order. */
+  private readonly sortedRepairing: Entity[] = [];
 
   init(): void {
     // The wallet rides the director; resolve it lazily each frame until it
@@ -62,7 +65,10 @@ export class RepairSystem extends createSystem({
     const wallet = this.walletEntity;
     let money = wallet.getValue(Wallet, 'money') as number;
 
-    for (const entity of this.queries.repairing.entities) {
+    for (const entity of collectSortedEntities(
+      this.queries.repairing.entities,
+      this.sortedRepairing,
+    )) {
       if (entity.hasComponent(Destroyed)) {
         entity.removeComponent(Repairing);
         continue;

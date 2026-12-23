@@ -190,13 +190,13 @@
       }
     ],
     "laserFire": {
-      "step": 222,
+      "step": 232,
       "attackerIndex": 160,
       "attackerUnitType": "islewrath-turret",
       "shellIndex": null
     },
     "attribution": {
-      "coreIndex": 149,
+      "coreIndex": 145,
       "coreGeneration": 0,
       "coreUnitType": "cannon",
       "coreFaction": "defender",
@@ -204,7 +204,7 @@
       "coreDestroyed": false,
       "attackerIndex": 160,
       "attackerGeneration": 0,
-      "serial": 1,
+      "serial": 3,
       "source": "laser",
       "resolved": {
         "index": 160,
@@ -218,10 +218,10 @@
         "unitType": "islewrath-turret"
       }
     },
-    "capturedAtStep": 222,
+    "capturedAtStep": 232,
     "damageEvent": {
-      "step": 222,
-      "victimIndex": 149,
+      "step": 232,
+      "victimIndex": 145,
       "victimHealthAfter": 52,
       "damage": 48
     }
@@ -235,8 +235,8 @@
     "victim": 147,
     "death": {
       "type": "death",
-      "step": 236,
-      "time": 3.9333,
+      "step": 227,
+      "time": 3.7833,
       "order": 5,
       "entityIndex": 147,
       "generation": 0,
@@ -296,8 +296,8 @@
       },
       {
         "type": "death",
-        "step": 236,
-        "time": 3.9333,
+        "step": 227,
+        "time": 3.7833,
         "order": 5,
         "entityIndex": 147,
         "generation": 0,
@@ -310,7 +310,7 @@
     "damageEvents": [
       {
         "type": "damage",
-        "step": 236,
+        "step": 227,
         "damage": 30,
         "victimHealthAfter": 0
       }
@@ -357,20 +357,20 @@
     "ok": true,
     "chief": {
       "index": 160,
-      "generation": 3
+      "generation": 4
     },
     "lightning": {
       "frame": 104,
       "stepFrame": 104,
       "coreIndex": 149,
       "damage": 60,
-      "serial": 2,
+      "serial": 1,
       "source": "death-light",
       "attackerIndex": 160,
-      "attackerGeneration": 3,
+      "attackerGeneration": 4,
       "resolved": {
         "index": 160,
-        "generation": 3,
+        "generation": 4,
         "unitType": "islewrath-chief"
       }
     },
@@ -379,13 +379,13 @@
       "stepFrame": 695,
       "coreIndex": 145,
       "damage": 40,
-      "serial": 4,
+      "serial": 5,
       "source": "death-light",
       "attackerIndex": 160,
-      "attackerGeneration": 3,
+      "attackerGeneration": 4,
       "resolved": {
         "index": 160,
-        "generation": 3,
+        "generation": 4,
         "unitType": "islewrath-chief"
       }
     },
@@ -395,28 +395,28 @@
         "stepFrame": 104,
         "coreIndex": 149,
         "damage": 60,
-        "serial": 2,
+        "serial": 1,
         "source": "death-light",
         "attackerIndex": 160,
-        "attackerGeneration": 3,
+        "attackerGeneration": 4,
         "resolved": {
           "index": 160,
-          "generation": 3,
+          "generation": 4,
           "unitType": "islewrath-chief"
         }
       },
       {
         "frame": 285,
         "stepFrame": 285,
-        "coreIndex": 149,
+        "coreIndex": 147,
         "damage": 60,
-        "serial": 3,
+        "serial": 2,
         "source": "death-light",
         "attackerIndex": 160,
-        "attackerGeneration": 3,
+        "attackerGeneration": 4,
         "resolved": {
           "index": 160,
-          "generation": 3,
+          "generation": 4,
           "unitType": "islewrath-chief"
         }
       },
@@ -425,13 +425,13 @@
         "stepFrame": 466,
         "coreIndex": 145,
         "damage": 60,
-        "serial": 3,
+        "serial": 4,
         "source": "death-light",
         "attackerIndex": 160,
-        "attackerGeneration": 3,
+        "attackerGeneration": 4,
         "resolved": {
           "index": 160,
-          "generation": 3,
+          "generation": 4,
           "unitType": "islewrath-chief"
         }
       },
@@ -440,13 +440,13 @@
         "stepFrame": 695,
         "coreIndex": 145,
         "damage": 40,
-        "serial": 4,
+        "serial": 5,
         "source": "death-light",
         "attackerIndex": 160,
-        "attackerGeneration": 3,
+        "attackerGeneration": 4,
         "resolved": {
           "index": 160,
-          "generation": 3,
+          "generation": 4,
           "unitType": "islewrath-chief"
         }
       }
@@ -455,16 +455,16 @@
   "deathLightKill": {
     "ok": true,
     "chief": {
-      "index": 156,
-      "generation": 4
+      "index": 160,
+      "generation": 6
     },
-    "victim": 147,
+    "victim": 149,
     "death": {
       "type": "death",
       "step": 104,
       "time": 1.7333,
       "order": 6,
-      "entityIndex": 147,
+      "entityIndex": 149,
       "generation": 0,
       "unitType": "cannon",
       "faction": "defender",
@@ -490,7 +490,7 @@
         "time": 0.0167,
         "order": 2,
         "entityIndex": 157,
-        "generation": 5,
+        "generation": 8,
         "unitType": "islewrath-turret",
         "faction": "attacker",
         "healthBefore": 0,
@@ -502,7 +502,7 @@
         "time": 0.0167,
         "order": 3,
         "entityIndex": 158,
-        "generation": 12,
+        "generation": 11,
         "unitType": "islewrath-turret",
         "faction": "attacker",
         "healthBefore": 0,
@@ -514,7 +514,7 @@
         "time": 0.0167,
         "order": 4,
         "entityIndex": 159,
-        "generation": 9,
+        "generation": 7,
         "unitType": "islewrath-turret",
         "faction": "attacker",
         "healthBefore": 0,
@@ -526,7 +526,7 @@
         "time": 0.0167,
         "order": 5,
         "entityIndex": 160,
-        "generation": 4,
+        "generation": 5,
         "unitType": "islewrath-turret",
         "faction": "attacker",
         "healthBefore": 0,
@@ -537,7 +537,7 @@
         "step": 104,
         "time": 1.7333,
         "order": 6,
-        "entityIndex": 147,
+        "entityIndex": 149,
         "generation": 0,
         "unitType": "cannon",
         "faction": "defender",
@@ -554,37 +554,37 @@
       }
     ],
     "attributionAfterKill": {
-      "coreIndex": 147,
+      "coreIndex": 149,
       "coreGeneration": 0,
       "coreUnitType": "cannon",
       "coreFaction": "defender",
       "coreHealth": 0,
       "coreDestroyed": true,
-      "attackerIndex": 156,
-      "attackerGeneration": 4,
+      "attackerIndex": 160,
+      "attackerGeneration": 6,
       "serial": 2,
       "source": "death-light",
       "resolved": {
-        "index": 156,
-        "generation": 4,
+        "index": 160,
+        "generation": 6,
         "unitType": "islewrath-chief"
       },
       "indexOccupant": {
-        "index": 156,
-        "generation": 4,
+        "index": 160,
+        "generation": 6,
         "active": true,
         "unitType": "islewrath-chief"
       }
     },
     "finalVictim": {
-      "index": 147,
+      "index": 149,
       "generation": 0,
       "unitType": "cannon",
       "faction": "defender",
       "health": 0,
       "destroyed": true,
       "corePosition": [
-        0,
+        0.75,
         0.9418,
         -1.31
       ]
@@ -619,7 +619,7 @@
       "coreDestroyed": false,
       "attackerIndex": 155,
       "attackerGeneration": 6,
-      "serial": 5,
+      "serial": 6,
       "source": "shell",
       "resolved": {
         "index": 155,
@@ -642,7 +642,7 @@
       "coreDestroyed": false,
       "attackerIndex": 155,
       "attackerGeneration": 6,
-      "serial": 5,
+      "serial": 6,
       "source": "shell",
       "resolved": null,
       "indexOccupant": {
@@ -667,7 +667,7 @@
       "indexReused": true
     },
     "shellAtLaunch": {
-      "index": 42,
+      "index": 17,
       "generation": 0,
       "airborne": true,
       "faction": "attacker",
@@ -678,7 +678,7 @@
     "hit": {
       "step": 39,
       "attackerIndex": 155,
-      "shellIndex": 42
+      "shellIndex": 17
     },
     "attributionAfterHit": {
       "coreIndex": 145,
@@ -689,7 +689,7 @@
       "coreDestroyed": false,
       "attackerIndex": 155,
       "attackerGeneration": 8,
-      "serial": 6,
+      "serial": 7,
       "source": "shell",
       "resolved": null,
       "indexOccupant": {
@@ -707,7 +707,7 @@
       "generation": 10
     },
     "firstShell": {
-      "index": 43,
+      "index": 17,
       "generation": 0,
       "airborne": true,
       "faction": "attacker",
@@ -716,7 +716,7 @@
       "shooterGeneration": 10
     },
     "recycledSlot": {
-      "index": 43,
+      "index": 17,
       "generation": 0,
       "airborne": false,
       "hasShellFaction": false,
@@ -727,22 +727,22 @@
       "visible": false
     },
     "sameSlotReused": true,
-    "refireCycle": 44,
+    "refireCycle": 1,
     "refired": {
-      "cycle": 44,
+      "cycle": 1,
       "shell": {
-        "index": 43,
+        "index": 17,
         "generation": 0,
         "airborne": true,
         "faction": "attacker",
         "unitType": "pirate-ship",
-        "shooterIndex": 158,
-        "shooterGeneration": 17
+        "shooterIndex": 155,
+        "shooterGeneration": 11
       },
       "shooterRole": {
         "exists": true,
-        "index": 158,
-        "generation": 17,
+        "index": 155,
+        "generation": 11,
         "active": true,
         "unitType": "pirate-ship",
         "faction": "attacker",
@@ -757,14 +757,14 @@
       "differsFromFirstPair": true,
       "resolvedGenerationMatches": true,
       "poolSlot": {
-        "index": 43,
+        "index": 17,
         "generation": 0,
         "airborne": true,
         "hasShellFaction": true,
         "faction": "attacker",
         "unitType": "pirate-ship",
-        "shooterIndex": 158,
-        "shooterGeneration": 17,
+        "shooterIndex": 155,
+        "shooterGeneration": 11,
         "visible": true
       }
     }

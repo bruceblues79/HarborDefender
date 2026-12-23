@@ -18,6 +18,8 @@ import {
 } from './components.js';
 import { DEFENSE_SLOTS, ENDLESS, ECONOMY, endlessLevel } from './level-config.js';
 import type { WaveSpec } from './level-config.js';
+import { collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 
 /** Purchase pool: unitType -> budget cost, as entries for random picks. */
 const POOL: [string, number][] = Object.entries(ENDLESS.cost);
@@ -55,6 +57,9 @@ export class EndlessPlannerSystem extends createSystem({
     );
   }
 
+  /** Stable-order buffer for the capacity sum (see entity-order.ts). */
+  private readonly sortedCores: Entity[] = [];
+
   /** Consume the command: append the next wave to the endless list. */
   private planNextWave(director: Entity): void {
     // Wave numbers are 1-based: the seed wave (index 0) is wave 1.
@@ -70,7 +75,7 @@ export class EndlessPlannerSystem extends createSystem({
     // Boss cadence: every `bossEvery` waves IS a boss wave — fixed考试，不乘任何系数.
     if (waveNumber % ENDLESS.bossEvery === 0) {
       const boss =
-        ENDLESS.bossPool[Math.floor(Math.random() * ENDLESS.bossPool.length)];
+        ENDLESS.bossPool[Math.floor(nextGameRandom(director) * ENDLESS.bossPool.length)];
       return { units: [boss] };
     }
 
@@ -100,7 +105,7 @@ export class EndlessPlannerSystem extends createSystem({
       const affordable = POOL.filter(([, cost]) => cost <= budget);
       if (affordable.length === 0) break;
       const [type, cost] =
-        affordable[Math.floor(Math.random() * affordable.length)];
+        affordable[Math.floor(nextGameRandom(director) * affordable.length)];
       units.push(type);
       budget -= cost;
     }
@@ -120,7 +125,10 @@ export class EndlessPlannerSystem extends createSystem({
     let cannonMaxSum = 0;
     let cannonCount = 0;
 
-    for (const core of this.queries.cores.entities) {
+    for (const core of collectSortedEntities(
+      this.queries.cores.entities,
+      this.sortedCores,
+    )) {
       if (core.getValue(HitCore, 'faction') !== 'defender') continue;
       if (core.hasComponent(Destroyed)) continue;
 

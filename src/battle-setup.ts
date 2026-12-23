@@ -34,6 +34,7 @@ import {
   DamageAttribution,
   DefensePad,
   Destroyed,
+  GameRng,
   Health,
   HitCore,
   OceanTag,
@@ -189,6 +190,9 @@ function mountDefenseUnit(
     }
   });
   const unitEntity = world.createTransformEntity(unit);
+  // Entity-owned gameplay RNG stream (cooldown jitter), added before the
+  // fire components so their qualify handlers can draw from it.
+  unitEntity.addComponent(GameRng);
   // RayInteractable makes the unit pressable (mouse / touch / XR ray);
   // CannonAim hands it to the shared aim system, with per-entity yaw and
   // pitch limits so each mount's traverse/elevation envelope rides the same

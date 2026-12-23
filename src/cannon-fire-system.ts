@@ -29,6 +29,8 @@ import {
   StoneTag,
 } from './components.js';
 import { COMBAT } from './level-config.js';
+import { collectSortedEntities } from './entity-order.js';
+import { nextGameRandom } from './game-rng.js';
 import { spawnMuzzleFlash } from './muzzle-flash-system.js';
 
 /**
@@ -62,6 +64,9 @@ export class CannonFireSystem extends createSystem({
   private readonly claimed = new Set<number>();
   /** Snapshot buffer for bulk recall; allocated once, reused per call. */
   private readonly retiring: Entity[] = [];
+  /** Stable-order buffers (see entity-order.ts): cannons and free shells. */
+  private readonly sortedCannons: Entity[] = [];
+  private readonly sortedShells: Entity[] = [];
   private readonly muzzlePos = new Vector3();
   private readonly muzzleDir = new Vector3();
 
@@ -109,7 +114,10 @@ export class CannonFireSystem extends createSystem({
     // any cooldown value; GameOver holds it for good after the outcome.
     if (this.paused() || this.over() || !this.gameRunning()) return;
     this.claimed.clear();
-    for (const entity of this.queries.cannons.entities) {
+    for (const entity of collectSortedEntities(
+      this.queries.cannons.entities,
+      this.sortedCannons,
+    )) {
       let cooldown = Number(entity.getValue(CannonFire, 'cooldown')) - delta;
       if (cooldown <= 0) {
         // Pool empty: retry shortly instead of banking negative time, which
@@ -125,7 +133,7 @@ export class CannonFireSystem extends createSystem({
     return (
       Number(cannon.getValue(CannonFire, 'interval')) +
       COMBAT.fireJitterMin +
-      Math.random() * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
+      nextGameRandom(cannon) * (COMBAT.fireJitterMax - COMBAT.fireJitterMin)
     );
   }
 
@@ -181,7 +189,10 @@ export class CannonFireSystem extends createSystem({
    * claiming the same shell on this frame, since queries refresh next frame.
    */
   private firstFreeShell(): Entity | undefined {
-    for (const shell of this.queries.freeShells.entities) {
+    for (const shell of collectSortedEntities(
+      this.queries.freeShells.entities,
+      this.sortedShells,
+    )) {
       if (this.claimed.has(shell.index)) continue;
       if (shell.hasComponent(BallisticFlight)) continue;
       this.claimed.add(shell.index);

@@ -1,0 +1,409 @@
+{
+  "schema": "harbor-defender/s1r-checks@1",
+  "generatedBy": "plan/baseline/run-s1r-checks.mjs",
+  "allOk": true,
+  "checks": [
+    {
+      "name": "S1R-7 index reuse does not inherit the dead stream",
+      "ok": true,
+      "detail": {
+        "firstIndex": 156,
+        "firstRole": {
+          "exists": true,
+          "index": 156,
+          "generation": 4,
+          "active": true,
+          "unitType": "pirate-ship",
+          "faction": "attacker",
+          "hasHitCore": true,
+          "hasHealth": true,
+          "hasGunCycle": false,
+          "hasLaserCycle": false,
+          "hasPirateCannon": true,
+          "hasDamageAttribution": true
+        },
+        "firstRng": {
+          "index": 156,
+          "generation": 4,
+          "rootSeed": 20261230,
+          "rootSeedVersion": 3,
+          "pinned": true,
+          "hasGameRng": true,
+          "state": 2094899647,
+          "stateVersion": 3,
+          "stream": [
+            0.6820497079752386,
+            0.01367598120123148,
+            0.9106111682485789,
+            0.5493758656084538
+          ]
+        },
+        "afterKill": {
+          "exists": false,
+          "index": 156,
+          "generation": null,
+          "active": false,
+          "unitType": null,
+          "faction": null,
+          "hasHitCore": false,
+          "hasHealth": false,
+          "hasGunCycle": false,
+          "hasLaserCycle": false,
+          "hasPirateCannon": false,
+          "hasDamageAttribution": false
+        },
+        "secondIndex": 156,
+        "secondRole": {
+          "exists": true,
+          "index": 156,
+          "generation": 5,
+          "active": true,
+          "unitType": "pirate-ship",
+          "faction": "attacker",
+          "hasHitCore": true,
+          "hasHealth": true,
+          "hasGunCycle": false,
+          "hasLaserCycle": false,
+          "hasPirateCannon": true,
+          "hasDamageAttribution": true
+        },
+        "secondRng": {
+          "index": 156,
+          "generation": 5,
+          "rootSeed": 20261230,
+          "rootSeedVersion": 3,
+          "pinned": true,
+          "hasGameRng": true,
+          "state": 1917115345,
+          "stateVersion": 3,
+          "stream": [
+            0.733944611158222,
+            0.030111693777143955,
+            0.07617359701544046,
+            0.4633362458553165
+          ]
+        },
+        "secondRngAgain": {
+          "index": 156,
+          "generation": 5,
+          "rootSeed": 20261230,
+          "rootSeedVersion": 3,
+          "pinned": true,
+          "hasGameRng": true,
+          "state": 1917115345,
+          "stateVersion": 3,
+          "stream": [
+            0.733944611158222,
+            0.030111693777143955,
+            0.07617359701544046,
+            0.4633362458553165
+          ]
+        },
+        "sameIndex": true,
+        "generationIncremented": true,
+        "firstValueDiffers": true,
+        "streamsDiffer": true,
+        "previewPure": true
+      }
+    },
+    {
+      "name": "S1R-2 entities draw from their own GameRng stream (seedVersion stamped)",
+      "ok": true,
+      "detail": [
+        {
+          "index": 145,
+          "rng": {
+            "index": 145,
+            "generation": 0,
+            "rootSeed": 20261229,
+            "rootSeedVersion": 2,
+            "pinned": true,
+            "hasGameRng": true,
+            "state": -1752768834,
+            "stateVersion": 2,
+            "stream": [
+              0.29307263204827905,
+              0.7138257608748972,
+              0.5344166937284172
+            ]
+          }
+        },
+        {
+          "index": 147,
+          "rng": {
+            "index": 147,
+            "generation": 0,
+            "rootSeed": 20261229,
+            "rootSeedVersion": 2,
+            "pinned": true,
+            "hasGameRng": true,
+            "state": 757054552,
+            "stateVersion": 2,
+            "stream": [
+              0.1415776361245662,
+              0.8065261961892247,
+              0.11562636937014759
+            ]
+          }
+        },
+        {
+          "index": 149,
+          "rng": {
+            "index": 149,
+            "generation": 0,
+            "rootSeed": 20261229,
+            "rootSeedVersion": 2,
+            "pinned": true,
+            "hasGameRng": true,
+            "state": -1496411918,
+            "stateVersion": 2,
+            "stream": [
+              0.3111996529623866,
+              0.2515514821279794,
+              0.2429475700482726
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "orderSnapshot": {
+    "cannons": [
+      145,
+      147,
+      149
+    ],
+    "cores": [
+      145,
+      147,
+      149,
+      156
+    ],
+    "shells": [
+      17,
+      18
+    ],
+    "units": [
+      156
+    ],
+    "guns": [],
+    "lasers": [],
+    "shellPool": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ]
+  },
+  "reuse": {
+    "firstIndex": 156,
+    "firstRole": {
+      "exists": true,
+      "index": 156,
+      "generation": 4,
+      "active": true,
+      "unitType": "pirate-ship",
+      "faction": "attacker",
+      "hasHitCore": true,
+      "hasHealth": true,
+      "hasGunCycle": false,
+      "hasLaserCycle": false,
+      "hasPirateCannon": true,
+      "hasDamageAttribution": true
+    },
+    "firstRng": {
+      "index": 156,
+      "generation": 4,
+      "rootSeed": 20261230,
+      "rootSeedVersion": 3,
+      "pinned": true,
+      "hasGameRng": true,
+      "state": 2094899647,
+      "stateVersion": 3,
+      "stream": [
+        0.6820497079752386,
+        0.01367598120123148,
+        0.9106111682485789,
+        0.5493758656084538
+      ]
+    },
+    "afterKill": {
+      "exists": false,
+      "index": 156,
+      "generation": null,
+      "active": false,
+      "unitType": null,
+      "faction": null,
+      "hasHitCore": false,
+      "hasHealth": false,
+      "hasGunCycle": false,
+      "hasLaserCycle": false,
+      "hasPirateCannon": false,
+      "hasDamageAttribution": false
+    },
+    "secondIndex": 156,
+    "secondRole": {
+      "exists": true,
+      "index": 156,
+      "generation": 5,
+      "active": true,
+      "unitType": "pirate-ship",
+      "faction": "attacker",
+      "hasHitCore": true,
+      "hasHealth": true,
+      "hasGunCycle": false,
+      "hasLaserCycle": false,
+      "hasPirateCannon": true,
+      "hasDamageAttribution": true
+    },
+    "secondRng": {
+      "index": 156,
+      "generation": 5,
+      "rootSeed": 20261230,
+      "rootSeedVersion": 3,
+      "pinned": true,
+      "hasGameRng": true,
+      "state": 1917115345,
+      "stateVersion": 3,
+      "stream": [
+        0.733944611158222,
+        0.030111693777143955,
+        0.07617359701544046,
+        0.4633362458553165
+      ]
+    },
+    "secondRngAgain": {
+      "index": 156,
+      "generation": 5,
+      "rootSeed": 20261230,
+      "rootSeedVersion": 3,
+      "pinned": true,
+      "hasGameRng": true,
+      "state": 1917115345,
+      "stateVersion": 3,
+      "stream": [
+        0.733944611158222,
+        0.030111693777143955,
+        0.07617359701544046,
+        0.4633362458553165
+      ]
+    },
+    "sameIndex": true,
+    "generationIncremented": true,
+    "firstValueDiffers": true,
+    "streamsDiffer": true,
+    "previewPure": true
+  },
+  "defendersAfterFire": [
+    {
+      "index": 145,
+      "rng": {
+        "index": 145,
+        "generation": 0,
+        "rootSeed": 20261229,
+        "rootSeedVersion": 2,
+        "pinned": true,
+        "hasGameRng": true,
+        "state": -1752768834,
+        "stateVersion": 2,
+        "stream": [
+          0.29307263204827905,
+          0.7138257608748972,
+          0.5344166937284172
+        ]
+      }
+    },
+    {
+      "index": 147,
+      "rng": {
+        "index": 147,
+        "generation": 0,
+        "rootSeed": 20261229,
+        "rootSeedVersion": 2,
+        "pinned": true,
+        "hasGameRng": true,
+        "state": 757054552,
+        "stateVersion": 2,
+        "stream": [
+          0.1415776361245662,
+          0.8065261961892247,
+          0.11562636937014759
+        ]
+      }
+    },
+    {
+      "index": 149,
+      "rng": {
+        "index": 149,
+        "generation": 0,
+        "rootSeed": 20261229,
+        "rootSeedVersion": 2,
+        "pinned": true,
+        "hasGameRng": true,
+        "state": -1496411918,
+        "stateVersion": 2,
+        "stream": [
+          0.3111996529623866,
+          0.2515514821279794,
+          0.2429475700482726
+        ]
+      }
+    }
+  ]
+}

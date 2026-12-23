@@ -50,7 +50,7 @@
 
 **为什么需要这一阶段**：计划 §6 的 V2/V3/V4/V9 都要构造特定场景，但项目里
 **零调试入口**——`beginLevel()` 硬编码 `setActiveLevelList(endlessList)`
-（`src/level-wave-system.ts:261`），全项目 grep
+（`src/level-wave-system.ts:270`），全项目 grep
 `debug|URLSearchParams|window.__|import.meta.env.DEV|cheat|testHook` 只命中
 `BASE_URL` 和 PROD serviceWorker。场景造不出来，后面每个阶段的验收都是"我觉得它对了"。
 
@@ -86,13 +86,13 @@
 `ShellFaction` 加 `shooterIndex: { type: 'Int32', default: -1 }`（`src/components.ts:315-337`）。
 三条伤害路径都补归因：炮弹 `src/shell-hit-system.ts` 算伤害处（三处开火点
 `cannon-fire-system.ts` / `gun-cycle-system.ts` / `pirate-fire-system.ts` 都要写）、
-激光 `src/laser-cycle-system.ts:329-337`、死光 `src/chief-death-light-system.ts:163-169, 311-317`。
+激光 `src/laser-cycle-system.ts:340-348`、死光 `src/chief-death-light-system.ts:169-175, 311-317`。
 
 红线：
-- **死亡唯一真相必须留在 `ShellHitSystem` 的死亡清扫**（`shell-hit-system.ts:291-297`）。
+- **死亡唯一真相必须留在 `ShellHitSystem` 的死亡清扫**（`shell-hit-system.ts:305-314`）。
   归因只加输入，不改写血与死亡的所有权。
 - 确认没有「只移除 `BallisticFlight` 而留着 `ShellFaction`」的池化回收路径
-  （现有移除点：`shell-hit-system.ts:254`、`cannon-fire-system.ts:231`）。
+  （现有移除点：`shell-hit-system.ts:268`、`cannon-fire-system.ts:242`）。
 - 攻击者 `dispose()` 后 entity index 是否被新实体复用，**必须实测**（V9）。
 
 验收：
@@ -113,8 +113,8 @@
 
 红线：
 - 锁定持有**活体实体引用**，不是位置快照——敌人会移动
-  （`src/ship-movement-system.ts:96-99`）。每帧对活体核心查询重新校验，
-  照 `pirate-fire-system.ts:120-129` / `free-lock-target-system.ts:41-45` 的既有做法。
+  （`src/ship-movement-system.ts:103-106`）。每帧对活体核心查询重新校验，
+  照 `pirate-fire-system.ts:130-139` / `free-lock-target-system.ts:46-53` 的既有做法。
 - 规则 3 的抢占是**无条件**的（这是 Boss 战唯一出口，D2）。
 - `CannonAimSystem` 每帧无条件把 `CannonAim` 写进 transform
   （`cannon-aim-system.ts:171-181`），自动跟踪也要写 `CannonAim`——
@@ -148,7 +148,7 @@ commit 3a — 瞄准层：`TrajectoryPreviewSystem` 的 `hot`（`trajectory-prev
 拖拽灵敏度要重调（`aimDegreesPerPixel: 0.4` 等是为"拧炮管算抛物线"标定的）。
 
 commit 3b — 命中层：守方壳携带锁定目标引用，命中判定绑定该目标
-（照激光先例 `laser-cycle-system.ts:311-338`）。壳飞行改真空解算
+（照激光先例 `laser-cycle-system.ts:319-349`）。壳飞行改真空解算
 （`drag: 0` + `solveIntercept`，水平速度复用 `COMBAT.pirateShellSpeed = 10`）。
 **必须打提前量**：Boss 炮塔有效半径 0.225 m < 飞行位移 0.300 m（§3.6）。
 目标飞行途中死亡：按 Q3 定案。顺路撞到的其他敌核是否结算：按 Q3 一并定案。
@@ -168,7 +168,7 @@ commit 3b — 命中层：守方壳携带锁定目标引用，命中判定绑定
 
 ### S4 — 平衡重标定（WP5）
 
-`DAMAGE_MATRIX`、敌方选目标（现在是均匀随机重掷，`free-lock-target-system.ts:62-86`）、
+`DAMAGE_MATRIX`、敌方选目标（现在是均匀随机重掷，`free-lock-target-system.ts:70-90`）、
 `ENDLESS` 压力曲线（`level-config.ts:440-446` + `EndlessPlannerSystem`）。
 火力模型整体变了（§3.5）——**这是重标定的输入，不是结论**。
 

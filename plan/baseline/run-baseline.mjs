@@ -10,6 +10,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { withFixture, WORKSPACE_ROOT } from '../fixture/harness.mjs';
+import { verifyDeterminism } from './self-check.mjs';
+
+const IS_CHILD = process.env.HD_BASELINE_CHILD === '1';
 
 const CONFIG = {
   seed: 20261223,
@@ -18,7 +21,9 @@ const CONFIG = {
   level: 'stock beginLevel() — endless seed wave [pirate-ship ×3], 3 cannons',
 };
 
-const OUT_DIR = path.join(WORKSPACE_ROOT, 'plan', 'baseline');
+const OUT_DIR = process.env.HD_BASELINE_DIR
+  ? path.resolve(process.env.HD_BASELINE_DIR)
+  : path.join(WORKSPACE_ROOT, 'plan', 'baseline');
 
 const result = await withFixture(async (page) => {
   return page.evaluate((cfg) => {
@@ -94,4 +99,11 @@ console.log(
   ),
 );
 console.log(`\nwritten: ${outFile}`);
+if (!IS_CHILD) {
+  verifyDeterminism({
+    scriptUrl: import.meta.url,
+    outDir: OUT_DIR,
+    fileNames: ['baseline.json'],
+  });
+}
 process.exit(0);

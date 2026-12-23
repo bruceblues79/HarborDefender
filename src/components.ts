@@ -361,6 +361,22 @@ export const DamageAttribution = createComponent('DamageAttribution', {
 });
 
 /**
+ * Per-entity gameplay RNG stream state (mulberry32, `src/game-rng.ts`).
+ * Randomness that affects combat lives in these entity-owned streams, never
+ * in the global `Math.random` stream shared with presentation. The state is
+ * derived from (gameplay root seed, entity.index, entity.generation); the
+ * seedVersion marker lets a re-seed re-derive every stream lazily on its next
+ * draw. The component is added at entity creation and disappears with the
+ * entity — no system-side registry to clean up.
+ */
+export const GameRng = createComponent('GameRng', {
+  /** mulberry32 state (uint32 stored in an Int32 field); lazy-seeded. */
+  state: { type: 'Int32', default: 0 },
+  /** Gameplay seed version this state was derived from; -1 = not seeded. */
+  seedVersion: { type: 'Int32', default: -1 },
+});
+
+/**
  * Pirate-ship cannon ability. A stopped ship picks one random defender
  * HitCore as its target, yaws onto it, and lobs guaranteed-hit shells on a
  * cooldown. PirateFireSystem is the only writer.
@@ -949,6 +965,7 @@ export default defineComponents([
   Destroyed,
   ShellFaction,
   DamageAttribution,
+  GameRng,
   PirateCannon,
   GameStarted,
   GamePaused,
