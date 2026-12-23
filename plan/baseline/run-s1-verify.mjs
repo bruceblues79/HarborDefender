@@ -699,6 +699,138 @@ const result = await withFixture(async (page) => {
     };
   }, DT);
 
+  // ------------------------------------------------- S1-6 first attacker survives later hits
+  // Rule 2 locks the **first** enemy that hit a cannon. A later hit (second
+  // shell, laser, death light) must not overwrite that slot — only the
+  // "most recent" slot moves.
+  out.firstAttacker = await page.evaluate((dt) => {
+    const f = window.__hdFixture;
+    const spec = {
+      name: 's1-first-attacker',
+      startMoney: 9999,
+      initialUnits: ['cannon', 'cannon', 'cannon'],
+      waves: [{ units: [] }],
+    };
+    f.reset();
+    f.seed(3011);
+    f.beginLevel(spec, { pauseDirector: true });
+    const cannon0 = f.getState().cores.find((c) => c.faction === 'defender').index;
+    const pirateA = f.spawnAt('pirate-ship', { x: 1.6, z: -8, holdFire: true });
+    const pirateB = f.spawnAt('pirate-ship', { x: -1.6, z: -8, holdFire: true });
+    const attrOf = () =>
+      f.getAttributionState().cores.find((c) => c.coreIndex === cannon0);
+    const hitsOn = () =>
+      f.getReport().events.filter(
+        (e) => e.type === 'hit' && e.victimIndex === cannon0,
+      ).length;
+    // Relative to whatever the slot holds at scene start, so this scenario
+    // stays independent of S1-7 (round reset). A dirty start is S1-7's job,
+    // so clear explicitly rather than depending on beginLevel to do it.
+    f.clearAllAttribution();
+    const startSerial = attrOf()?.serial ?? 0;
+
+    f.forceFire(pirateA, cannon0);
+    let afterA = null;
+    for (let i = 0; i < 300; i += 1) {
+      f.step(1, dt);
+      if (hitsOn() >= 1) {
+        afterA = attrOf();
+        break;
+      }
+    }
+
+    f.forceFire(pirateB, cannon0);
+    let afterB = null;
+    for (let i = 0; i < 300; i += 1) {
+      f.step(1, dt);
+      if (hitsOn() >= 2) {
+        afterB = attrOf();
+        break;
+      }
+    }
+
+    return {
+      ok:
+        Boolean(afterA) &&
+        Boolean(afterB) &&
+        afterA.firstAttackerIndex === pirateA &&
+        afterA.attackerIndex === pirateA &&
+        afterA.serial === startSerial + 1 &&
+        // The first-attacker slot must NOT move.
+        afterB.firstAttackerIndex === pirateA &&
+        afterB.firstAttackerGeneration === afterA.firstAttackerGeneration &&
+        afterB.firstSource === 'shell' &&
+        // The most-recent slot must have moved.
+        afterB.attackerIndex === pirateB &&
+        afterB.serial === startSerial + 2 &&
+        afterB.unattributed === 0 &&
+        afterB.firstResolved?.index === pirateA,
+      startSerial,
+      pirateA,
+      pirateB,
+      afterFirstHit: afterA,
+      afterSecondHit: afterB,
+    };
+  }, DT);
+
+  // ------------------------------------------------- S1-7 attribution resets across rounds
+  // Defender cannons persist across rounds, so their attribution must not:
+  // without the reset in `restoreCannons`, rule 2 could not tell "not hit
+  // yet this round" from "hit last round".
+  out.roundReset = await page.evaluate((dt) => {
+    const f = window.__hdFixture;
+    const spec = {
+      name: 's1-round-reset',
+      startMoney: 9999,
+      initialUnits: ['cannon', 'cannon', 'cannon'],
+      waves: [{ units: [] }],
+    };
+    f.reset();
+    f.seed(3012);
+    f.beginLevel(spec, { pauseDirector: true });
+    const cannon0 = f.getState().cores.find((c) => c.faction === 'defender').index;
+    const pirate = f.spawnAt('pirate-ship', { x: 1.6, z: -8, holdFire: true });
+    const attrOf = () =>
+      f.getAttributionState().cores.find((c) => c.coreIndex === cannon0);
+    const hitsOn = () =>
+      f.getReport().events.filter(
+        (e) => e.type === 'hit' && e.victimIndex === cannon0,
+      ).length;
+
+    f.forceFire(pirate, cannon0);
+    let before = null;
+    for (let i = 0; i < 300; i += 1) {
+      f.step(1, dt);
+      if (hitsOn() >= 1) {
+        before = attrOf();
+        break;
+      }
+    }
+
+    // Start the next round — same cannon entities persist.
+    f.beginLevel(spec, { pauseDirector: true });
+    const after = attrOf();
+
+    return {
+      ok:
+        Boolean(before) &&
+        before.serial >= 1 &&
+        before.firstAttackerIndex === pirate &&
+        Boolean(after) &&
+        after.serial === 0 &&
+        after.attackerIndex === -1 &&
+        after.attackerGeneration === -1 &&
+        after.firstAttackerIndex === -1 &&
+        after.firstAttackerGeneration === -1 &&
+        after.source === '' &&
+        after.firstSource === '' &&
+        after.unattributed === 0 &&
+        after.firstResolved === null,
+      beforeRestart: before,
+      afterRestart: after,
+    };
+  }, DT);
+
   return out;
 });
 
@@ -712,6 +844,8 @@ const checks = [
   ['S1-4 index reuse invalidates old attribution', result.indexReuse.ok],
   ['S1-4 in-flight shell keeps dead shooter generation', result.indexReuseInFlight.ok],
   ['S1-5 pooled shell has no stale shooter field', result.pooledShell.ok],
+  ['S1-6 first attacker survives a later hit', result.firstAttacker.ok],
+  ['S1-7 attribution resets across rounds', result.roundReset.ok],
 ];
 const allOk = checks.every(([, ok]) => ok);
 

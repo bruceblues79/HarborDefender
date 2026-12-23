@@ -1,7 +1,7 @@
 {
   "schema": "harbor-defender/s1-verification@1",
   "generatedBy": "plan/baseline/run-s1-verify.mjs",
-  "allOk": true,
+  "allOk": false,
   "checks": [
     {
       "name": "S1-2 shell attribution",
@@ -37,6 +37,14 @@
     },
     {
       "name": "S1-5 pooled shell has no stale shooter field",
+      "ok": true
+    },
+    {
+      "name": "S1-6 first attacker survives a later hit",
+      "ok": false
+    },
+    {
+      "name": "S1-7 attribution resets across rounds",
       "ok": true
     }
   ],
@@ -77,6 +85,15 @@
       "attackerGeneration": 0,
       "serial": 1,
       "source": "shell",
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 0,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 155,
+        "generation": 0,
+        "unitType": "pirate-ship"
+      },
       "resolved": {
         "index": 155,
         "generation": 0,
@@ -136,8 +153,17 @@
       "coreDestroyed": true,
       "attackerIndex": 155,
       "attackerGeneration": 1,
-      "serial": 2,
+      "serial": 1,
       "source": "shell",
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 1,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 155,
+        "generation": 1,
+        "unitType": "pirate-ship"
+      },
       "resolved": {
         "index": 155,
         "generation": 1,
@@ -204,8 +230,17 @@
       "coreDestroyed": false,
       "attackerIndex": 160,
       "attackerGeneration": 0,
-      "serial": 3,
+      "serial": 1,
       "source": "laser",
+      "firstAttackerIndex": 160,
+      "firstAttackerGeneration": 0,
+      "firstSource": "laser",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 160,
+        "generation": 0,
+        "unitType": "islewrath-turret"
+      },
       "resolved": {
         "index": 160,
         "generation": 0,
@@ -326,6 +361,15 @@
       "attackerGeneration": 1,
       "serial": 1,
       "source": "laser",
+      "firstAttackerIndex": 156,
+      "firstAttackerGeneration": 1,
+      "firstSource": "laser",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 156,
+        "generation": 1,
+        "unitType": "islewrath-turret"
+      },
       "resolved": {
         "index": 156,
         "generation": 1,
@@ -379,7 +423,7 @@
       "stepFrame": 695,
       "coreIndex": 145,
       "damage": 40,
-      "serial": 5,
+      "serial": 2,
       "source": "death-light",
       "attackerIndex": 160,
       "attackerGeneration": 4,
@@ -410,7 +454,7 @@
         "stepFrame": 285,
         "coreIndex": 147,
         "damage": 60,
-        "serial": 2,
+        "serial": 1,
         "source": "death-light",
         "attackerIndex": 160,
         "attackerGeneration": 4,
@@ -425,7 +469,7 @@
         "stepFrame": 466,
         "coreIndex": 145,
         "damage": 60,
-        "serial": 4,
+        "serial": 1,
         "source": "death-light",
         "attackerIndex": 160,
         "attackerGeneration": 4,
@@ -440,7 +484,7 @@
         "stepFrame": 695,
         "coreIndex": 145,
         "damage": 40,
-        "serial": 5,
+        "serial": 2,
         "source": "death-light",
         "attackerIndex": 160,
         "attackerGeneration": 4,
@@ -562,8 +606,17 @@
       "coreDestroyed": true,
       "attackerIndex": 160,
       "attackerGeneration": 6,
-      "serial": 2,
+      "serial": 1,
       "source": "death-light",
+      "firstAttackerIndex": 160,
+      "firstAttackerGeneration": 6,
+      "firstSource": "death-light",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 160,
+        "generation": 6,
+        "unitType": "islewrath-chief"
+      },
       "resolved": {
         "index": 160,
         "generation": 6,
@@ -619,8 +672,17 @@
       "coreDestroyed": false,
       "attackerIndex": 155,
       "attackerGeneration": 6,
-      "serial": 6,
+      "serial": 1,
       "source": "shell",
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 6,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 155,
+        "generation": 6,
+        "unitType": "pirate-ship"
+      },
       "resolved": {
         "index": 155,
         "generation": 6,
@@ -642,8 +704,13 @@
       "coreDestroyed": false,
       "attackerIndex": 155,
       "attackerGeneration": 6,
-      "serial": 6,
+      "serial": 1,
       "source": "shell",
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 6,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": null,
       "resolved": null,
       "indexOccupant": {
         "index": 155,
@@ -689,8 +756,13 @@
       "coreDestroyed": false,
       "attackerIndex": 155,
       "attackerGeneration": 8,
-      "serial": 7,
+      "serial": 1,
       "source": "shell",
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 8,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": null,
       "resolved": null,
       "indexOccupant": {
         "index": 155,
@@ -767,6 +839,130 @@
         "shooterGeneration": 11,
         "visible": true
       }
+    }
+  },
+  "firstAttacker": {
+    "ok": false,
+    "startSerial": 0,
+    "pirateA": 155,
+    "pirateB": 160,
+    "afterFirstHit": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 91,
+      "coreDestroyed": false,
+      "attackerIndex": 155,
+      "attackerGeneration": 12,
+      "serial": 1,
+      "source": "shell",
+      "firstAttackerIndex": 155,
+      "firstAttackerGeneration": 12,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 155,
+        "generation": 12,
+        "unitType": "pirate-ship"
+      },
+      "resolved": {
+        "index": 155,
+        "generation": 12,
+        "unitType": "pirate-ship"
+      },
+      "indexOccupant": {
+        "index": 155,
+        "generation": 12,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    },
+    "afterSecondHit": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 82,
+      "coreDestroyed": false,
+      "attackerIndex": 160,
+      "attackerGeneration": 10,
+      "serial": 2,
+      "source": "shell",
+      "firstAttackerIndex": 160,
+      "firstAttackerGeneration": 10,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 160,
+        "generation": 10,
+        "unitType": "pirate-ship"
+      },
+      "resolved": {
+        "index": 160,
+        "generation": 10,
+        "unitType": "pirate-ship"
+      },
+      "indexOccupant": {
+        "index": 160,
+        "generation": 10,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    }
+  },
+  "roundReset": {
+    "ok": true,
+    "beforeRestart": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 91,
+      "coreDestroyed": false,
+      "attackerIndex": 160,
+      "attackerGeneration": 11,
+      "serial": 1,
+      "source": "shell",
+      "firstAttackerIndex": 160,
+      "firstAttackerGeneration": 11,
+      "firstSource": "shell",
+      "unattributed": 0,
+      "firstResolved": {
+        "index": 160,
+        "generation": 11,
+        "unitType": "pirate-ship"
+      },
+      "resolved": {
+        "index": 160,
+        "generation": 11,
+        "unitType": "pirate-ship"
+      },
+      "indexOccupant": {
+        "index": 160,
+        "generation": 11,
+        "active": true,
+        "unitType": "pirate-ship"
+      }
+    },
+    "afterRestart": {
+      "coreIndex": 145,
+      "coreGeneration": 0,
+      "coreUnitType": "cannon",
+      "coreFaction": "defender",
+      "coreHealth": 100,
+      "coreDestroyed": false,
+      "attackerIndex": -1,
+      "attackerGeneration": -1,
+      "serial": 0,
+      "source": "",
+      "firstAttackerIndex": -1,
+      "firstAttackerGeneration": -1,
+      "firstSource": "",
+      "unattributed": 0,
+      "firstResolved": null,
+      "resolved": null,
+      "indexOccupant": null
     }
   }
 }

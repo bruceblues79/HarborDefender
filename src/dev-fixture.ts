@@ -61,12 +61,17 @@ import {
 } from './level-config.js';
 import type { LevelSpec } from './level-config.js';
 import { LevelWaveSystem } from './level-wave-system.js';
-import { resolveAttacker } from './damage-attribution.js';
+import {
+  resetDamageAttribution,
+  resolveAttacker,
+} from './damage-attribution.js';
 import {
   getGameplaySeed,
   getGameplaySeedVersion,
   isGameplaySeedPinned,
+  nextGameRandom,
   previewGameStream,
+  previewGameStreamDetailed,
   randomizeGameplaySeed,
   setGameplaySeed,
 } from './game-rng.js';
@@ -413,6 +418,10 @@ export class DevFixture {
    * Read-only probe of an entity's gameplay RNG stream: the derived first
    * `count` values for its (index, generation) plus its stored state. Never
    * advances or writes the stream.
+   *
+   * `stream` is a **pure preview** computed from (rootSeed, index, generation)
+   * — it does not read the entity's live `GameRng.state`. Use
+   * `drawGameRandom` when the proof needs the real runtime stream.
    */
   gameRngState(entityIndex: number, count = 4): Record<string, unknown> | null {
     const entity = this.world.entityManager.getEntityByIndex(entityIndex);
@@ -431,6 +440,69 @@ export class DevFixture {
         : null,
       stream: previewGameStream(entity.index, entity.generation, count),
     };
+  }
+
+  /**
+   * **Advance** an entity's real gameplay stream by `count` draws and report
+   * what the runtime actually produced.
+   *
+   * Why this exists: `gameRngState().stream` is a pure preview, so proving
+   * "index reuse does not inherit the dead stream" with it only proves
+   * `deriveStreamSeed` varies by generation — not that the live entity draws
+   * from that stream. This method is the runtime evidence: it calls the same
+   * `nextGameRandom` the gameplay systems call.
+   *
+   * `derived` is a long pure preview (values **and** per-step states) so a
+   * caller can locate the entity's real `stateBefore` inside the chain. If the
+   * entity inherited a dead occupant's state, `stateBefore` will not appear in
+   * the chain at all — that is the falsifiable part.
+   *
+   * Returns null when the index holds no entity.
+   */
+  drawGameRandom(
+    entityIndex: number,
+    count = 4,
+    previewCount = 64,
+  ): Record<string, unknown> | null {
+    const entity = this.world.entityManager.getEntityByIndex(entityIndex);
+    if (!entity) return null;
+    const hadComponent = entity.hasComponent(GameRng);
+    const stateBefore = hadComponent
+      ? Number(entity.getValue(GameRng, 'state'))
+      : null;
+    const values: number[] = [];
+    for (let i = 0; i < count; i += 1) values.push(nextGameRandom(entity));
+    return {
+      index: entity.index,
+      generation: entity.generation,
+      hadComponent,
+      stateBefore,
+      values,
+      stateAfter: Number(entity.getValue(GameRng, 'state')),
+      stateVersion: Number(entity.getValue(GameRng, 'seedVersion')),
+      rootSeedVersion: getGameplaySeedVersion(),
+      derived: previewGameStreamDetailed(
+        entity.index,
+        entity.generation,
+        previewCount,
+      ),
+    };
+  }
+
+  /**
+   * Reset every core's attribution to "never hit". Dev-only helper so a
+   * scenario can start from a clean slot **without** relying on round reset
+   * (that path is what S1-7 verifies separately). Returns how many cores
+   * were cleared.
+   */
+  clearAllAttribution(): number {
+    let cleared = 0;
+    for (const core of this.coresQuery.entities) {
+      if (!core.hasComponent(DamageAttribution)) continue;
+      resetDamageAttribution(core);
+      cleared += 1;
+    }
+    return cleared;
   }
 
   /** Raw query iteration orders (dev diagnostic for order-independence tests). */
@@ -1041,6 +1113,17 @@ export class DevFixture {
         attackerIndex,
         attackerGeneration,
       );
+      const firstAttackerIndex = Number(
+        core.getValue(DamageAttribution, 'firstAttackerIndex'),
+      );
+      const firstAttackerGeneration = Number(
+        core.getValue(DamageAttribution, 'firstAttackerGeneration'),
+      );
+      const firstResolved = resolveAttacker(
+        this.world,
+        firstAttackerIndex,
+        firstAttackerGeneration,
+      );
       const occupant =
         attackerIndex >= 0
           ? this.world.entityManager.getEntityByIndex(attackerIndex)
@@ -1058,6 +1141,23 @@ export class DevFixture {
         attackerGeneration,
         serial: Number(core.getValue(DamageAttribution, 'serial')),
         source: String(core.getValue(DamageAttribution, 'source') ?? ''),
+        firstAttackerIndex: Number(
+          core.getValue(DamageAttribution, 'firstAttackerIndex'),
+        ),
+        firstAttackerGeneration: Number(
+          core.getValue(DamageAttribution, 'firstAttackerGeneration'),
+        ),
+        firstSource: String(
+          core.getValue(DamageAttribution, 'firstSource') ?? '',
+        ),
+        unattributed: Number(core.getValue(DamageAttribution, 'unattributed')),
+        firstResolved: firstResolved
+          ? {
+              index: firstResolved.index,
+              generation: firstResolved.generation,
+              unitType: unitTypeOf(firstResolved),
+            }
+          : null,
         resolved: resolved
           ? {
               index: resolved.index,
@@ -1737,6 +1837,9 @@ export function installDevFixture(world: World): void {
     getShellPoolState: () => fixture.getShellPoolState(),
     gameRngState: (index: number, count?: number) =>
       fixture.gameRngState(index, count),
+    drawGameRandom: (index: number, count?: number) =>
+      fixture.drawGameRandom(index, count),
+    clearAllAttribution: () => fixture.clearAllAttribution(),
     queryOrder: () => fixture.queryOrder(),
     getReport: () => fixture.getReport(),
     directorState: () => fixture.directorState(),

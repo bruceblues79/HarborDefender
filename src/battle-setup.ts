@@ -66,6 +66,7 @@ import { createOrnithopter } from './scene-assets/ornithopter.scene-asset.js';
 import { createPirateChief } from './scene-assets/pirate-chief.scene-asset.js';
 import { createPirateShip } from './scene-assets/pirate-ship.scene-asset.js';
 import { setChiefPrototype } from './boss-chief-system.js';
+import { resetDamageAttribution } from './damage-attribution.js';
 import { LevelWaveSystem } from './level-wave-system.js';
 import { createSkyTexture, resolveSunLight } from './procedural-sky-texture.js';
 import { SkyDomeSystem } from './sky-dome-system.js';
@@ -757,6 +758,11 @@ export function restoreCannons(): void {
     entity.removeComponent(Repairing);
     if (entity.object3D) entity.object3D.visible = true;
     entity.setValue(Health, 'current', Number(entity.getValue(Health, 'max')));
+    // Cannons persist across rounds, so their attribution must not: without
+    // this a cannon would enter the new round still carrying the previous
+    // round's first attacker, and rule 2 could not tell "not hit yet" from
+    // "hit last round".
+    resetDamageAttribution(entity);
   }
 }
 

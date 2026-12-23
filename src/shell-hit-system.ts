@@ -325,9 +325,10 @@ export class ShellHitSystem extends createSystem({
     shooterIndex: number,
     shooterGeneration: number,
   ): void {
-    // Attribution is input only: stamped before the Health write so a lethal
-    // hit on a disposed attacker core still records on a live entity, while
-    // the Health pool and the kill() ownership stay untouched.
+    // Attribution is input only: the shooter pair is a plain (index,
+    // generation) integer pair, never an entity reference, so it records
+    // even when the attacker entity has already been disposed. The Health
+    // pool and the kill() ownership stay untouched.
     stampDamageAttribution(core, shooterIndex, shooterGeneration, 'shell');
     const hp = Number(core.getValue(Health, 'current')) - damage;
     core.setValue(Health, 'current', Math.max(0, hp));

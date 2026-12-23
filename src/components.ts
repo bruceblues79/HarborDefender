@@ -348,16 +348,37 @@ export const ShellFaction = createComponent('ShellFaction', {
  * index (indices are reused; resolve via `resolveAttacker`). `serial`
  * increments on every stamped hit so a consumer can tell a fresh hit from a
  * stale attribution, and `source` records which path wrote it.
+ *
+ * Two attacker slots, deliberately:
+ * - `attacker*` / `source` — the **most recent** hit. Useful for effects
+ *   and debugging.
+ * - `firstAttacker*` / `firstSource` — the **first valid** attacker since the
+ *   last `resetDamageAttribution`. This is what rule 2 ("lock the first
+ *   enemy that hit me") needs: a later hit must never overwrite it.
+ *   It stays -1 until a hit with a real attacker identity arrives, so
+ *   unattributed damage cannot consume the slot.
+ *
+ * `unattributed` counts damage instances that arrived without a shooter
+ * identity. It must stay 0 — a non-zero value means a damage path forgot to
+ * stamp, which would silently break rule 2.
  */
 export const DamageAttribution = createComponent('DamageAttribution', {
-  /** Entity index of the attacker; -1 = none recorded yet. */
+  /** Entity index of the most recent attacker; -1 = none recorded yet. */
   attackerIndex: { type: 'Int32', default: -1 },
-  /** Generation of the attacker at hit time; -1 = none recorded yet. */
+  /** Generation of the most recent attacker at hit time; -1 = none. */
   attackerGeneration: { type: 'Int32', default: -1 },
-  /** Monotonic count of attributed damage instances on this core. */
+  /** Entity index of the first valid attacker since last reset; -1 = none. */
+  firstAttackerIndex: { type: 'Int32', default: -1 },
+  /** Generation of the first valid attacker at hit time; -1 = none. */
+  firstAttackerGeneration: { type: 'Int32', default: -1 },
+  /** Monotonic count of damage instances on this core since last reset. */
   serial: { type: 'Int32', default: 0 },
-  /** 'shell' | 'laser' | 'death-light' | ''. */
+  /** Damage path of the most recent hit: 'shell' | 'laser' | 'death-light' | ''. */
   source: { type: 'String', default: '' },
+  /** Damage path of the first valid hit since last reset. */
+  firstSource: { type: 'String', default: '' },
+  /** Damage instances that arrived without a shooter identity; must stay 0. */
+  unattributed: { type: 'Int32', default: 0 },
 });
 
 /**

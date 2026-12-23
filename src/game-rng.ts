@@ -162,3 +162,28 @@ export function previewGameStream(
   }
   return out;
 }
+
+/**
+ * Same pure preview as `previewGameStream`, but also returns the mulberry32
+ * state **after** each draw. The state chain is what lets a test prove a live
+ * entity's stored `GameRng.state` really came from
+ * `deriveStreamSeed(rootSeed, index, generation)` rather than from whatever
+ * entity previously occupied the index: a real state must appear somewhere in
+ * the derived chain, at an offset consistent with the values drawn.
+ */
+export function previewGameStreamDetailed(
+  index: number,
+  generation: number,
+  count: number,
+): { values: number[]; states: number[] } {
+  let state = deriveStreamSeed(rootSeed, index, generation);
+  const values: number[] = [];
+  const states: number[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const next = stepState(state);
+    state = next.state;
+    values.push(next.value);
+    states.push(next.state);
+  }
+  return { values, states };
+}
