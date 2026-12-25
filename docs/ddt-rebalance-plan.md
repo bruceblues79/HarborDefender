@@ -1,5 +1,10 @@
 # DDT 再平衡迭代计划
 
+> **部分作废（2026-12-25）**：本文档生成于 2026-11-02。其中
+> **P0（`estimateCapacity()` 按玩家战力逐波发兵 = DDA）** 与 **P1（精英 = 血量型血牛）** 已被
+> `plan/gameplay-loop.md` 的 **G1（D3 式层级递增，非 DDA）** 与 **G3（精英 = 带词条 + 小弟 + 可逆 +10% 加成的持续压力源）** 取代。
+> P2–P5 本轮未讨论，原文保留，待复核。**以 `plan/gameplay-loop.md` 为准。** 原文不删，留作历史记录。
+
 生成时间：2026-11-02
 基准：`src/endless-planner-system.ts` + `src/level-config.ts` ENDLESS / ECONOMY
 分析基础：3 炮台基准、18 单位波、Boss 6 件 × 500 g、维修 1.1 g/HP
